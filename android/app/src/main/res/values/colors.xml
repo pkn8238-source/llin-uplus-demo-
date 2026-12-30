@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="magenta">#E6007E</color>
+    <color name="magenta_tint">#FDEFF6</color>
+    <color name="app_bg">#F5F4F8</color>
+    <color name="white">#FFFFFF</color>
+</resources>

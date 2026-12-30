@@ -1,0 +1,4 @@
+# 빌드 산출물 / 빌드 시 루트에서 동기화되는 자산 (저장소 루트 index.html·fonts 가 원본)
+build/
+dist/
+app/src/main/assets/
