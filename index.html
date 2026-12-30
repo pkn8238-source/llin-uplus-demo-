@@ -743,32 +743,70 @@ textarea.tpl-text:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(23
 .login-help{font-size:10.5px;font-weight:600;color:var(--sub);letter-spacing:-.01em}
 .login-admin{margin-top:10px;padding-top:10px;border-top:1px solid #EAE6F0;font-size:11px;font-weight:700;letter-spacing:.06em;color:#9EA2B4}
 
-/* ---------- v2.3 · 계정 스트립 (홈 상단 · 로그아웃) ---------- */
-.acct-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;padding:6px 8px 6px 9px;background:#fff;border:1px solid #ECE7F1;border-radius:13px;min-width:0}
-.acct-me{display:flex;align-items:center;gap:7px;min-width:0}
+/* ---------- v2.3 · 계정 스트립 (홈 상단 · 비밀번호 변경 · 로그아웃) ---------- */
+.acct-strip{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:9px;padding:6px 7px 6px 9px;background:#fff;border:1px solid #ECE7F1;border-radius:13px;min-width:0}
+.acct-me{display:flex;align-items:center;gap:6px;min-width:0;flex:1 1 auto}
 .acct-av{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,#FF2D9C 0%,#E6007E 55%,#BD0066 100%);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
-.acct-info{display:flex;flex-direction:column;min-width:0;line-height:1.22}
+.acct-info{display:flex;flex-direction:column;min-width:0;flex:1 1 auto;line-height:1.22}
 .acct-info b{font-size:12px;font-weight:800;color:var(--ink);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .acct-info small{font-size:9.5px;font-weight:500;color:var(--ter);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.acct-actions{display:flex;align-items:center;gap:5px;flex:0 0 auto}
-.acct-btn{height:32px;padding:0 9px;border-radius:9px;border:1px solid #E3DEEA;background:#fff;font-size:10.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;letter-spacing:-.01em}
+.acct-actions{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.acct-btn{height:30px;padding:0 7px;border-radius:9px;border:1px solid #E3DEEA;background:#fff;font-size:10px;font-weight:700;color:var(--ink-2);white-space:nowrap;letter-spacing:-.02em}
 .acct-btn.logout{color:var(--magenta-dark);border-color:var(--magenta-line);background:var(--magenta-tint)}
 .acct-btn:active{background:#F3F0F7}
-
-/* ---------- v2.3 · 계정 발급 시트 (로컬 모드) ---------- */
-.acct-list{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
-.acct-item{display:flex;align-items:center;gap:8px;background:#FAF8FC;border:1px solid #EFE9F4;border-radius:11px;padding:8px 10px;min-width:0}
-.acct-item-av{width:28px;height:28px;border-radius:9px;background:var(--magenta-tint);border:1px solid var(--magenta-line);color:var(--magenta-dark);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
-.acct-item-info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;line-height:1.25}
-.acct-item-info b{font-size:12px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.acct-item-info small{font-size:10px;font-weight:500;color:var(--ter);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.acct-role-chip{flex:0 0 auto;height:20px;padding:0 7px;border-radius:7px;font-size:9.5px;font-weight:800;display:inline-flex;align-items:center;background:#F2F1F6;color:#62667A;border:1px solid #E1DEE9}
-.acct-role-chip.admin{background:var(--magenta-tint);color:var(--magenta-dark);border-color:var(--magenta-line)}
-.acct-form{border-top:1px dashed #E5E0EE;padding-top:10px}
-.acct-form-t{font-size:11.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.01em;margin-bottom:2px}
-.acct-form .inp{margin-top:7px}
-.acct-role{margin-top:8px}
 .acct-note{font-size:9.5px;font-weight:500;color:var(--ter);line-height:1.45;margin-top:9px;text-align:center}
+
+/* ---------- v2.4 · 관리자 전용 '내 것 / 전체 현황' 1탭 전환 ---------- */
+.scope-switch{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:9px;padding:4px;background:#EFEBF4;border-radius:13px}
+.scope-btn{height:36px;border-radius:10px;border:0;background:transparent;font-size:12.5px;font-weight:800;color:var(--sub);letter-spacing:-.01em}
+.scope-btn.on{background:#fff;color:var(--magenta-dark);box-shadow:0 1px 4px rgba(25,20,45,.10)}
+.scope-btn:active{transform:translateY(1px)}
+#homeScroll.scope-all #sumRow,
+#homeScroll.scope-all #filterTabs,
+#homeScroll.scope-all .home-search,
+#homeScroll.scope-all .month-strip,
+#homeScroll.scope-all #schedList{display:none}
+.admin-all{display:flex;flex-direction:column;gap:10px}
+.admin-all[hidden]{display:none}
+.adm-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.adm-sum{background:#fff;border:1px solid #ECE7F1;border-radius:13px;padding:9px 8px;text-align:center;min-width:0}
+.adm-sum-l{font-size:9.5px;font-weight:700;color:var(--ter);letter-spacing:-.01em;white-space:nowrap}
+.adm-sum-v{font-size:16px;font-weight:800;color:var(--ink);margin-top:2px;font-variant-numeric:tabular-nums}
+.adm-sum-v small{font-size:10px;font-weight:700;color:var(--sub);margin-left:1px}
+.adm-staff-chips{display:flex;flex-wrap:wrap;gap:5px}
+.adm-chip{height:32px;padding:0 10px;border-radius:999px;border:1px solid #E3DEEA;background:#fff;font-size:11px;font-weight:700;color:var(--ink-2);white-space:nowrap;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:4px}
+.adm-chip b{font-size:10px;font-weight:800;color:var(--magenta-dark);font-variant-numeric:tabular-nums}
+.adm-chip.on{background:var(--magenta);border-color:var(--magenta);color:#fff}
+.adm-chip.on b{color:#fff}
+.adm-staff-sum{background:#fff;border:1px solid #ECE7F1;border-radius:13px;padding:4px 11px}
+.adm-staff-row{display:flex;align-items:center;gap:7px;padding:8px 0;border-bottom:1px solid #F2EFF6;min-width:0}
+.adm-staff-row:last-child{border-bottom:0}
+.adm-staff-av{width:24px;height:24px;border-radius:8px;background:var(--magenta-tint);border:1px solid var(--magenta-line);color:var(--magenta-dark);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.adm-staff-name{font-size:12px;font-weight:800;color:var(--ink);white-space:nowrap;letter-spacing:-.01em}
+.adm-staff-role{font-size:8.5px;font-weight:800;padding:2px 5px;border-radius:5px;background:var(--magenta-tint);color:var(--magenta-dark);white-space:nowrap}
+.adm-staff-role.staff{background:#F2F1F6;color:#62667A}
+.adm-staff-cnt{margin-left:auto;font-size:10px;font-weight:600;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+.adm-staff-cnt b{font-weight:800;color:var(--ink)}
+.adm-sec{background:#fff;border:1px solid #ECE7F1;border-radius:13px;padding:10px 11px 6px}
+.adm-sec-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px}
+.adm-sec-t{font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.adm-sec-n{font-size:10px;font-weight:700;color:var(--ter);font-variant-numeric:tabular-nums;white-space:nowrap}
+.adm-item{padding:8px 0;border-top:1px solid #F2EFF6;min-width:0}
+.adm-item:first-child{border-top:0}
+.adm-item-top{display:flex;align-items:center;gap:5px;min-width:0;flex-wrap:wrap}
+.adm-who{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:6px;background:var(--magenta-tint);color:var(--magenta-dark);border:1px solid var(--magenta-line);white-space:nowrap}
+.adm-thin{font-size:10px;font-weight:600;color:var(--ter);white-space:nowrap}
+.adm-item-main{display:flex;align-items:baseline;gap:5px;margin-top:3px;min-width:0}
+.adm-cname{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
+.adm-phone{font-size:10.5px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+.adm-item-sub{font-size:10.5px;font-weight:600;color:var(--sub);line-height:1.4;margin-top:2px;word-break:keep-all;overflow-wrap:anywhere}
+.adm-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.adm-tag{font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:6px;background:#F5F3F8;color:var(--ink-2);border:1px solid #E7E2EF;white-space:nowrap}
+.adm-tag.plan{background:#EDE9FB;color:#4A3AA0;border-color:#DDD4F2}
+.adm-tag.vas{background:#E8F4FB;color:#1F5F8B;border-color:#CDE5F5}
+.adm-tag.recall{background:#FFF1E6;color:#A3500E;border-color:#F7D9BC}
+.adm-tag.done{background:#EEF7EE;color:#2C6B32;border-color:#CFE5D1}
+.adm-empty{padding:14px 4px 12px;text-align:center;font-size:11px;font-weight:600;color:var(--ter);line-height:1.45}
 
 /* ---------- v2.2 · 가망고객 · 재콜 홈 노출 · 판매 전환 ---------- */
 .sum-prospect{background:linear-gradient(160deg,#F1ECFB 0%,#FFFFFF 72%);border-color:#DDD4F2}
@@ -843,26 +881,19 @@ textarea.tpl-text:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(23
 
         <form id="loginForm" class="login-card" novalidate autocomplete="on">
           <div class="login-title">직원 로그인</div>
-          <div class="login-desc">관리자가 발급한 계정으로 로그인해 주세요.</div>
-          <label class="login-label" for="loginEmail">이메일</label>
-          <input class="inp" id="loginEmail" name="username" type="text" inputmode="email" autocomplete="username" autocapitalize="off" placeholder="이메일 입력" maxlength="80">
+          <div class="login-desc">발급받은 아이디로 로그인해 주세요.</div>
+          <label class="login-label" for="loginEmail">아이디</label>
+          <input class="inp" id="loginEmail" name="username" type="text" inputmode="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="allin1" maxlength="80">
           <label class="login-label" for="loginPw">비밀번호</label>
           <input class="inp" id="loginPw" name="password" type="password" autocomplete="current-password" placeholder="비밀번호 입력" maxlength="80">
           <div class="login-err" id="loginErr" role="alert" hidden></div>
           <button type="submit" class="cta login-btn" id="loginBtn">로그인</button>
         </form>
 
-        <!-- 로컬 모드 전용 · 이 기기에 발급된 계정이 0개일 때만 보이는 관리자 첫 계정 안내 -->
-        <div class="setup-box" id="firstSetupBox" hidden>
-          <div class="setup-t">이 기기에 발급된 계정이 없어요</div>
-          <div class="setup-s">관리자 박기남이 이 기기에서 첫 계정(관리자)을 만들어 주세요.</div>
-          <button type="button" class="cta ghost" id="btnFirstSetup">관리자 첫 계정 만들기</button>
-        </div>
-
         <div class="login-note" id="loginModeNote"></div>
 
         <footer class="login-foot">
-          <div class="login-help">계정 발급·비밀번호 문의: 관리자 박기남</div>
+          <div class="login-help">아이디·비밀번호 문의: 관리자 박기남</div>
           <div class="login-admin">관리자 박기남</div>
         </footer>
       </div>
@@ -892,9 +923,15 @@ textarea.tpl-text:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(23
           <span class="acct-info"><b id="acctName">-</b><small id="acctMeta">-</small></span>
         </div>
         <span class="acct-actions">
-          <button type="button" class="acct-btn" id="btnAcctSheet" hidden>계정 발급</button>
+          <button type="button" class="acct-btn" id="btnPwChange">비밀번호 변경</button>
           <button type="button" class="acct-btn logout" id="btnLogout">로그아웃</button>
         </span>
+      </div>
+
+      <!-- v2.4 · 관리자(role=admin)에게만 보이는 '내 것 / 전체 현황' 1탭 전환 -->
+      <div class="scope-switch" id="adminScopeSwitch" role="tablist" aria-label="보기 전환" hidden>
+        <button type="button" class="scope-btn on" data-scope="mine" role="tab">내 것</button>
+        <button type="button" class="scope-btn" data-scope="all" role="tab">전체 현황</button>
       </div>
 
       <!-- 요약 카드 4개 (v2.2 · 가망·재콜 추가 · 누르면 해당 필터로 이동) -->
@@ -964,6 +1001,25 @@ textarea.tpl-text:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(23
 
       <!-- 예정 · 영업 기회 목록 -->
       <div class="sched-list" id="schedList"></div>
+
+      <!-- v2.4 · 관리자(role=admin) 전용 '전체 현황' — 전 직원 판매보고 · 가망고객 · 일정 -->
+      <section class="admin-all" id="adminAllView" hidden>
+        <div class="adm-summary" id="admSummary"></div>
+        <div class="adm-staff-chips" id="admStaffChips"></div>
+        <div class="adm-staff-sum" id="admStaffSum"></div>
+        <div class="adm-sec">
+          <div class="adm-sec-head"><span class="adm-sec-t">판매보고</span><span class="adm-sec-n" id="admRepCount"></span></div>
+          <div id="admRepList"></div>
+        </div>
+        <div class="adm-sec">
+          <div class="adm-sec-head"><span class="adm-sec-t">가망고객 · 재콜</span><span class="adm-sec-n" id="admProsCount"></span></div>
+          <div id="admProsList"></div>
+        </div>
+        <div class="adm-sec">
+          <div class="adm-sec-head"><span class="adm-sec-t">재콜 · 요금제 · VAS 일정</span><span class="adm-sec-n" id="admSchedCount"></span></div>
+          <div id="admSchedList"></div>
+        </div>
+      </section>
 
       <div class="mode-note" id="modeNote"></div>
       <footer class="app-footer">관리자 박기남</footer>
@@ -1613,64 +1669,32 @@ textarea.tpl-text:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(23
 </div>
 
 <!-- ============================================================
-     v2.3 · 로컬 모드 전용 — 관리자 첫 계정 만들기 (계정 0개일 때만 열림)
+     v2.4 · 비밀번호 변경 시트 (로그인한 4명 전원 사용 · PUT /auth/v1/user)
 ============================================================ -->
-<div class="sheet-backdrop" id="setupSheet" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-label="관리자 첫 계정 만들기">
+<div class="sheet-backdrop" id="pwSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="비밀번호 변경">
     <div class="sheet-handle"></div>
     <div class="sheet-head">
       <div>
-        <div class="sheet-title">관리자 첫 계정 만들기</div>
-        <div class="sheet-sub">서버 미연결 상태예요 · 이 기기에서만 쓰는 관리자 계정이 만들어져요</div>
+        <div class="sheet-title">비밀번호 변경</div>
+        <div class="sheet-sub">새 비밀번호를 정해 주세요 · 6자 이상</div>
       </div>
-      <button type="button" class="sheet-x" id="setupClose" aria-label="닫기">
+      <button type="button" class="sheet-x" id="pwClose" aria-label="닫기">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </div>
-    <input class="inp" id="setupName" type="text" placeholder="이름 (예: 박기남)" maxlength="20" autocomplete="off">
-    <input class="inp" id="setupEmail" type="text" inputmode="email" autocapitalize="off" placeholder="이메일 또는 아이디" maxlength="60" autocomplete="off">
-    <input class="inp" id="setupPw" type="password" autocomplete="new-password" placeholder="비밀번호 (4자 이상)" maxlength="60">
-    <input class="inp" id="setupPw2" type="password" autocomplete="new-password" placeholder="비밀번호 확인" maxlength="60">
-    <button type="button" class="cta" id="btnSetupCreate" style="height:46px;margin-top:12px">관리자 계정 만들기</button>
-    <div class="acct-note">로컬 모드는 이 기기 안에서 계정을 구분해 저장할 뿐, 암호화·서버 보안이 아닙니다</div>
-  </div>
-</div>
-
-<!-- ============================================================
-     v2.3 · 로컬 모드 전용 — 관리자 계정 발급 시트
-============================================================ -->
-<div class="sheet-backdrop" id="acctSheet" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-label="계정 발급">
-    <div class="sheet-handle"></div>
-    <div class="sheet-head">
-      <div>
-        <div class="sheet-title">계정 발급</div>
-        <div class="sheet-sub">관리자가 이 기기에 발급하는 계정 · 발급 후 로그아웃하고 새 계정으로 로그인</div>
-      </div>
-      <button type="button" class="sheet-x" id="acctClose" aria-label="닫기">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
-    </div>
-    <div class="acct-list" id="acctList"></div>
-    <div class="acct-form">
-      <div class="acct-form-t">새 계정 발급</div>
-      <input class="inp" id="newAcctName" type="text" placeholder="이름 (예: 신당점 직원)" maxlength="20" autocomplete="off">
-      <input class="inp" id="newAcctEmail" type="text" inputmode="email" autocapitalize="off" placeholder="이메일 또는 아이디" maxlength="60" autocomplete="off">
-      <input class="inp" id="newAcctPw" type="password" autocomplete="new-password" placeholder="비밀번호 (4자 이상)" maxlength="60">
-      <div class="chips cols-2 acct-role" data-group="acctRole" data-mode="single">
-        <button type="button" class="chip on" data-value="staff">직원</button>
-        <button type="button" class="chip" data-value="admin">관리자</button>
-      </div>
-      <button type="button" class="cta" id="btnAcctCreate" style="height:46px;margin-top:10px">계정 발급</button>
-    </div>
-    <div class="acct-note">서버 미연결 · 이 기기 안에서만 계정별 데이터가 구분됩니다</div>
+    <input class="inp" id="pwNew" type="password" autocomplete="new-password" placeholder="새 비밀번호 (6자 이상)" maxlength="80">
+    <input class="inp" id="pwNew2" type="password" autocomplete="new-password" placeholder="새 비밀번호 확인" maxlength="80">
+    <div class="login-err" id="pwErr" role="alert" hidden></div>
+    <button type="button" class="cta" id="btnPwSave" style="height:46px;margin-top:12px">비밀번호 변경</button>
+    <div class="acct-note">변경한 비밀번호는 다음 로그인부터 사용해요</div>
   </div>
 </div>
 
 <script>
 /* =====================================================================
-   올인U+  판매보고 · 고객관리  v2.3
-   (로그인 게이트 · 테스트 데이터 0건 · 계정별 데이터 분리 · 홈 화면 추가 PWA)
+   올인U+  판매보고 · 고객관리  v2.4
+   (실서버 연결 · 아이디 로그인 · 비밀번호 변경 · 관리자 전체 현황 · 계정별 데이터 분리)
    ---------------------------------------------------------------------
    [Supabase 연결 설정 슬롯]
    아래 url / anonKey 가 비어 있으면 → 로컬 모드
@@ -1678,10 +1702,12 @@ textarea.tpl-text:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(23
      - 계정 id 별로 localStorage 키를 나눠 저장: allin_uplus_v23:<accountId>:reports | prospects | templates
      - 화면·로그인에 '서버 미연결 · 기기 내 계정별 저장' 을 표시하며,
        이는 기기 안에서의 구분일 뿐 실제 보안·암호화가 아님을 명시
-   두 값을 채우면 → 원격(Supabase) 모드
-     - Supabase Auth 이메일+비밀번호 로그인 (관리자가 발급한 계정만 · 공개 가입 없음)
+   두 값을 채우면 → 원격(Supabase) 모드 (v2.4 · 실서버 연결됨)
+     - Supabase Auth 로그인: 아이디(예: allin1) 입력 → <아이디>@allinuplus.local 로 자동 변환
+       (@가 포함된 이메일도 그대로 허용) · 공개 가입 버튼 없음
      - mobile_sales_reports / prospect_customers 를 본인(auth.uid()) RLS 범위로 읽기·쓰기
-     - 관리자(is_admin)는 전체 조회 가능 — supabase_schema.sql 정책 그대로 사용
+     - 관리자(is_admin)는 전체 조회 가능 → '전체 현황' 탭(담당자 필터 · 직원별 건수)
+     - 비밀번호 변경: PUT /auth/v1/user (로그인한 본인 계정)
 
      url     : Supabase > Project Settings > Data API > Project URL
      anonKey : Supabase > Project Settings > API Keys > anon public key
@@ -1694,8 +1720,8 @@ textarea.tpl-text:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(23
      - PWA: manifest.webmanifest + apple-touch-icon(180×180) + 홈 화면 추가 메타
    ===================================================================== */
 const SUPABASE_CONFIG = {
-  url: '',
-  anonKey: ''
+  url: 'https://ilgyuxkqogffwnhmezmu.supabase.co',
+  anonKey: 'sb_publishable_xi51C6mbSXafdP6XOP_MSA_eKHtZukf'
 };
 const REMOTE_MODE = /^https?:\/\//.test(SUPABASE_CONFIG.url) && SUPABASE_CONFIG.anonKey.length > 20;
 
@@ -1775,8 +1801,12 @@ function $(id) { return document.getElementById(id); }
 const state = {
   reports: [], prospects: [], filter: 'all', view: 'home', currentReportId: null,
   prevTab: 'home', custFilter: 'all', custType: 'all', custQuery: '', homeQuery: '',
-  editingProspectId: null, convertProspectId: null
+  editingProspectId: null, convertProspectId: null,
+  // v2.4 · 관리자 전용 '전체 현황'
+  adminScope: 'mine', adminStaff: 'all', staffList: []
 };
+// v2.4 · 전체 현황 담당자 칩 기본 순서 (DB staff_profiles + 실제 데이터 이름을 합쳐 표시)
+const ADMIN_STAFF_ORDER = ['박기남', '박현우', '박관렬', '안소민', '류치현'];
 let toastTimer = null;
 
 function toast(msg) {
@@ -1880,24 +1910,15 @@ async function hashPassword(pw, salt) {
   }
   return 'fnv-' + h1.toString(16) + '-' + h2.toString(16);
 }
-async function createLocalAccount({ name, email, password, role }) {
-  const em = String(email || '').trim().toLowerCase();
-  const nm = String(name || '').trim();
+// v2.4 · 로컬 모드(오프라인)에서 본인 비밀번호 변경 — 원격 모드에서는 PUT /auth/v1/user 사용
+async function changeLocalPassword(newPw) {
   const accounts = loadAccounts();
-  if (!nm) throw new Error('이름을 입력해 주세요');
-  if (em.length < 3 || /\s/.test(em)) throw new Error('이메일(아이디)을 3자 이상 입력해 주세요');
-  if (accounts.some(a => String(a.email || '').toLowerCase() === em)) throw new Error('이미 발급된 이메일이에요');
-  if (String(password || '').length < 4) throw new Error('비밀번호는 4자 이상으로 정해 주세요');
-  const salt = uid();
-  const acc = {
-    id: 'u-' + uid(), name: nm, email: em,
-    role: role === 'admin' ? 'admin' : 'staff',
-    salt, pw_hash: await hashPassword(password, salt),
-    created_at: new Date().toISOString()
-  };
-  accounts.push(acc);
+  const acc = accounts.find(a => a.id === (auth.user && auth.user.id));
+  if (!acc) throw new Error('계정을 찾을 수 없어요');
+  acc.salt = uid();
+  acc.pw_hash = await hashPassword(newPw, acc.salt);
   saveAccounts(accounts);
-  return acc;
+  return true;
 }
 async function findLocalAccount(email, password) {
   const em = String(email || '').trim().toLowerCase();
@@ -2007,6 +2028,39 @@ const remote = {
       const rows = await res.json();
       return (Array.isArray(rows) && rows.length) ? rows[0] : null;
     } catch (e) { return null; }
+  },
+  // v2.4 · 관리자 전체 현황 — 직원 목록(관리자는 RLS 로 전체 staff_profiles 조회 가능)
+  async selectStaff() {
+    const res = await fetch(
+      SUPABASE_CONFIG.url + '/rest/v1/staff_profiles?select=id,name,role&order=created_at.asc',
+      { headers: this.headers() }
+    );
+    if (!res.ok) return [];
+    const rows = await res.json();
+    return Array.isArray(rows) ? rows : [];
+  },
+  // v2.4 · 비밀번호 변경 — PUT /auth/v1/user (로그인한 본인 계정)
+  async changePassword(newPw) {
+    const s = this.session;
+    if (!s || !s.access_token) throw new Error('로그인이 필요해요 · 다시 로그인해 주세요');
+    const res = await fetch(SUPABASE_CONFIG.url + '/auth/v1/user', {
+      method: 'PUT',
+      headers: {
+        apikey: SUPABASE_CONFIG.anonKey,
+        Authorization: 'Bearer ' + s.access_token,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ password: newPw })
+    });
+    if (!res.ok) {
+      let code = '', msg = '';
+      try { const j = await res.json(); code = j.error_code || j.code || ''; msg = j.msg || j.message || j.error_description || ''; } catch (e) {}
+      if (res.status === 401 || code === 'bad_jwt' || code === 'no_authorization') throw new Error('로그인이 만료됐어요 · 다시 로그인해 주세요');
+      if (/should be different/i.test(msg) || code === 'same_password') throw new Error('지금 쓰는 비밀번호와 다른 비밀번호로 정해 주세요');
+      if (/at least 6|password.*length/i.test(msg) || code === 'weak_password') throw new Error('비밀번호는 6자 이상으로 정해 주세요');
+      throw new Error('비밀번호를 변경하지 못했어요' + (msg ? ' · ' + msg : ' (' + res.status + ')'));
+    }
+    return true;
   },
   async selectReports() {
     const res = await fetch(
@@ -2697,11 +2751,179 @@ function renderHome() {
   const note = $('modeNote');
   if (REMOTE_MODE) {
     note.style.display = '';
-    note.textContent = 'Supabase 연결됨 · 내 계정 고객만 조회·저장됩니다';
+    note.textContent = '실시간 서버 연결됨 · 내 계정 고객만 조회·저장됩니다';
   } else {
     note.style.display = '';
     note.textContent = '서버 미연결 · 기기 내 계정별 저장';
   }
+
+  // v2.4 · 관리자(role=admin)에게만 '내 것 / 전체 현황' 1탭 전환 노출
+  const admin = isAdminUser();
+  const sw = $('adminScopeSwitch');
+  if (sw) sw.hidden = !admin;
+  if (!admin) state.adminScope = 'mine';
+  document.querySelectorAll('#adminScopeSwitch .scope-btn').forEach(b => {
+    b.classList.toggle('on', b.dataset.scope === state.adminScope);
+  });
+  const allScope = admin && state.adminScope === 'all';
+  const hs = $('homeScroll');
+  if (hs) hs.classList.toggle('scope-all', allScope);
+  $('adminAllView').hidden = !allScope;
+  if (allScope) renderAdminAll();
+}
+
+/* =====================================================================
+   v2.4 · 관리자 전용 '전체 현황' (role === 'admin' 에게만 노출)
+   - RLS: 관리자(is_admin)는 전 직원 row 조회 가능 · 직원(staff)은 본인 row만 반환
+   - 담당자별 필터 칩 + 직원별 건수 요약 + 판매보고 / 가망고객 / 일정
+   ===================================================================== */
+function isAdminUser() {
+  return !!(auth.user && auth.user.role === 'admin');
+}
+function adminStaffNameById(id) {
+  if (!id) return '';
+  if (auth.user && auth.user.id === id) return auth.user.name || '';
+  const hit = (state.staffList || []).find(x => x.id === id);
+  return hit ? (hit.name || '') : '';
+}
+function prospectOwnerName(p) {
+  if (!p) return '';
+  if (p.staff_name) return p.staff_name;
+  return adminStaffNameById(p.owner_id) || '담당 미지정';
+}
+function adminStaffNames() {
+  const names = ADMIN_STAFF_ORDER.slice();
+  const extra = [];
+  const push = (n) => { n = String(n || '').trim(); if (n && !names.includes(n) && !extra.includes(n)) extra.push(n); };
+  (state.staffList || []).forEach(st => push(st.name));
+  state.reports.forEach(r => push(r.staff_name));
+  state.prospects.forEach(p => push(p.staff_name || adminStaffNameById(p.owner_id)));
+  return names.concat(extra);
+}
+function adminScheduleAll() {
+  return getHomeItems()
+    .filter(i => i.kind === 'plan' || i.kind === 'vas' || i.kind === 'prospect')
+    .filter(i => !i.done && i.due)
+    .sort((a, b) => String(a.due || '9999-12-31').localeCompare(String(b.due || '9999-12-31')));
+}
+function adminItemOwner(it) {
+  return it.kind === 'prospect' ? prospectOwnerName(it.prospect) : String(it.report.staff_name || '').trim();
+}
+function adminFilteredReports() {
+  const f = state.adminStaff;
+  return state.reports
+    .filter(r => f === 'all' || String(r.staff_name || '').trim() === f)
+    .slice()
+    .sort((a, b) => String(b.sale_date || '').localeCompare(String(a.sale_date || '')) || String(b.created_at || '').localeCompare(String(a.created_at || '')));
+}
+function adminFilteredProspects() {
+  const f = state.adminStaff;
+  return state.prospects
+    .filter(p => f === 'all' || prospectOwnerName(p) === f)
+    .slice()
+    .sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
+}
+function adminReportItemHtml(r) {
+  const tags = [];
+  if (r.plan_change_name) {
+    tags.push(`<span class="adm-tag plan">요금제 ${esc(PLAN_LABEL[r.plan_change_term] || '')} ${r.plan_change_date ? '→ ' + esc(r.plan_change_date) : ''}</span>`);
+    if (r.plan_change_done) tags.push('<span class="adm-tag done">요금제 완료</span>');
+  }
+  if (r.cancel_vas) {
+    tags.push(`<span class="adm-tag vas">VAS 해지 ${r.vas_cancel_date ? '→ ' + esc(r.vas_cancel_date) : ''}</span>`);
+    if (r.vas_cancel_done) tags.push('<span class="adm-tag done">VAS 완료</span>');
+  }
+  if (r.bundle_status) tags.push(`<span class="adm-tag">${esc(r.bundle_status)}</span>`);
+  (Array.isArray(r.sales_tags) ? r.sales_tags : []).forEach(t => tags.push(`<span class="adm-tag">#${esc(t)}</span>`));
+  const sub = [r.model_name, r.plan_name].filter(Boolean).join(' · ');
+  return `<div class="adm-item">
+    <div class="adm-item-top"><span class="adm-who">${esc(r.staff_name || '담당 미지정')}</span><span class="adm-thin">${esc(r.store_name || '')}</span><span class="adm-thin" style="margin-left:auto">${esc(r.sale_date || '')}</span></div>
+    <div class="adm-item-main"><span class="adm-cname">${esc(r.customer_name || '')}</span><span class="adm-phone">${esc(r.ctn || '')}</span></div>
+    ${sub ? `<div class="adm-item-sub">${esc(sub)}</div>` : ''}
+    ${tags.length ? `<div class="adm-tags">${tags.join('')}</div>` : ''}
+  </div>`;
+}
+function adminProspectItemHtml(p) {
+  const owner = prospectOwnerName(p);
+  const dd = p.recall_date ? ddayInfo(p.recall_date) : null;
+  const tags = [];
+  if (p.recall_date) tags.push(`<span class="adm-tag recall">재콜 ${esc(p.recall_date)}${dd ? ' · ' + esc(dd.text) : ''}</span>`);
+  else tags.push('<span class="adm-tag">재콜 미정</span>');
+  if (p.recall_done) tags.push('<span class="adm-tag done">재콜 완료</span>');
+  if (p.bundle_discount) tags.push(`<span class="adm-tag">${esc(p.bundle_discount)}</span>`);
+  const extras = [p.current_device, p.monthly_fee != null ? '월 ' + fmtWon(p.monthly_fee) : ''].filter(Boolean).join(' · ');
+  const memo = String(p.recall_memo || p.special_note || '').trim();
+  return `<div class="adm-item">
+    <div class="adm-item-top"><span class="adm-who">${esc(owner)}</span><span class="adm-thin">${esc(p.store_name || '')}</span></div>
+    <div class="adm-item-main"><span class="adm-cname">${esc(p.customer_name || '')}</span><span class="adm-phone">${esc(p.phone || '')}</span></div>
+    ${extras ? `<div class="adm-item-sub">${esc(extras)}</div>` : ''}
+    ${memo ? `<div class="adm-item-sub">메모: ${esc(memo)}</div>` : ''}
+    <div class="adm-tags">${tags.join('')}</div>
+  </div>`;
+}
+function adminSchedItemHtml(it) {
+  const dd = ddayInfo(it.due);
+  const isProspect = it.kind === 'prospect';
+  const owner = adminItemOwner(it);
+  const cname = isProspect ? it.prospect.customer_name : it.report.customer_name;
+  const ctn = isProspect ? it.prospect.phone : it.report.ctn;
+  let kindTxt, cls;
+  if (it.kind === 'plan') { kindTxt = `요금제 변경 ${PLAN_LABEL[it.term] || ''} · ${it.title || ''}`; cls = 'plan'; }
+  else if (it.kind === 'vas') { kindTxt = `VAS 해지 · ${it.title || ''}`; cls = 'vas'; }
+  else { kindTxt = '가망고객 재콜'; cls = 'recall'; }
+  return `<div class="adm-item">
+    <div class="adm-item-top"><span class="dd ${dd.cls}">${esc(dd.text)}</span><span class="adm-who">${esc(owner || '담당 미지정')}</span><span class="adm-thin" style="margin-left:auto">${esc(it.due)}</span></div>
+    <div class="adm-item-main"><span class="adm-cname">${esc(cname || '')}</span><span class="adm-phone">${esc(ctn || '')}</span></div>
+    <div class="adm-tags"><span class="adm-tag ${cls}">${esc(kindTxt)}</span></div>
+  </div>`;
+}
+function renderAdminAll() {
+  if (!isAdminUser()) return;
+  const names = adminStaffNames();
+  if (state.adminStaff !== 'all' && !names.includes(state.adminStaff)) state.adminStaff = 'all';
+  const allSched = adminScheduleAll();
+  const f = state.adminStaff;
+  const sched = allSched.filter(i => f === 'all' || adminItemOwner(i) === f);
+  const reps = adminFilteredReports();
+  const pros = adminFilteredProspects();
+
+  $('admSummary').innerHTML = `
+    <div class="adm-sum"><div class="adm-sum-l">판매보고</div><div class="adm-sum-v">${reps.length}<small>건</small></div></div>
+    <div class="adm-sum"><div class="adm-sum-l">가망고객</div><div class="adm-sum-v">${pros.length}<small>건</small></div></div>
+    <div class="adm-sum"><div class="adm-sum-l">예정 일정</div><div class="adm-sum-v">${sched.length}<small>건</small></div></div>`;
+
+  const countOf = (n) => state.reports.filter(r => String(r.staff_name || '').trim() === n).length
+    + state.prospects.filter(p => prospectOwnerName(p) === n).length;
+  const chip = (val, label, n) => `<button type="button" class="adm-chip${f === val ? ' on' : ''}" data-admstaff="${esc(val)}">${esc(label)} <b>${n}</b></button>`;
+  $('admStaffChips').innerHTML = chip('all', '전체', state.reports.length + state.prospects.length)
+    + names.map(n => chip(n, n, countOf(n))).join('');
+
+  const roleOf = (n) => {
+    const st = (state.staffList || []).find(x => x.name === n);
+    if (st && st.role) return st.role;
+    if (auth.user && auth.user.name === n) return auth.user.role;
+    return '';
+  };
+  $('admStaffSum').innerHTML = names.map(n => {
+    const rc = state.reports.filter(r => String(r.staff_name || '').trim() === n).length;
+    const pc = state.prospects.filter(p => prospectOwnerName(p) === n).length;
+    const sc = allSched.filter(i => adminItemOwner(i) === n).length;
+    const role = roleOf(n);
+    const roleBadge = role === 'admin' ? '<span class="adm-staff-role">관리자</span>'
+      : (role === 'staff' ? '<span class="adm-staff-role staff">직원</span>' : '');
+    return `<div class="adm-staff-row">
+      <span class="adm-staff-av">${esc(String(n).slice(0, 1))}</span>
+      <span class="adm-staff-name">${esc(n)}</span>${roleBadge}
+      <span class="adm-staff-cnt">판매 <b>${rc}</b> · 가망 <b>${pc}</b> · 일정 <b>${sc}</b></span>
+    </div>`;
+  }).join('');
+
+  $('admRepCount').textContent = reps.length + '건';
+  $('admProsCount').textContent = pros.length + '건';
+  $('admSchedCount').textContent = sched.length + '건';
+  $('admRepList').innerHTML = reps.length ? reps.map(adminReportItemHtml).join('') : '<div class="adm-empty">등록된 판매보고가 없어요</div>';
+  $('admProsList').innerHTML = pros.length ? pros.map(adminProspectItemHtml).join('') : '<div class="adm-empty">등록된 가망고객이 없어요</div>';
+  $('admSchedList').innerHTML = sched.length ? sched.map(adminSchedItemHtml).join('') : '<div class="adm-empty">예정된 재콜 · 요금제 · VAS 일정이 없어요</div>';
 }
 
 async function toggleItem(key) {
@@ -3377,32 +3599,36 @@ function renderAll() {
 }
 
 async function loadRemote() {
-  if (!remote.session) { state.reports = []; state.prospects = []; renderAll(); return; }
-  const [reps, prs] = await Promise.all([remote.selectReports(), remote.selectProspects()]);
+  if (!remote.session) { state.reports = []; state.prospects = []; state.staffList = []; renderAll(); return; }
+  const jobs = [remote.selectReports(), remote.selectProspects()];
+  // v2.4 · 관리자만 직원 목록(staff_profiles)을 함께 조회 — 직원 계정은 호출하지 않음(RLS 로 본인 것만)
+  const isAdmin = auth.user && auth.user.role === 'admin';
+  if (isAdmin) jobs.push(remote.selectStaff());
+  const [reps, prs, staff] = await Promise.all(jobs);
   state.reports = (reps || []).map(normalizeRecord);
   state.prospects = (prs || []).map(normalizeProspect);
+  state.staffList = isAdmin && Array.isArray(staff) ? staff : [];
   renderAll();
 }
 
 /* =====================================================================
-   v2.3 · Auth Gate — 로그인 화면 · 로그인 / 로그아웃 · 계정 발급
+   v2.4 · Auth Gate — 로그인 화면 · 로그인 / 로그아웃 · 비밀번호 변경
    ===================================================================== */
 function renderAuthChrome() {
   const u = auth.user;
   const lm = $('loginModeNote');
   if (lm) lm.textContent = REMOTE_MODE
-    ? '서버 연결됨 · Supabase 계정으로 로그인'
+    ? '실시간 서버 연결됨 · 올인U+ 보안 서버'
     : '서버 미연결 · 기기 내 계정별 저장';
-  const fb = $('firstSetupBox');
-  if (fb) fb.hidden = REMOTE_MODE || loadAccounts().length > 0;
   const strip = $('acctStrip');
   if (strip) {
     strip.hidden = !u;
     if (u) {
       $('acctAv').textContent = String(u.name || u.email || '?').slice(0, 1);
       $('acctName').textContent = (u.name || '직원') + (u.role === 'admin' ? ' · 관리자' : '');
-      $('acctMeta').textContent = (u.email || '') + (REMOTE_MODE ? ' · 서버 연결' : ' · 기기 내 저장');
-      $('btnAcctSheet').hidden = REMOTE_MODE || u.role !== 'admin';
+      const loginId = (u.email && u.email.endsWith('@allinuplus.local')) ? u.email.split('@')[0] : (u.email || '');
+      $('acctMeta').textContent = loginId + (REMOTE_MODE ? ' · 실시간 서버' : ' · 기기 내 저장');
+      if ($('btnPwChange')) $('btnPwChange').hidden = false;
     }
   }
 }
@@ -3413,6 +3639,8 @@ function showLogin(msg) {
   state.filter = 'all'; state.custType = 'all'; state.custFilter = 'all';
   state.custQuery = ''; state.homeQuery = '';
   state.currentReportId = null; state.editingProspectId = null; state.convertProspectId = null;
+  state.adminScope = 'mine'; state.adminStaff = 'all'; state.staffList = [];
+  if ($('pwSheet')) $('pwSheet').hidden = true;
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-login'));
   $('tabbar').hidden = true;
   if ($('homeSearch')) $('homeSearch').value = '';
@@ -3442,11 +3670,13 @@ function enterLocal(user, session) {
 
 async function doLogin(e) {
   if (e) e.preventDefault();
-  const email = $('loginEmail').value.trim();
+  const rawId = $('loginEmail').value.trim();
   const pw = $('loginPw').value;
   const errEl = $('loginErr');
   const fail = (msg) => { errEl.textContent = msg; errEl.hidden = false; };
-  if (!email) { fail('이메일을 입력해 주세요'); $('loginEmail').focus(); return; }
+  if (!rawId) { fail('아이디를 입력해 주세요'); $('loginEmail').focus(); return; }
+  // v2.4 · 아이디 로그인: '@'가 없으면 <아이디>@allinuplus.local 로 자동 변환 (이메일 입력도 그대로 허용)
+  const email = rawId.includes('@') ? rawId : (rawId.toLowerCase() + '@allinuplus.local');
   if (!pw) { fail('비밀번호를 입력해 주세요'); $('loginPw').focus(); return; }
   errEl.hidden = true;
   const btn = $('loginBtn');
@@ -3468,8 +3698,8 @@ async function doLogin(e) {
       showView('home');
       toast((auth.user.name || '직원') + ' 님 로그인 완료');
     } else {
-      const r = await findLocalAccount(email, pw);
-      if (r.error === 'account') { fail('등록되지 않은 계정이에요 · 계정 발급은 관리자 박기남에게 문의해 주세요'); return; }
+      const r = await findLocalAccount(rawId, pw);
+      if (r.error === 'account') { fail('등록되지 않은 아이디예요 · 관리자 박기남에게 문의해 주세요'); return; }
       if (r.error === 'password') { fail('비밀번호가 맞지 않아요'); return; }
       const acc = r.account;
       enterLocal(localUser(acc), { mode: 'local', user_id: acc.id, email: acc.email, name: acc.name, role: acc.role });
@@ -3490,62 +3720,39 @@ async function doLogout() {
   toast('로그아웃했어요');
 }
 
-function openFirstSetup() {
-  if (REMOTE_MODE) return;
-  $('setupSheet').hidden = false;
+/* =====================================================================
+   v2.4 · 비밀번호 변경 시트 (4명 전원 사용 · 원격 모드 PUT /auth/v1/user)
+   ===================================================================== */
+function openPwSheet() {
+  if (!auth.user) return;
+  $('pwNew').value = ''; $('pwNew2').value = '';
+  const pe = $('pwErr'); pe.textContent = ''; pe.hidden = true;
+  $('btnPwSave').disabled = false;
+  $('pwSheet').hidden = false;
+  setTimeout(() => { try { $('pwNew').focus(); } catch (e) {} }, 60);
 }
-async function doCreateFirstAccount() {
-  if (REMOTE_MODE) return;
-  const name = $('setupName').value.trim();
-  const email = $('setupEmail').value.trim();
-  const pw = $('setupPw').value;
-  const pw2 = $('setupPw2').value;
-  if (pw !== pw2) { toast('비밀번호 확인이 맞지 않아요'); return; }
+async function doChangePassword() {
+  const pe = $('pwErr');
+  const fail = (m) => { pe.textContent = m; pe.hidden = false; };
+  const pw1 = $('pwNew').value;
+  const pw2 = $('pwNew2').value;
+  if (pw1.length < 6) { fail('새 비밀번호는 6자 이상으로 정해 주세요'); $('pwNew').focus(); return; }
+  if (pw2.length < 6) { fail('새 비밀번호 확인을 다시 입력해 주세요 (6자 이상)'); $('pwNew2').focus(); return; }
+  if (pw1 !== pw2) { fail('새 비밀번호와 확인이 서로 달라요'); $('pwNew2').focus(); return; }
+  pe.hidden = true;
+  const btn = $('btnPwSave');
+  btn.disabled = true;
   try {
-    const acc = await createLocalAccount({ name, email, password: pw, role: 'admin' });
-    $('setupSheet').hidden = true;
-    $('setupName').value = ''; $('setupEmail').value = ''; $('setupPw').value = ''; $('setupPw2').value = '';
-    enterLocal(localUser(acc), { mode: 'local', user_id: acc.id, email: acc.email, name: acc.name, role: acc.role });
-    toast('관리자 계정을 만들었어요 · ' + acc.email);
+    if (REMOTE_MODE) await remote.changePassword(pw1);
+    else await changeLocalPassword(pw1);
+    $('pwSheet').hidden = true;
+    $('pwNew').value = ''; $('pwNew2').value = '';
+    toast('비밀번호를 변경했어요 · 다음 로그인부터 새 비밀번호를 사용하세요');
   } catch (err) {
-    toast(err.message);
+    fail(err.message || '비밀번호를 변경하지 못했어요');
+  } finally {
+    btn.disabled = false;
   }
-}
-
-function renderAcctList() {
-  const list = $('acctList');
-  if (!list) return;
-  const accounts = loadAccounts();
-  list.innerHTML = accounts.map(a => {
-    const initial = String(a.name || a.email || '?').slice(0, 1);
-    const roleTxt = a.role === 'admin' ? '관리자' : '직원';
-    return `<div class="acct-item">
-      <span class="acct-item-av">${esc(initial)}</span>
-      <span class="acct-item-info"><b>${esc(a.name)}</b><small>${esc(a.email)}</small></span>
-      <span class="acct-role-chip${a.role === 'admin' ? ' admin' : ''}">${roleTxt}</span>
-    </div>`;
-  }).join('') || '<div class="acct-note">아직 발급된 계정이 없어요</div>';
-}
-async function doCreateAccount() {
-  if (REMOTE_MODE || !auth.user || auth.user.role !== 'admin') return;
-  const name = $('newAcctName').value.trim();
-  const email = $('newAcctEmail').value.trim();
-  const pw = $('newAcctPw').value;
-  const role = getChipValue('acctRole') || 'staff';
-  try {
-    const acc = await createLocalAccount({ name, email, password: pw, role });
-    $('newAcctName').value = ''; $('newAcctEmail').value = ''; $('newAcctPw').value = '';
-    setChipValue('acctRole', 'staff');
-    renderAcctList();
-    toast(acc.name + ' 계정을 발급했어요 · 로그아웃 후 새 계정으로 로그인');
-  } catch (err) {
-    toast(err.message);
-  }
-}
-function openAcctSheet() {
-  if (REMOTE_MODE || !auth.user || auth.user.role !== 'admin') return;
-  renderAcctList();
-  $('acctSheet').hidden = false;
 }
 
 /* =====================================================================
@@ -4489,23 +4696,27 @@ function bindEvents() {
     openSmsSheet([{ report: r, item: null }], 0, 't1');
   });
 
-  // v2.3 · 로그인 폼 · 로그아웃 · 관리자 첫 계정 · 계정 발급 시트
+  // v2.3 · 로그인 폼 · 로그아웃 / v2.4 · 비밀번호 변경 시트
   $('loginForm').addEventListener('submit', doLogin);
   $('btnLogout').addEventListener('click', doLogout);
-  $('btnFirstSetup').addEventListener('click', openFirstSetup);
-  $('setupClose').addEventListener('click', () => { $('setupSheet').hidden = true; });
-  $('setupSheet').addEventListener('click', e => { if (e.target === $('setupSheet')) $('setupSheet').hidden = true; });
-  $('btnSetupCreate').addEventListener('click', doCreateFirstAccount);
-  $('btnAcctSheet').addEventListener('click', openAcctSheet);
-  $('acctClose').addEventListener('click', () => { $('acctSheet').hidden = true; });
-  $('acctSheet').addEventListener('click', e => { if (e.target === $('acctSheet')) $('acctSheet').hidden = true; });
-  $('btnAcctCreate').addEventListener('click', doCreateAccount);
-  $('acctSheet').addEventListener('click', e => {
-    const chip = e.target.closest('.chips .chip');
-    if (!chip) return;
-    const box = chip.closest('.chips');
-    box.querySelectorAll('.chip').forEach(b => b.classList.remove('on'));
-    chip.classList.add('on');
+  $('btnPwChange').addEventListener('click', openPwSheet);
+  $('pwClose').addEventListener('click', () => { $('pwSheet').hidden = true; });
+  $('pwSheet').addEventListener('click', e => { if (e.target === $('pwSheet')) $('pwSheet').hidden = true; });
+  $('btnPwSave').addEventListener('click', doChangePassword);
+  $('pwNew2').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); doChangePassword(); } });
+
+  // v2.4 · 관리자 전용 '내 것 / 전체 현황' 1탭 전환 + 담당자 필터 칩
+  $('adminScopeSwitch').addEventListener('click', e => {
+    const b = e.target.closest('.scope-btn');
+    if (!b || !isAdminUser()) return;
+    state.adminScope = b.dataset.scope === 'all' ? 'all' : 'mine';
+    renderHome();
+  });
+  $('admStaffChips').addEventListener('click', e => {
+    const b = e.target.closest('.adm-chip');
+    if (!b) return;
+    state.adminStaff = b.dataset.admstaff || 'all';
+    renderAdminAll();
   });
 
   // ESC로 시트 닫기 (데스크톱 검수 편의)
@@ -4514,8 +4725,7 @@ function bindEvents() {
     if (!$('smsSheet').hidden) closeSmsSheet();
     if (!$('tplSheet').hidden) $('tplSheet').hidden = true;
     if (!$('regSheet').hidden) closeRegSheet();
-    if (!$('setupSheet').hidden) $('setupSheet').hidden = true;
-    if (!$('acctSheet').hidden) $('acctSheet').hidden = true;
+    if (!$('pwSheet').hidden) $('pwSheet').hidden = true;
   });
 }
 
