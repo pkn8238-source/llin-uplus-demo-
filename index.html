@@ -87,11 +87,11 @@ button{cursor:pointer;border:none;background:none;padding:0;color:inherit}
 .scroll::-webkit-scrollbar{display:none}
 .tab-scroll{padding-bottom:86px}
 
-/* ---------- 홈: 요약 카드 3개 ---------- */
-.sum-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+/* ---------- 홈: 요약 카드 4개 (v2.2 · 가망·재콜 추가) ---------- */
+.sum-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .sum-card{
-  border-radius:14px;padding:9px 10px 9px;display:flex;flex-direction:column;justify-content:space-between;
-  min-height:82px;border:1px solid var(--line);background:#fff;
+  border-radius:14px;padding:9px 8px 9px;display:flex;flex-direction:column;justify-content:space-between;
+  min-height:82px;border:1px solid var(--line);background:#fff;text-align:left;
 }
 .sum-plan{background:linear-gradient(160deg,#FFF2F9 0%,#FFFFFF 72%);border-color:#F7D4E6}
 .sum-vas{background:linear-gradient(160deg,#FFF7EA 0%,#FFFFFF 72%);border-color:#F5E0C3}
@@ -119,6 +119,8 @@ button{cursor:pointer;border:none;background:none;padding:0;color:inherit}
   border-radius:12px;padding:3px;margin-top:11px;
 }
 .tabs.five{grid-template-columns:repeat(5,1fr)}
+.tabs.six{grid-template-columns:repeat(6,1fr);gap:2px}
+.tabs.three{grid-template-columns:repeat(3,1fr)}
 .tab{
   height:42px;border-radius:9px;font-size:10.5px;font-weight:600;color:var(--sub);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
@@ -127,6 +129,11 @@ button{cursor:pointer;border:none;background:none;padding:0;color:inherit}
 .tabs.five .tab{height:44px;font-size:10px;padding:0 1px}
 .tab small{font-size:8.5px;font-weight:500;color:var(--ter);letter-spacing:-.02em}
 .tabs.five .tab small{font-size:8px}
+.tabs.six .tab{height:46px;font-size:9.5px;padding:0 1px;letter-spacing:-.03em}
+.tabs.six .tab small{font-size:7.5px;letter-spacing:-.03em}
+.tabs.three .tab{flex-direction:row;gap:3px;height:38px;font-size:11.5px;font-weight:700;letter-spacing:-.02em}
+.tabs.three .tab b{font-size:10.5px;font-weight:700;color:var(--ter);font-variant-numeric:tabular-nums}
+.tabs.three .tab.on b{color:var(--magenta);opacity:.85}
 .tab.on{background:#fff;color:var(--magenta);box-shadow:0 1px 4px rgba(30,20,50,.12)}
 .tab.on small{color:var(--magenta);opacity:.8}
 
@@ -701,6 +708,60 @@ textarea.tpl-text:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(23
 }
 .fam-add:active{background:#FBE2EF}
 .fam-count{margin-left:auto;font-size:9.5px;font-weight:700;color:var(--magenta-dark);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---------- v2.2 · 가망고객 · 재콜 홈 노출 · 판매 전환 ---------- */
+.sum-prospect{background:linear-gradient(160deg,#F1ECFB 0%,#FFFFFF 72%);border-color:#DDD4F2}
+.sum-prospect .sum-ic{background:#E2D8F8;color:#5B3FA8}
+.sum-prospect .sum-val b{color:#5B3FA8}
+.sum-label small{display:block;font-size:8.5px;font-weight:500;color:var(--ter);margin-top:2px;letter-spacing:-.02em;line-height:1.25}
+.sum-card:active{transform:translateY(1px)}
+.kind.pr-recall{background:var(--violet-tint);color:var(--violet)}
+.prospect-dot{background:#7C6BB8}
+.bundle-chip.b-other{background:#F1ECFB;color:var(--violet);border:1px solid #DDD4F2}
+.sc-card.pr-card{border-color:#E6DDF5;background:linear-gradient(180deg,#FCFAFF 0%,#FFFFFF 42%)}
+.sc-card .cu-grid{margin-top:7px}
+.sc-card .cu-line{margin-top:6px}
+.cu-muted{color:var(--ter);font-weight:600}
+.fhint b{color:var(--sub);font-weight:700}
+
+/* 가망고객 카드 */
+.pr-recall{margin-top:7px;display:flex;align-items:center;gap:6px;min-width:0}
+.pr-recall-t{font-size:11px;font-weight:700;color:var(--ink-2);letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pr-recall-t.muted{color:var(--ter);font-weight:600}
+.card-actions.four{grid-template-columns:repeat(4,1fr)}
+.card-actions.four .act{font-size:11.5px;gap:3px}
+.card-actions.four .act svg{width:13px;height:13px}
+.act.edit{background:#F5F3F8;border-color:#E1DEE9;color:var(--ink-2)}
+.act.edit:active{background:#ECE9F2}
+.act.convert{background:var(--violet-tint);border-color:#DDD4F2;color:var(--violet)}
+.act.convert:active{background:#E6DDF9}
+.act:disabled{opacity:.55;pointer-events:none}
+
+/* 폼 상단 판매고객 / 가망고객 전환 */
+.form-switch-wrap{flex:0 0 auto;padding:10px 16px 0;background:var(--bg)}
+.form-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fs-btn{
+  height:40px;border-radius:11px;border:1px solid #E3DEEA;background:#fff;
+  font-size:12.5px;font-weight:700;color:var(--sub);letter-spacing:-.01em;
+  display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
+}
+.fs-btn.on{border-color:var(--magenta);background:var(--magenta-tint);color:var(--magenta-dark);box-shadow:inset 0 0 0 .5px var(--magenta)}
+.fs-btn:active{transform:translateY(1px)}
+
+/* 등록 종류 선택 시트 */
+.reg-opt{
+  width:100%;display:flex;align-items:center;gap:11px;padding:13px 12px;margin-top:8px;text-align:left;
+  border:1px solid var(--line);border-radius:16px;background:#fff;
+}
+.reg-opt:active{background:#FAF8FC}
+.reg-ic{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.reg-ic svg{width:21px;height:21px}
+.reg-ic.sales{background:var(--magenta-tint);color:var(--magenta-dark)}
+.reg-ic.prospect{background:var(--violet-tint);color:var(--violet)}
+.reg-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.reg-t{font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.25}
+.reg-s{font-size:10.5px;font-weight:500;color:var(--ter);letter-spacing:-.01em;line-height:1.35}
+.reg-chev{width:18px;height:18px;color:#A6ABBA;flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -722,50 +783,60 @@ textarea.tpl-text:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(23
     </header>
 
     <main class="scroll tab-scroll" id="homeScroll">
-      <!-- 요약 카드 3개 -->
+      <!-- 요약 카드 4개 (v2.2 · 가망·재콜 추가 · 누르면 해당 필터로 이동) -->
       <div class="sum-row" id="sumRow">
-        <div class="sum-card sum-plan">
-          <div class="sum-top">
+        <button type="button" class="sum-card sum-plan" data-sumfilter="plan">
+          <span class="sum-top">
             <span class="sum-ic">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3.5"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
             </span>
-            <span class="sum-label">오늘·7일 내<br>요금제 변경</span>
-          </div>
-          <div class="sum-val"><b id="sumPlan">0</b><span>건</span></div>
-        </div>
-        <div class="sum-card sum-vas">
-          <div class="sum-top">
+            <span class="sum-label">요금제 변경<small>오늘·7일 내</small></span>
+          </span>
+          <span class="sum-val"><b id="sumPlan">0</b><span>건</span></span>
+        </button>
+        <button type="button" class="sum-card sum-vas" data-sumfilter="vas">
+          <span class="sum-top">
             <span class="sum-ic">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6L12 3z"/><path d="M12 8.5v4M12 15.2v.2"/></svg>
             </span>
-            <span class="sum-label">오늘·7일 내 VAS 해지</span>
-          </div>
-          <div class="sum-val"><b id="sumVas">0</b><span>건</span></div>
-        </div>
-        <div class="sum-card sum-opp">
-          <div class="sum-top">
+            <span class="sum-label">VAS 해지<small>오늘·7일 내</small></span>
+          </span>
+          <span class="sum-val"><b id="sumVas">0</b><span>건</span></span>
+        </button>
+        <button type="button" class="sum-card sum-opp" data-sumfilter="opp">
+          <span class="sum-top">
             <span class="sum-ic">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
             </span>
-            <span class="sum-label">영업 기회<br>만기·기변·미결합</span>
-          </div>
-          <div class="sum-val"><b id="sumOpp">0</b><span>건</span></div>
-        </div>
+            <span class="sum-label">영업 기회<small>만기·기변</small></span>
+          </span>
+          <span class="sum-val"><b id="sumOpp">0</b><span>건</span></span>
+        </button>
+        <button type="button" class="sum-card sum-prospect" data-sumfilter="prospect">
+          <span class="sum-top">
+            <span class="sum-ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.5a6 6 0 0 0-12 0c0 6.5-2.7 8.5-2.7 8.5h17.4S18 15 18 8.5z"/><path d="M13.8 20.5a2.1 2.1 0 0 1-3.6 0"/></svg>
+            </span>
+            <span class="sum-label">가망·재콜<small>재콜 예정</small></span>
+          </span>
+          <span class="sum-val"><b id="sumProspect">0</b><span>건</span></span>
+        </button>
       </div>
 
-      <!-- 필터 탭 -->
-      <div class="tabs five" id="filterTabs" role="tablist">
+      <!-- 필터 탭 (v2.2 · 가망·재콜 추가) -->
+      <div class="tabs six" id="filterTabs" role="tablist">
         <button type="button" class="tab on" data-filter="all" role="tab">전체<small>예정</small></button>
         <button type="button" class="tab" data-filter="plan" role="tab">요금제<small>93·181일</small></button>
         <button type="button" class="tab" data-filter="vas" role="tab">VAS 해지<small>93일</small></button>
         <button type="button" class="tab" data-filter="opp" role="tab">영업기회<small>만기·기변</small></button>
+        <button type="button" class="tab" data-filter="prospect" role="tab">가망·재콜<small>재콜 예정</small></button>
         <button type="button" class="tab" data-filter="done" role="tab">완료됨</button>
       </div>
 
-      <!-- 홈 검색: 고객·가족 이름·통신사 -->
+      <!-- 홈 검색: 고객·가족·가망고객 이름·통신사 -->
       <div class="cust-search home-search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-        <input id="homeSearch" type="search" autocomplete="off" placeholder="고객·가족 이름·통신사 검색" aria-label="홈 검색">
+        <input id="homeSearch" type="search" autocomplete="off" placeholder="고객·가족·가망 이름·통신사 검색" aria-label="홈 검색">
         <button type="button" class="cust-clear" id="homeClear" aria-label="검색어 지우기" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
@@ -796,10 +867,16 @@ textarea.tpl-text:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(23
     <main class="scroll tab-scroll" id="custScroll">
       <div class="cust-search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-        <input id="custSearch" type="search" autocomplete="off" placeholder="초성·이름·CTN·태그·가족 검색" aria-label="고객 검색">
+        <input id="custSearch" type="search" autocomplete="off" placeholder="이름·연락처·가족·가망고객 검색" aria-label="고객 검색">
         <button type="button" class="cust-clear" id="custClear" aria-label="검색어 지우기" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
+      </div>
+
+      <div class="tabs three" id="custTypeTabs" role="tablist" aria-label="고객 구분">
+        <button type="button" class="tab on" data-ctype="all" role="tab">전체 <b>0</b></button>
+        <button type="button" class="tab" data-ctype="sales" role="tab">판매고객 <b>0</b></button>
+        <button type="button" class="tab" data-ctype="prospect" role="tab">가망고객 <b>0</b></button>
       </div>
 
       <div class="fchips" id="custChips">
@@ -845,6 +922,13 @@ textarea.tpl-text:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(23
       <div class="topbar-title">판매보고 작성</div>
       <div class="topbar-side"></div>
     </header>
+
+    <div class="form-switch-wrap">
+      <div class="form-switch" role="tablist" aria-label="등록 구분">
+        <button type="button" class="fs-btn on" data-switch="sales">판매고객</button>
+        <button type="button" class="fs-btn" data-switch="prospect">가망고객</button>
+      </div>
+    </div>
 
     <main class="scroll form-scroll" id="formScroll">
       <form id="reportForm" novalidate autocomplete="off">
@@ -1093,6 +1177,134 @@ textarea.tpl-text:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(23
   </section>
 
   <!-- ============================================================
+       화면 · 가망고객 등록/수정 (v2.2) — 사용폰·잔여할부·약정종료·월요금·결합할인·특이사항·재콜
+  ============================================================ -->
+  <section class="view" id="view-prospect">
+    <header class="topbar">
+      <button type="button" class="icon-btn" id="btnProspectBack" aria-label="뒤로">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <div class="topbar-title" id="prFormTitle">가망고객 등록</div>
+      <div class="topbar-side"></div>
+    </header>
+
+    <div class="form-switch-wrap">
+      <div class="form-switch" role="tablist" aria-label="등록 구분">
+        <button type="button" class="fs-btn" data-switch="sales">판매고객</button>
+        <button type="button" class="fs-btn on" data-switch="prospect">가망고객</button>
+      </div>
+    </div>
+
+    <main class="scroll form-scroll" id="prospectScroll">
+      <form id="prospectForm" novalidate autocomplete="off">
+
+        <!-- ① 가망 고객 정보 -->
+        <div class="fcard">
+          <div class="fcard-title"><i></i>가망 고객 정보</div>
+
+          <div class="frow">
+            <div class="field" data-pfield="customer_name">
+              <div class="flabel">고객성함 <em>*</em></div>
+              <input class="inp" id="inpPrName" type="text" placeholder="고객 성함" maxlength="30">
+            </div>
+            <div class="field" data-pfield="phone">
+              <div class="flabel">연락처 <em>*</em></div>
+              <input class="inp" id="inpPrPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13">
+            </div>
+          </div>
+
+          <div class="field" data-pfield="current_device">
+            <div class="flabel">사용폰</div>
+            <input class="inp" id="inpPrDevice" type="text" placeholder="예: 갤럭시 S23 256GB" maxlength="40">
+          </div>
+
+          <div class="frow">
+            <div class="field" data-pfield="monthly_fee">
+              <div class="flabel">월요금</div>
+              <div class="inp-wrap">
+                <input class="inp has-suffix" id="inpPrMonthly" type="text" inputmode="numeric" placeholder="0">
+                <span class="inp-suffix">원</span>
+              </div>
+            </div>
+            <div class="field" data-pfield="remaining_installment">
+              <div class="flabel">잔여할부</div>
+              <div class="inp-wrap">
+                <input class="inp has-suffix" id="inpPrInstallment" type="text" inputmode="numeric" placeholder="0">
+                <span class="inp-suffix">원</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field" data-pfield="contract_end_date" style="margin-bottom:0">
+            <div class="flabel">약정종료</div>
+            <div class="date-wrap" id="prContractWrap">
+              <input class="inp date-native" id="inpPrContractEnd" type="date" aria-label="약정종료일">
+              <span class="date-display" aria-hidden="true">
+                <span id="prContractDisplay" class="date-ph">선택 안 함</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3.5"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+              </span>
+              <button type="button" class="date-clear" id="btnClearPrContract" aria-label="약정종료 지우기" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ② 결합할인 · 특이사항 -->
+        <div class="fcard">
+          <div class="fcard-title"><i></i>결합할인 · 특이사항</div>
+
+          <div class="field" data-pfield="bundle_discount">
+            <div class="flabel">결합할인 <em>선택</em></div>
+            <div class="chips wrap" data-group="prBundle" data-mode="single" id="prBundleChips">
+              <button type="button" class="chip" data-value="미결합">미결합</button>
+              <button type="button" class="chip" data-value="참쉬운가족">참쉬운가족</button>
+              <button type="button" class="chip" data-value="투게더">투게더</button>
+              <button type="button" class="chip" data-value="타사결합">타사결합</button>
+              <button type="button" class="chip" data-value="확인필요">확인필요</button>
+            </div>
+            <div class="fhint">하나만 선택 · 다시 누르면 해제</div>
+          </div>
+
+          <div class="field" data-pfield="special_note" style="margin-bottom:0">
+            <div class="flabel">특이사항</div>
+            <textarea class="inp" id="inpPrNote" rows="2" placeholder="예: SKT 위약금 확인 요청 · 오후 시간대 통화 가능" maxlength="300"></textarea>
+          </div>
+        </div>
+
+        <!-- ③ 재콜 -->
+        <div class="fcard">
+          <div class="fcard-title"><i></i>재콜 예정</div>
+
+          <div class="field" data-pfield="recall_date">
+            <div class="flabel">재콜 예정일 <em>선택</em><span class="fhint-inline" id="prRecallHint"></span></div>
+            <div class="date-wrap" id="prRecallWrap">
+              <input class="inp date-native" id="inpPrRecallDate" type="date" aria-label="재콜 예정일">
+              <span class="date-display" aria-hidden="true">
+                <span id="prRecallDisplay" class="date-ph">선택 안 함</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3.5"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+              </span>
+              <button type="button" class="date-clear" id="btnClearPrRecall" aria-label="재콜 예정일 지우기" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+            <div class="fhint">재콜 예정일을 넣으면 홈 대시보드에 <b>가망고객 · 재콜</b> D-Day 카드로 자동 노출돼요</div>
+          </div>
+
+          <div class="field" data-pfield="recall_memo" style="margin-top:11px;margin-bottom:0">
+            <div class="flabel">재콜 메모</div>
+            <input class="inp" id="inpPrRecallMemo" type="text" placeholder="예: 주말 오후 2시 남편분 상의 후" maxlength="80">
+          </div>
+        </div>
+      </form>
+    </main>
+
+    <div class="dock">
+      <button type="submit" form="prospectForm" class="cta" id="btnProspectSave">가망고객 저장</button>
+    </div>
+  </section>
+
+  <!-- ============================================================
        화면 · 판매보고 완료 — #모바일판매보고 복붙용 텍스트 + 개통 감사 문자
   ============================================================ -->
   <section class="view" id="view-report">
@@ -1170,6 +1382,46 @@ textarea.tpl-text:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(23
 </div>
 
 <div class="toast" id="toast" role="status"></div>
+
+<!-- ============================================================
+     v2.2 · 등록 종류 선택 시트 — 판매고객등록 / 가망고객등록
+============================================================ -->
+<div class="sheet-backdrop" id="regSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="등록 종류 선택">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div>
+        <div class="sheet-title">어떤 고객을 등록할까요?</div>
+        <div class="sheet-sub">판매보고 작성 또는 재콜·상담 예정 가망고객 등록</div>
+      </div>
+      <button type="button" class="sheet-x" id="regClose" aria-label="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <button type="button" class="reg-opt" id="regSalesBtn">
+      <span class="reg-ic sales">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/></svg>
+      </span>
+      <span class="reg-txt">
+        <span class="reg-t">판매고객등록</span>
+        <span class="reg-s">개통 고객 · #모바일판매보고 자동 생성 · 가족 추가</span>
+      </span>
+      <svg class="reg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+    </button>
+
+    <button type="button" class="reg-opt" id="regProspectBtn">
+      <span class="reg-ic prospect">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.5a6 6 0 0 0-12 0c0 6.5-2.7 8.5-2.7 8.5h17.4S18 15 18 8.5z"/><path d="M13.8 20.5a2.1 2.1 0 0 1-3.6 0"/></svg>
+      </span>
+      <span class="reg-txt">
+        <span class="reg-t">가망고객등록</span>
+        <span class="reg-s">재콜·결합 상담 예정 고객 · 재콜 예정일은 홈 D-Day 노출</span>
+      </span>
+      <svg class="reg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+    </button>
+  </div>
+</div>
 
 <!-- ============================================================
      문자 보내기 시트 — 추천 문구 자동 치환 + 기본 문자 앱(sms:) 발송 + 순차 큐
@@ -1255,7 +1507,7 @@ textarea.tpl-text:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(23
 
 <script>
 /* =====================================================================
-   올인U+  판매보고 · 고객관리  v2.1 (가족 추가 — 자사 U+ · 타사 다중 등록)
+   올인U+  판매보고 · 고객관리  v2.2 (가망고객 등록 · 재콜 홈 노출 · 판매 전환)
    ---------------------------------------------------------------------
    [Supabase 연결 설정 슬롯]
    아래 url / anonKey 가 비어 있으면 → 로컬 데모 모드
@@ -1279,6 +1531,15 @@ textarea.tpl-text:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(23
      - 고객 카드: 가족 N명 (U+ x · 타사 y) 칩 + 가족별 한 줄 요약 · 만기 D-90 강조 · 전화 탭
      - 홈: 가족 약정만기 D-90 이내면 '영업기회 · 가족만기' 카드 + 가족 이름·통신사 검색
      - {가족안내} 변수: family_members 배열 기반 자동 문장 생성
+
+   v2.2 추가 (v2.1 100% 유지):
+     - + 등록 → 선택 시트: 판매고객등록 / 가망고객등록 (+ 폼 상단 판매고객·가망고객 전환 버튼)
+     - 가망고객등록 폼: 고객성함·연락처(필수) · 사용폰 · 잔여할부 · 약정종료 · 월요금 · 결합할인 · 특이사항 · 재콜 예정일 · 재콜 메모
+     - 저장: localStorage 'allin_uplus_prospects_v1' (데모 3건 기본 포함 — D-0 오늘 · D-2 임박 · 재콜 미정 1건)
+     - 홈: 재콜 예정일 있는 가망고객 → '가망고객 · 재콜' D-Day 카드 (전화 · 추천문자 · 완료) · KPI 4개(가망·재콜) · 필터 '가망·재콜'
+     - 고객 탭: 전체 / 판매고객 / 가망고객 전환 · 가망고객 카드(전화 · 문자 · 수정 · 판매 전환)
+     - 판매 전환: 성함·연락처·결합 정보를 판매고객등록 폼에 채워 바로 이동 · 저장 시 converted_report_id 연결
+     - 가망고객 문자 3종(약정 상담 · 결합 상담 · 재콜 확인) — 기본 문자 앱(sms:) 원터치
    ===================================================================== */
 const SUPABASE_CONFIG = {
   url: '',
@@ -1308,6 +1569,11 @@ const FAMILY_REL_WORD = { '배우자': '배우자', '부모': '부모님', '자�
 const OPP_KEYS = ['internet', 'upgrade', 'bundle', 'family'];
 const MAIN_TABS = ['home', 'customers', 'templates'];
 const CFILTER_LABEL = { all: '전체', none: '미결합', internet: '인터넷만기', family: '타사가족', recontact: '재연락' };
+// v2.2 · 가망고객 (재콜·상담 예정 고객)
+const PROSPECT_KEY = 'allin_uplus_prospects_v1';
+const PROSPECT_BUNDLES = ['미결합', '참쉬운가족', '투게더', '타사결합', '확인필요'];
+const PROSPECT_BUNDLE_TO_BUNDLE = { '참쉬운가족': '참쉬운가족결합', '투게더': '투게더결합', '미결합': '미결합', '확인필요': '확인필요' };
+const PROSPECT_BUNDLE_CLASS = { '참쉬운가족': 'b-joined', '투게더': 'b-together', '미결합': 'b-none', '타사결합': 'b-other', '확인필요': 'b-check' };
 
 /* ---------- 날짜 유틸 (로컬 시간 기준) ---------- */
 const pad2 = n => String(n).padStart(2, '0');
@@ -1356,8 +1622,9 @@ function $(id) { return document.getElementById(id); }
 
 /* ---------- 상태 ---------- */
 const state = {
-  reports: [], filter: 'all', view: 'home', currentReportId: null,
-  prevTab: 'home', custFilter: 'all', custQuery: '', homeQuery: ''
+  reports: [], prospects: [], filter: 'all', view: 'home', currentReportId: null,
+  prevTab: 'home', custFilter: 'all', custType: 'all', custQuery: '', homeQuery: '',
+  editingProspectId: null, convertProspectId: null
 };
 let toastTimer = null;
 
@@ -1641,6 +1908,186 @@ function refreshDemoReports() {
 }
 
 /* =====================================================================
+   v2.2 · 가망고객 — 등록 · 재콜 · 판매 전환 (localStorage allin_uplus_prospects_v1)
+   ===================================================================== */
+const PROSPECT_TEMPLATES = [
+  { id: 'pr_contract', short: '약정 상담', name: '약정 종료 상담 안내', vars: ['고객성함', '사용폰', '약정종료'],
+    text: '안녕하세요 {고객성함} 고객님, LG U+ 매장 담당자입니다. 사용 중이신 {사용폰}의 약정 종료일이 {약정종료}입니다. 약정이 끝나면 위약금 부담 없이 기기 변경이나 요금 할인 상담이 가능해요. 편하실 때 답장 주시면 자세히 안내해 드릴게요.' },
+  { id: 'pr_bundle', short: '결합 상담', name: '가족 결합 할인 상담 안내', vars: ['고객성함', '결합할인'],
+    text: '안녕하세요 {고객성함} 고객님, LG U+ 매장 담당자입니다. 가족 결합으로 매달 통신비를 아낄 수 있어요. 지금 결합 상태({결합할인})를 확인해서 가장 유리한 결합을 안내해 드릴게요. 편하실 때 답장 주세요.' },
+  { id: 'pr_recall', short: '재콜 확인', name: '재콜 예약 확인 안내', vars: ['고객성함', '재콜일'],
+    text: '안녕하세요 {고객성함} 고객님, LG U+ 매장 담당자입니다. 지난번 상담 때 말씀드린 건으로 {재콜일} 다시 연락드리기로 했어요. 그때 편하신 시간을 알려 주시면 맞춰서 연락드릴게요. 감사합니다.' }
+];
+// 데모 가망고객 날짜 오프셋(일) — null 이면 미입력 (recall D-0 / D-2 · 재콜 미정 1건)
+const DEMO_PROSPECT_OFFSETS = {
+  pr_today: { recall: 0, contract: 95 },
+  pr_d2: { recall: 2, contract: 15 },
+  pr_none: { recall: null, contract: 140 }
+};
+
+function loadProspects() {
+  try {
+    const v = JSON.parse(localStorage.getItem(PROSPECT_KEY) || '[]');
+    return Array.isArray(v) ? v : [];
+  } catch { return []; }
+}
+function saveProspects() {
+  try { localStorage.setItem(PROSPECT_KEY, JSON.stringify(state.prospects)); } catch {}
+}
+function normalizeProspect(p) {
+  const o = Object.assign({}, p);
+  ['store_name', 'current_device', 'remaining_installment', 'contract_end_date', 'monthly_fee',
+   'bundle_discount', 'special_note', 'recall_date', 'recall_memo', 'recall_done_at', 'converted_report_id']
+    .forEach(k => { if (o[k] === undefined) o[k] = null; });
+  o.recall_done = !!o.recall_done;
+  return o;
+}
+function buildDemoProspects() {
+  const t = todayStr();
+  const nowIso = new Date().toISOString();
+  const base = {
+    is_demo: true, store_name: null,
+    current_device: null, remaining_installment: null, contract_end_date: null, monthly_fee: null,
+    bundle_discount: null, special_note: null, recall_date: null, recall_memo: null,
+    recall_done: false, recall_done_at: null, converted_report_id: null,
+    created_at: nowIso, updated_at: nowIso
+  };
+  const mk = o => Object.assign({}, base, o);
+  return [
+    // 1) 오늘(D-0) 재콜 — 강민지
+    mk({
+      id: 'demo-prospect-today', demo_key: 'pr_today',
+      customer_name: '강민지', phone: '010-0000-0101',
+      current_device: '갤럭시 S23 256GB', remaining_installment: 240000,
+      contract_end_date: addDaysStr(t, 95), monthly_fee: 69000,
+      bundle_discount: '타사결합',
+      special_note: '현재 SKT 사용 · 위약금 확인 요청',
+      recall_date: t, recall_memo: '오전 11시 통화 예정 · 남편분 상의 후 결정'
+    }),
+    // 2) D-2 임박 재콜 — 임도윤
+    mk({
+      id: 'demo-prospect-d2', demo_key: 'pr_d2',
+      customer_name: '임도윤', phone: '010-0000-0102',
+      current_device: '아이폰 14 128GB', remaining_installment: 120000,
+      contract_end_date: addDaysStr(t, 15), monthly_fee: 55000,
+      bundle_discount: '미결합',
+      special_note: 'KT 인터넷 약정 만기 함께 상담 요청',
+      recall_date: addDaysStr(t, 2), recall_memo: '주말 오후 2시 남편분 상의 후'
+    }),
+    // 3) 재콜 예정일 미정 — 서지안 (홈 미노출 · 고객 탭에만)
+    mk({
+      id: 'demo-prospect-norecall', demo_key: 'pr_none',
+      customer_name: '서지안', phone: '010-0000-0103',
+      current_device: '갤럭시 S24 256GB', remaining_installment: 380000,
+      contract_end_date: addDaysStr(t, 140), monthly_fee: 78000,
+      bundle_discount: '확인필요',
+      special_note: '지인 소개 · 다음 달 결합 상담 예정'
+    })
+  ];
+}
+// 데모 가망고객의 날짜를 항상 '오늘' 기준으로 갱신 (D-0 / D-2 유지)
+function refreshDemoProspects() {
+  const t = todayStr();
+  let changed = false;
+  for (const p of state.prospects) {
+    if (!p.is_demo) continue;
+    const off = DEMO_PROSPECT_OFFSETS[p.demo_key];
+    if (!off) continue;
+    const rv = off.recall === null ? null : addDaysStr(t, off.recall);
+    const cv = off.contract === null ? null : addDaysStr(t, off.contract);
+    if ((p.recall_date || null) !== rv) { p.recall_date = rv; changed = true; }
+    if ((p.contract_end_date || null) !== cv) { p.contract_end_date = cv; changed = true; }
+  }
+  if (changed) saveProspects();
+}
+function fmtWon(v) {
+  if (v === null || v === undefined || v === '') return '';
+  const n = Number(v);
+  if (!isFinite(n)) return '';
+  return n.toLocaleString('ko-KR') + '원';
+}
+function prospectRecallText(p) {
+  if (p.converted_report_id) return '판매 전환됨';
+  if (p.recall_done) return '재콜 완료';
+  if (p.recall_date) {
+    const d = diffDays(todayStr(), p.recall_date);
+    return d === 0 ? '재콜 D-0' : (d > 0 ? `재콜 D-${d}` : `재콜 D+${-d}`);
+  }
+  return '재콜 미정';
+}
+function matchesProspectQuery(p, q) {
+  const raw = String(q || '').trim().toLowerCase();
+  if (!raw) return true;
+  const qq = raw.replace(/[\s#]/g, '');
+  if (!qq) return true;
+  const name = p.customer_name || '';
+  const fields = [
+    name, chosung(name), p.phone || '', p.current_device || '', p.special_note || '',
+    p.recall_memo || '', p.bundle_discount || '', '가망고객', '재콜'
+  ].map(x => String(x || '').toLowerCase());
+  if (fields.some(f => f.replace(/\s+/g, '').includes(qq))) return true;
+  const qd = raw.replace(/\D/g, '');
+  if (qd.length >= 3) {
+    if (digitsOnly(p.phone).includes(qd)) return true;
+    if (p.monthly_fee != null && String(p.monthly_fee).includes(qd)) return true;
+    if (p.remaining_installment != null && String(p.remaining_installment).includes(qd)) return true;
+  }
+  return false;
+}
+function sortProspects(list, t) {
+  return list.slice().sort((a, b) => {
+    const ad = (a.recall_done || a.converted_report_id) ? 1 : 0;
+    const bd = (b.recall_done || b.converted_report_id) ? 1 : 0;
+    if (ad !== bd) return ad - bd;
+    const da = a.recall_date ? diffDays(t, a.recall_date) : 99999;
+    const db = b.recall_date ? diffDays(t, b.recall_date) : 99999;
+    if (da !== db) return da - db;
+    return String(b.created_at || '').localeCompare(String(a.created_at || ''));
+  });
+}
+function buildProspectVars(p) {
+  return {
+    '고객성함': String(p.customer_name || '').trim() || '고객',
+    '사용폰': String(p.current_device || '').trim() || '사용 중인 기기',
+    '약정종료': p.contract_end_date ? fmtKoDate(p.contract_end_date) : '다가오는 시기',
+    '결합할인': p.bundle_discount || '확인필요',
+    '재콜일': p.recall_date ? fmtKoDate(p.recall_date) : '조만간',
+    '월요금': fmtWon(p.monthly_fee),
+    '잔여할부': fmtWon(p.remaining_installment)
+  };
+}
+function fillProspectTemplate(text, p) { return applyTemplate(text, buildProspectVars(p)); }
+function prospectTemplateMissing(tid, p) {
+  const miss = [];
+  if (tid === 'pr_contract') {
+    if (!p.contract_end_date) miss.push('약정종료일');
+    if (!String(p.current_device || '').trim()) miss.push('사용폰');
+  }
+  if (tid === 'pr_bundle') { if (!p.bundle_discount) miss.push('결합할인'); }
+  if (tid === 'pr_recall') { if (!p.recall_date) miss.push('재콜 예정일'); }
+  return miss;
+}
+function recommendProspectTemplate(p) {
+  if (p.contract_end_date && diffDays(todayStr(), p.contract_end_date) <= 180) return 'pr_contract';
+  if (p.bundle_discount === '미결합' || p.bundle_discount === '타사결합') return 'pr_bundle';
+  return 'pr_recall';
+}
+function prospectSmsTarget(p) {
+  return { customer_name: p.customer_name || '', ctn: p.phone || '', store_name: p.store_name || '', staff_name: '' };
+}
+function linkProspectToReport(pid, reportId, iso) {
+  const p = state.prospects.find(x => x.id === pid);
+  if (!p) return false;
+  const nowIso = iso || new Date().toISOString();
+  p.converted_report_id = reportId;
+  p.recall_done = true;
+  p.recall_done_at = p.recall_done_at || nowIso;
+  p.updated_at = nowIso;
+  saveProspects();
+  return true;
+}
+
+/* =====================================================================
    #모바일판매보고 텍스트 생성 (v1 그대로)
    ===================================================================== */
 function buildReportText(r) {
@@ -1760,13 +2207,15 @@ function buildVars(r) {
     '가족안내': familyLine
   };
 }
-function fillTemplate(text, r) {
-  const map = buildVars(r);
+function applyTemplate(text, map) {
   return String(text || '').replace(/\{([^{}]+)\}/g, (m, k) =>
       Object.prototype.hasOwnProperty.call(map, k) ? map[k] : m)
     .replace(/[ \t]+/g, ' ')
     .replace(/ ([.,!?])/g, '$1')
     .replace(/^ +| +$/g, '');
+}
+function fillTemplate(text, r) {
+  return applyTemplate(text, buildVars(r));
 }
 function templateMissing(tid, r) {
   const miss = [];
@@ -1911,6 +2360,14 @@ function getHomeItems() {
       });
     }
   }
+  // [v2.2] 가망고객 · 재콜 — 재콜 예정일이 있는 가망고객은 홈에 D-Day 카드로 자동 노출
+  for (const p of state.prospects) {
+    if (!p.recall_date) continue;
+    out.push({
+      key: p.id + ':recall', kind: 'prospect', prospect: p,
+      due: p.recall_date, done: !!p.recall_done, doneAt: p.recall_done_at || null
+    });
+  }
   return out;
 }
 
@@ -1937,7 +2394,9 @@ function oppDday(opp, due) {
 }
 
 function filteredItems() {
-  const all = getHomeItems().filter(i => matchesQuery(i.report, state.homeQuery));
+  const all = getHomeItems().filter(i => i.kind === 'prospect'
+    ? matchesProspectQuery(i.prospect, state.homeQuery)
+    : matchesQuery(i.report, state.homeQuery));
   const f = state.filter;
   if (f === 'done') {
     return all.filter(i => i.done).sort((a, b) =>
@@ -1947,10 +2406,62 @@ function filteredItems() {
   if (f === 'plan') rows = rows.filter(i => i.kind === 'plan');
   else if (f === 'vas') rows = rows.filter(i => i.kind === 'vas');
   else if (f === 'opp') rows = rows.filter(i => i.kind === 'opp');
+  else if (f === 'prospect') rows = rows.filter(i => i.kind === 'prospect');
   return rows.sort((a, b) => String(a.due || '9999-12-31').localeCompare(String(b.due || '9999-12-31')));
 }
 
+function prospectContractHtml(p, t) {
+  if (!p.contract_end_date) return '<span class="cu-muted">미입력</span>';
+  const d = diffDays(t, p.contract_end_date);
+  const cc = d < 0 ? 'd-over' : (d <= 30 ? 'd-hot' : (d <= 90 ? 'd-warm' : 'd-cool'));
+  const label = d < 0 ? 'D+' + (-d) : 'D-' + d;
+  return `<span>${esc(p.contract_end_date)}</span><em class="dchip ${cc}">${label}</em>`;
+}
+
+// [v2.2] 홈 — 가망고객 · 재콜 D-Day 카드 (전화 · 추천문자 · 완료)
+function prospectHomeCardHtml(it) {
+  const p = it.prospect;
+  const t = todayStr();
+  const dd = ddayInfo(it.due);
+  const doneChip = it.done && it.doneAt ? `<span class="done-chip">${esc(fmtStamp(it.doneAt))} 완료</span>` : '';
+  const demo = (p.is_demo && !it.done) ? '<span class="demo-chip">데모 예시</span>' : '';
+  const phoneDigits = digitsOnly(p.phone);
+  const dev = String(p.current_device || '').trim();
+  const mFee = fmtWon(p.monthly_fee);
+  const inst = fmtWon(p.remaining_installment);
+  const bundleTxt = String(p.bundle_discount || '').trim();
+  const memoLine = String(p.recall_memo || '').trim()
+    ? `<div class="cu-line"><span class="cu-k">재콜 메모</span><span class="cu-v">${esc(p.recall_memo)}</span></div>` : '';
+  const noteLine = String(p.special_note || '').trim()
+    ? `<div class="cu-line"><span class="cu-k">특이사항</span><span class="cu-v">${esc(p.special_note)}</span></div>` : '';
+  const doneLabel = it.done ? '완료됨' : '완료';
+  return `
+  <article class="sc-card pr-card${it.done ? ' is-done' : ''}" data-key="${esc(it.key)}">
+    <div class="sc-top">
+      <span class="dd ${dd.cls}">${esc(dd.text)}</span>
+      <span class="kind pr-recall">가망고객 · 재콜</span>
+      <span class="sc-top-r">${doneChip}${demo}</span>
+    </div>
+    <div class="sc-line">
+      <span class="sc-name">${esc(p.customer_name)}</span><span class="sep">·</span><span class="sc-ctn">${esc(p.phone)}</span>${bundleTxt ? `<span class="sep">·</span><span class="sc-staff">${esc(bundleTxt)}</span>` : ''}
+    </div>
+    <div class="cu-grid">
+      <div class="cu-box"><div class="cu-bl">사용폰</div><div class="cu-bv">${dev ? esc(dev) : '<span class="cu-muted">미입력</span>'}</div></div>
+      <div class="cu-box"><div class="cu-bl">약정종료</div><div class="cu-bv">${prospectContractHtml(p, t)}</div></div>
+      <div class="cu-box"><div class="cu-bl">월요금</div><div class="cu-bv">${mFee ? esc(mFee) : '<span class="cu-muted">미입력</span>'}</div></div>
+      <div class="cu-box"><div class="cu-bl">잔여할부</div><div class="cu-bv">${inst ? esc(inst) : '<span class="cu-muted">미입력</span>'}</div></div>
+    </div>
+    ${memoLine}${noteLine}
+    <div class="card-actions">
+      <a class="act call" href="tel:${phoneDigits}" aria-label="${esc(p.customer_name)} 전화">${ICON_PHONE}<span>전화</span></a>
+      <button type="button" class="act sms" data-action="sms" data-key="${esc(it.key)}">${ICON_CHAT}<span>추천문자</span></button>
+      <button type="button" class="act done${it.done ? ' is-done' : ''}" data-action="toggle" data-key="${esc(it.key)}">${it.done ? CHECK_SQ_SVG : SQ_SVG}<span>${doneLabel}</span></button>
+    </div>
+  </article>`;
+}
+
 function cardHtml(it) {
+  if (it.kind === 'prospect') return prospectHomeCardHtml(it);
   const r = it.report;
   const dd = it.kind === 'opp' ? oppDday(it.opp, it.due) : ddayInfo(it.due);
   let kindCls, kindLabel, dotCls, tLabel, tVal, tDate, tTerm;
@@ -2027,11 +2538,13 @@ function renderHome() {
   const planCount = items.filter(i => i.kind === 'plan' && !i.done && in7(i.due)).length;
   const vasCount  = items.filter(i => i.kind === 'vas'  && !i.done && in7(i.due)).length;
   const oppCount  = items.filter(i => i.kind === 'opp'  && !i.done).length;
+  const prospectCount = items.filter(i => i.kind === 'prospect' && !i.done).length;
   const ym = t.slice(0, 7);
   const monthCount = state.reports.filter(r => String(r.sale_date || '').slice(0, 7) === ym).length;
   $('sumPlan').textContent = planCount;
   $('sumVas').textContent = vasCount;
   $('sumOpp').textContent = oppCount;
+  $('sumProspect').textContent = prospectCount;
   $('monthStripText').innerHTML = `이번 달 판매 <b>${monthCount}건</b> <span class="msep">·</span> 영업기회 <b>인터넷 D-90</b><span class="msep">·</span><b>기변 D-60</b>`;
 
   // 필터 탭 상태
@@ -2054,6 +2567,8 @@ function renderHome() {
           ? { t: '예정된 VAS 해지가 없어요', s: '판매보고를 작성하면 93일 뒤 VAS 해지 일정이 자동으로 등록돼요.' }
           : state.filter === 'opp'
             ? { t: '지금 잡을 수 있는 영업 기회가 없어요', s: '인터넷·TV 약정 만기 D-90, 다음 기변 D-60 이내 고객과 미결합 고객이 여기에 자동으로 떠요.' }
+            : state.filter === 'prospect'
+              ? { t: '예정된 가망고객 재콜이 없어요', s: '가망고객을 등록하고 재콜 예정일을 넣으면 여기에 D-Day 카드로 자동으로 떠요.' }
             : { t: '예정된 일정이 없어요', s: '판매보고를 작성하면 93일·181일 요금제 변경과 93일 VAS 해지, 영업 기회가 여기에 자동으로 등록돼요.' };
     list.innerHTML = `
       <div class="empty">
@@ -2082,6 +2597,19 @@ async function toggleItem(key) {
   const idx = key.lastIndexOf(':');
   const id = key.slice(0, idx);
   const sub = key.slice(idx + 1);
+  // [v2.2] 가망고객 · 재콜 완료 토글
+  if (sub === 'recall') {
+    const p = state.prospects.find(x => x.id === id);
+    if (!p) return;
+    const nowIso = new Date().toISOString();
+    p.recall_done = !p.recall_done;
+    p.recall_done_at = p.recall_done ? nowIso : null;
+    p.updated_at = nowIso;
+    saveProspects();
+    renderAll();
+    toast(p.recall_done ? '재콜 완료로 저장했어요 · 완료됨 탭으로 이동했어요' : '재콜 완료를 해제했어요');
+    return;
+  }
   const r = state.reports.find(x => x.id === id);
   if (!r) return;
 
@@ -2200,16 +2728,31 @@ function urgencyScore(r, t) {
   }
   return best;
 }
-function filteredCustomers() {
-  const t = todayStr();
-  const q = state.custQuery;
-  const rows = state.reports.filter(r => matchesFilter(r, state.custFilter, t) && matchesQuery(r, q));
+function sortSalesReports(rows, filter, t) {
   // '인터넷만기' 필터는 약정종료일이 가까운 순으로 정렬 → 문자 큐도 가장 급한 고객부터
-  if (state.custFilter === 'internet') {
+  if (filter === 'internet') {
     return rows.sort((a, b) => String(a.internet_contract_end || '').localeCompare(String(b.internet_contract_end || '')) ||
       urgencyScore(a, t) - urgencyScore(b, t));
   }
   return rows.sort((a, b) => urgencyScore(a, t) - urgencyScore(b, t) || String(b.sale_date || '').localeCompare(String(a.sale_date || '')));
+}
+// [v2.2] 고객 탭 통합 목록 — 판매고객 + 가망고객 (전체 / 판매고객 / 가망고객)
+function customerEntries() {
+  const t = todayStr();
+  const q = state.custQuery;
+  const salesFilter = state.custType === 'sales' ? state.custFilter : 'all';
+  const sales = sortSalesReports(state.reports.filter(r => matchesFilter(r, salesFilter, t) && matchesQuery(r, q)), salesFilter, t)
+    .map(r => ({ kind: 'sales', id: r.id, report: r }));
+  const prospects = sortProspects(state.prospects.filter(p => matchesProspectQuery(p, q)), t)
+    .map(p => ({ kind: 'prospect', id: p.id, prospect: p }));
+  if (state.custType === 'sales') return sales;
+  if (state.custType === 'prospect') return prospects;
+  return [...prospects, ...sales];
+}
+function entryToSms(e) {
+  return e.kind === 'prospect'
+    ? { report: prospectSmsTarget(e.prospect), item: null, prospect: e.prospect }
+    : { report: e.report, item: null };
 }
 
 // v2.1 · 고객 카드 안 가족 구성원 블록: 합산 칩 + 한 줄 요약 + D-90 강조 + 전화 탭
@@ -2246,6 +2789,59 @@ function familyBlockHtml(r, t) {
       </div>`;
   }).join('');
   return `<div class="cu-fam"><span class="fam-sumchip">${esc(familyCountLabel(r))}</span>${rows}</div>`;
+}
+
+// [v2.2] 고객 탭 — 가망고객 카드: 사용폰·잔여할부·약정종료·월요금·결합할인·특이사항·재콜일(D-n)·재콜 메모
+const ICON_EDIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg>';
+function prospectCardHtml(p) {
+  const t = todayStr();
+  const bCls = PROSPECT_BUNDLE_CLASS[p.bundle_discount] || 'b-null';
+  const bText = p.bundle_discount || '결합 미입력';
+  const phoneDigits = digitsOnly(p.phone);
+  const dev = String(p.current_device || '').trim();
+  const mFee = fmtWon(p.monthly_fee);
+  const inst = fmtWon(p.remaining_installment);
+  const converted = !!p.converted_report_id;
+  const doneChip = (p.recall_done && !converted) ? '<span class="done-chip">재콜 완료</span>' : '';
+  let recallHtml;
+  if (p.recall_date) {
+    const info = ddayInfo(p.recall_date);
+    recallHtml = `<div class="pr-recall"><span class="dd ${info.cls}">${esc(info.text)}</span><span class="pr-recall-t">재콜 예정 ${esc(p.recall_date)} (${weekdayKo(p.recall_date)})</span>${doneChip}</div>`;
+  } else {
+    recallHtml = `<div class="pr-recall"><span class="pr-recall-t muted">재콜 예정일 미정</span>${doneChip}</div>`;
+  }
+  const memoLine = String(p.recall_memo || '').trim()
+    ? `<div class="cu-line"><span class="cu-k">재콜 메모</span><span class="cu-v">${esc(p.recall_memo)}</span></div>` : '';
+  const noteLine = String(p.special_note || '').trim()
+    ? `<div class="cu-line"><span class="cu-k">특이사항</span><span class="cu-v">${esc(p.special_note)}</span></div>` : '';
+  const convertBtn = converted
+    ? '<button type="button" class="act convert" disabled><span>전환됨</span></button>'
+    : `<button type="button" class="act convert" data-action="prospect-convert" data-pid="${esc(p.id)}">${ICON_ARROW}<span>판매 전환</span></button>`;
+  return `
+  <article class="cu-card pr-card" data-pid="${esc(p.id)}">
+    <div class="cu-head">
+      <div style="min-width:0">
+        <span class="cu-name">${esc(p.customer_name)}</span><span class="cu-sub">가망고객 · ${esc(prospectRecallText(p))}</span>
+      </div>
+      <span class="bundle-chip ${bCls}">${esc(bText)}</span>
+    </div>
+    <div class="cu-ctn">${esc(p.phone)}</div>
+    <div class="cu-grid">
+      <div class="cu-box"><div class="cu-bl">사용폰</div><div class="cu-bv">${dev ? esc(dev) : '<span class="cu-muted">미입력</span>'}</div></div>
+      <div class="cu-box"><div class="cu-bl">약정종료</div><div class="cu-bv">${prospectContractHtml(p, t)}</div></div>
+      <div class="cu-box"><div class="cu-bl">월요금</div><div class="cu-bv">${mFee ? esc(mFee) : '<span class="cu-muted">미입력</span>'}</div></div>
+      <div class="cu-box"><div class="cu-bl">잔여할부</div><div class="cu-bv">${inst ? esc(inst) : '<span class="cu-muted">미입력</span>'}</div></div>
+    </div>
+    ${recallHtml}
+    ${memoLine}
+    ${noteLine}
+    <div class="card-actions four">
+      <a class="act call" href="tel:${phoneDigits}" aria-label="${esc(p.customer_name)} 전화">${ICON_PHONE}<span>전화</span></a>
+      <button type="button" class="act sms" data-action="prospect-sms" data-pid="${esc(p.id)}">${ICON_CHAT}<span>문자</span></button>
+      <button type="button" class="act edit" data-action="prospect-edit" data-pid="${esc(p.id)}">${ICON_EDIT}<span>수정</span></button>
+      ${convertBtn}
+    </div>
+  </article>`;
 }
 
 function customerCardHtml(r) {
@@ -2326,45 +2922,65 @@ function customerCardHtml(r) {
 
 function renderCustomers() {
   const t = todayStr();
-  // 필터 칩 카운트 + 상태
-  const counts = { all: 0, none: 0, internet: 0, family: 0, recontact: 0 };
-  for (const r of state.reports) {
-    for (const f of Object.keys(counts)) if (matchesFilter(r, f, t)) counts[f]++;
-  }
-  document.querySelectorAll('#custChips .fchip').forEach(b => {
-    const f = b.dataset.cfilter;
-    b.querySelector('b').textContent = counts[f];
-    b.classList.toggle('on', f === state.custFilter);
+  // [v2.2] 유형 탭 (전체 / 판매고객 / 가망고객) 카운트 + 상태
+  const cnt = { all: state.reports.length + state.prospects.length, sales: state.reports.length, prospect: state.prospects.length };
+  document.querySelectorAll('#custTypeTabs .tab').forEach(b => {
+    b.classList.toggle('on', b.dataset.ctype === state.custType);
+    const em = b.querySelector('b');
+    if (em) em.textContent = cnt[b.dataset.ctype] || 0;
   });
+  // 판매고객 필터 칩은 판매고객 모드에서만 표시
+  const showChips = state.custType === 'sales';
+  $('custChips').hidden = !showChips;
+  if (showChips) {
+    const counts = { all: 0, none: 0, internet: 0, family: 0, recontact: 0 };
+    for (const r of state.reports) {
+      for (const f of Object.keys(counts)) if (matchesFilter(r, f, t)) counts[f]++;
+    }
+    document.querySelectorAll('#custChips .fchip').forEach(b => {
+      const f = b.dataset.cfilter;
+      b.querySelector('b').textContent = counts[f];
+      b.classList.toggle('on', f === state.custFilter);
+    });
+  }
 
-  const rows = filteredCustomers();
-  $('custCountPill').textContent = `${rows.length}명`;
+  const entries = customerEntries();
+  $('custCountPill').textContent = `${entries.length}명`;
 
   // 순차 문자 큐 바
   const qb = $('custQueueBar');
-  if (rows.length) {
-    const label = String(state.custQuery || '').trim() ? '검색 결과' : (CFILTER_LABEL[state.custFilter] || '전체');
+  if (entries.length) {
+    const label = String(state.custQuery || '').trim() ? '검색 결과'
+      : state.custType === 'prospect' ? '가망고객'
+      : state.custType === 'all' ? '전체'
+      : (CFILTER_LABEL[state.custFilter] || '전체');
+    const subject = label === '가망고객' ? '가망고객' : label + ' 고객';
     qb.hidden = false;
-    qb.innerHTML = `<div class="qb-text"><b>${esc(label)}</b> 고객 <b>${rows.length}명</b> · 차례로 문자</div>
+    qb.innerHTML = `<div class="qb-text"><b>${esc(subject)}</b> <b>${entries.length}명</b> · 차례로 문자</div>
       <button type="button" class="qb-btn" id="btnCustQueue">${ICON_CHAT_S}<span>문자 보내기</span></button>`;
   } else {
     qb.hidden = true;
     qb.innerHTML = '';
   }
 
-  // 고객 카드 목록
+  // 고객 카드 목록 (판매고객 + 가망고객)
   const list = $('custList');
-  if (!rows.length) {
+  if (!entries.length) {
+    const msg = state.custType === 'prospect'
+      ? { t: '등록된 가망고객이 없어요', s: '하단 + 등록 → 가망고객등록에서 재콜·상담 예정 고객을 추가해 보세요.' }
+      : String(state.custQuery || '').trim()
+        ? { t: '검색 결과가 없어요', s: '다른 이름·연락처·사용폰으로 검색하거나 검색어를 지워 보세요.' }
+        : { t: '조건에 맞는 고객이 없어요', s: '검색어를 지우거나 다른 필터를 눌러 보세요.' };
     list.innerHTML = `
       <div class="empty">
         <div class="empty-ic">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
         </div>
-        <div class="empty-t">조건에 맞는 고객이 없어요</div>
-        <div class="empty-s">검색어를 지우거나 다른 필터를 눌러 보세요.</div>
+        <div class="empty-t">${msg.t}</div>
+        <div class="empty-s">${msg.s}</div>
       </div>`;
   } else {
-    list.innerHTML = rows.map(customerCardHtml).join('');
+    list.innerHTML = entries.map(e => e.kind === 'prospect' ? prospectCardHtml(e.prospect) : customerCardHtml(e.report)).join('');
   }
 }
 
@@ -2428,6 +3044,7 @@ function saveTplEdit() {
 const sms = { queue: [], idx: 0, tplId: 't1' };
 
 function recommendTemplate(entry) {
+  if (entry && entry.prospect) return recommendProspectTemplate(entry.prospect);
   if (entry && entry.item) {
     const it = entry.item;
     if (it.kind === 'plan') return 't3';
@@ -2469,28 +3086,31 @@ function renderSmsSheet(refill) {
   const e = sms.queue[sms.idx];
   if (!e) return;
   const r = e.report;
-  $('smsWhoName').textContent = r.customer_name || '고객';
-  $('smsWhoCtn').textContent = r.ctn || '';
-  $('smsWhoSub').textContent = [r.store_name, r.staff_name].filter(Boolean).join(' · ');
+  const p = e.prospect || null;   // [v2.2] 가망고객이면 가망고객 문자 3종 사용
+  $('smsWhoName').textContent = (p ? p.customer_name : r.customer_name) || '고객';
+  $('smsWhoCtn').textContent = (p ? p.phone : r.ctn) || '';
+  $('smsWhoSub').textContent = p
+    ? ('가망고객' + (p.recall_date ? ' · 재콜 ' + p.recall_date : ''))
+    : [r.store_name, r.staff_name].filter(Boolean).join(' · ');
 
-  const tpls = getTemplates();
-  if (!tpls.some(tp => tp.id === sms.tplId)) sms.tplId = tpls[0].id;
+  const tpls = p ? PROSPECT_TEMPLATES : getTemplates();
+  if (!tpls.some(tp => tp.id === sms.tplId)) sms.tplId = recommendTemplate(e);
   $('smsTplChips').innerHTML = tpls.map(tp =>
     `<button type="button" class="tchip${tp.id === sms.tplId ? ' on' : ''}" data-id="${tp.id}">${esc(tp.short)}</button>`).join('');
   const tpl = tpls.find(tp => tp.id === sms.tplId) || tpls[0];
   $('smsTplName').textContent = tpl.name;
 
   if (refill !== false) {
-    $('smsText').value = fillTemplate(tpl.text, r);
+    $('smsText').value = p ? fillProspectTemplate(tpl.text, p) : fillTemplate(tpl.text, r);
     autoGrow($('smsText'), 168);
   }
 
   // 자동 치환 결과 안내
-  const map = buildVars(r);
+  const map = p ? buildProspectVars(p) : buildVars(r);
   const bits = tpl.vars.filter(v => map[v] !== '' && map[v] != null).map(v => `${v} ${map[v]}`);
   $('smsSubInfo').innerHTML = `<b>자동 치환</b> ${esc(bits.join(' · '))}`;
 
-  const miss = templateMissing(tpl.id, r);
+  const miss = p ? prospectTemplateMissing(tpl.id, p) : templateMissing(tpl.id, r);
   if (miss.length) {
     $('smsWarn').hidden = false;
     $('smsWarn').textContent = `이 고객은 ${miss.join(', ')} 정보가 없어 문구 일부가 기본값으로 들어갔어요. 발송 전에 확인해 주세요.`;
@@ -2578,9 +3198,11 @@ function buildHomeQueue(rows) {
   const seen = new Set();
   const q = [];
   for (const it of rows) {
-    if (seen.has(it.report.id)) continue;
-    seen.add(it.report.id);
-    q.push({ report: it.report, item: it });
+    const k = it.prospect ? 'p:' + it.prospect.id : it.report.id;
+    if (seen.has(k)) continue;
+    seen.add(k);
+    if (it.prospect) q.push({ report: prospectSmsTarget(it.prospect), item: it, prospect: it.prospect });
+    else q.push({ report: it.report, item: it });
   }
   return q;
 }
@@ -2589,8 +3211,11 @@ function openSmsFromHomeCard(key) {
   const clicked = rows.find(i => i.key === key);
   if (!clicked) return;
   const queue = buildHomeQueue(rows);
-  const idx = Math.max(0, queue.findIndex(e => e.report.id === clicked.report.id));
-  openSmsSheet(queue, idx, recommendTemplate({ report: clicked.report, item: clicked }));
+  const idx = Math.max(0, queue.findIndex(e => clicked.prospect
+    ? (e.prospect && e.prospect.id === clicked.prospect.id)
+    : (!e.prospect && e.report.id === clicked.report.id)));
+  const first = queue[idx];
+  openSmsSheet(queue, idx, recommendTemplate(first));
 }
 function openHomeQueue() {
   const rows = filteredItems();
@@ -2598,18 +3223,26 @@ function openHomeQueue() {
   const queue = buildHomeQueue(rows);
   openSmsSheet(queue, 0, recommendTemplate(queue[0]));
 }
+// [v2.2] 고객 탭 — 판매고객 · 가망고객 통합 목록을 문자 순차 큐로
 function openSmsFromCustomer(id) {
-  const rows = filteredCustomers();
-  const idx = rows.findIndex(r => r.id === id);
+  const entries = customerEntries();
+  const idx = entries.findIndex(e => e.kind === 'sales' && e.id === id);
   if (idx < 0) return;
-  const queue = rows.map(r => ({ report: r, item: null }));
-  openSmsSheet(queue, idx, recommendTemplate({ report: rows[idx], item: null }));
+  const queue = entries.map(entryToSms);
+  openSmsSheet(queue, idx, recommendTemplate(queue[idx]));
+}
+function openSmsFromProspect(id) {
+  const entries = customerEntries();
+  const idx = entries.findIndex(e => e.kind === 'prospect' && e.id === id);
+  if (idx < 0) return;
+  const queue = entries.map(entryToSms);
+  openSmsSheet(queue, idx, recommendTemplate(queue[idx]));
 }
 function openCustomerQueue() {
-  const rows = filteredCustomers();
-  if (!rows.length) { toast('문자를 보낼 고객이 없어요'); return; }
-  const queue = rows.map(r => ({ report: r, item: null }));
-  openSmsSheet(queue, 0, recommendTemplate({ report: rows[0], item: null }));
+  const entries = customerEntries();
+  if (!entries.length) { toast('문자를 보낼 고객이 없어요'); return; }
+  const queue = entries.map(entryToSms);
+  openSmsSheet(queue, 0, recommendTemplate(queue[0]));
 }
 
 /* =====================================================================
@@ -2835,6 +3468,8 @@ function resetFormDefaults() {
 
 function openForm() {
   state.prevTab = MAIN_TABS.includes(state.view) ? state.view : 'home';
+  state.editingProspectId = null;
+  state.convertProspectId = null;
   resetFormDefaults();
   showView('form');
 }
@@ -2975,6 +3610,10 @@ async function submitForm(e) {
       delete row.vas_cancel_done_at;
       delete row.opp_done_at;
       const saved = await remote.insertReport(row);
+      if (state.convertProspectId && saved && saved.id) {
+        linkProspectToReport(state.convertProspectId, saved.id, nowIso);
+        state.convertProspectId = null;
+      }
       await loadRemote();
       openReport(saved.id);
       toast('저장 완료 · 홈 일정에 등록했어요');
@@ -2983,12 +3622,177 @@ async function submitForm(e) {
     }
   } else {
     state.reports.unshift(rec);
+    if (state.convertProspectId) {
+      linkProspectToReport(state.convertProspectId, rec.id, nowIso);
+      state.convertProspectId = null;
+    }
     saveLocal();
     renderAll();
     openReport(rec.id);
     toast('저장 완료 · 홈 일정에 등록했어요');
   }
 }
+
+/* =====================================================================
+   v2.2 · 가망고객 등록/수정 폼 · 판매 전환 · 등록 선택 시트
+   ===================================================================== */
+function syncPrDate(inpId, dispId, wrapId, clearId) {
+  const v = $(inpId).value;
+  const disp = $(dispId);
+  disp.textContent = v ? `${v} (${weekdayKo(v)})` : '선택 안 함';
+  disp.classList.toggle('date-ph', !v);
+  $(wrapId).classList.toggle('has-clear', !!v);
+  $(clearId).hidden = !v;
+}
+function updatePrDates() {
+  syncPrDate('inpPrContractEnd', 'prContractDisplay', 'prContractWrap', 'btnClearPrContract');
+  syncPrDate('inpPrRecallDate', 'prRecallDisplay', 'prRecallWrap', 'btnClearPrRecall');
+  updatePrRecallHint();
+}
+function updatePrRecallHint() {
+  const v = $('inpPrRecallDate').value;
+  const hint = $('prRecallHint');
+  if (!v) { hint.textContent = ''; hint.className = 'fhint-inline'; return; }
+  const d = diffDays(todayStr(), v);
+  if (d === 0) { hint.textContent = 'D-0 · 오늘 재콜 · 홈 노출'; hint.className = 'fhint-inline hot'; }
+  else if (d > 0 && d <= 7) { hint.textContent = `D-${d} · 임박 재콜 · 홈 노출`; hint.className = 'fhint-inline hot'; }
+  else if (d > 0) { hint.textContent = `D-${d} · 홈 노출`; hint.className = 'fhint-inline'; }
+  else { hint.textContent = `D+${-d} · 지난 재콜 · 홈 노출`; hint.className = 'fhint-inline hot'; }
+}
+function resetProspectForm() {
+  $('prFormTitle').textContent = '가망고객 등록';
+  $('btnProspectSave').textContent = '가망고객 저장';
+  $('inpPrName').value = '';
+  $('inpPrPhone').value = '';
+  $('inpPrDevice').value = '';
+  $('inpPrMonthly').value = '';
+  $('inpPrInstallment').value = '';
+  $('inpPrContractEnd').value = '';
+  $('inpPrNote').value = '';
+  $('inpPrRecallDate').value = '';
+  $('inpPrRecallMemo').value = '';
+  setChipValue('prBundle', null);
+  document.querySelectorAll('#prospectForm .field.invalid').forEach(el => el.classList.remove('invalid'));
+  updatePrDates();
+}
+function fillProspectForm(p) {
+  $('prFormTitle').textContent = '가망고객 수정';
+  $('btnProspectSave').textContent = '수정 저장';
+  $('inpPrName').value = p.customer_name || '';
+  $('inpPrPhone').value = p.phone || '';
+  $('inpPrDevice').value = p.current_device || '';
+  $('inpPrMonthly').value = p.monthly_fee != null ? Number(p.monthly_fee).toLocaleString('ko-KR') : '';
+  $('inpPrInstallment').value = p.remaining_installment != null ? Number(p.remaining_installment).toLocaleString('ko-KR') : '';
+  $('inpPrContractEnd').value = p.contract_end_date || '';
+  $('inpPrNote').value = p.special_note || '';
+  $('inpPrRecallDate').value = p.recall_date || '';
+  $('inpPrRecallMemo').value = p.recall_memo || '';
+  setChipValue('prBundle', p.bundle_discount || null);
+  document.querySelectorAll('#prospectForm .field.invalid').forEach(el => el.classList.remove('invalid'));
+  updatePrDates();
+}
+function openProspectForm(editId) {
+  state.prevTab = MAIN_TABS.includes(state.view) ? state.view : (state.prevTab || 'home');
+  state.convertProspectId = null;
+  state.editingProspectId = editId || null;
+  resetProspectForm();
+  if (editId) {
+    const p = state.prospects.find(x => x.id === editId);
+    if (p) fillProspectForm(p);
+  }
+  showView('prospect');
+}
+function collectProspectForm() {
+  const m = $('inpPrMonthly').value.replace(/\D/g, '');
+  const inst = $('inpPrInstallment').value.replace(/\D/g, '');
+  return {
+    customer_name: $('inpPrName').value.trim(),
+    phone: $('inpPrPhone').value.trim(),
+    current_device: $('inpPrDevice').value.trim() || null,
+    monthly_fee: m === '' ? null : Number(m),
+    remaining_installment: inst === '' ? null : Number(inst),
+    contract_end_date: $('inpPrContractEnd').value || null,
+    bundle_discount: getChipValue('prBundle') || null,
+    special_note: $('inpPrNote').value.trim() || null,
+    recall_date: $('inpPrRecallDate').value || null,
+    recall_memo: $('inpPrRecallMemo').value.trim() || null
+  };
+}
+function validateProspect(d) {
+  const errs = [];
+  if (!d.customer_name) errs.push(['customer_name', '고객성함을 입력해 주세요']);
+  if (!/^01[016789]-\d{3,4}-\d{4}$/.test(d.phone)) errs.push(['phone', '연락처를 010-0000-0000 형식으로 입력해 주세요']);
+  return errs;
+}
+function markProspectErrors(errs) {
+  document.querySelectorAll('#prospectForm .field.invalid').forEach(el => el.classList.remove('invalid'));
+  for (const [k] of errs) {
+    const f = document.querySelector(`#prospectForm .field[data-pfield="${k}"]`);
+    if (f) f.classList.add('invalid');
+  }
+  const first = document.querySelector('#prospectForm .field.invalid');
+  if (first) first.scrollIntoView({ 'behavior': 'smooth', block: 'center' });
+}
+function submitProspectForm(e) {
+  e.preventDefault();
+  const d = collectProspectForm();
+  const errs = validateProspect(d);
+  if (errs.length) { markProspectErrors(errs); toast(errs[0][1]); return; }
+  const nowIso = new Date().toISOString();
+  const editId = state.editingProspectId;
+  if (editId) {
+    const p = state.prospects.find(x => x.id === editId);
+    if (p) {
+      const prevRecall = p.recall_date || null;
+      Object.assign(p, d, { updated_at: nowIso });
+      if (p.recall_done && prevRecall !== (d.recall_date || null)) { p.recall_done = false; p.recall_done_at = null; }
+    }
+    state.editingProspectId = null;
+    saveProspects();
+    renderAll();
+    toast('가망고객 정보를 수정했어요');
+  } else {
+    const rec = Object.assign({
+      id: uid(), is_demo: false, store_name: localStorage.getItem(STORE_KEY) || null,
+      recall_done: false, recall_done_at: null, converted_report_id: null,
+      created_at: nowIso, updated_at: nowIso
+    }, d);
+    state.prospects.unshift(rec);
+    saveProspects();
+    renderAll();
+    toast(d.recall_date ? '가망고객 저장 · 재콜 예정일이 홈에 노출돼요' : '가망고객을 저장했어요');
+  }
+  goTab(state.prevTab || 'home');
+}
+// [v2.2] 판매 전환 — 가망고객의 성함·연락처·결합 정보를 판매고객등록 폼에 채워 바로 이동
+function convertProspect(pid) {
+  const p = state.prospects.find(x => x.id === pid);
+  if (!p || p.converted_report_id) return;
+  state.prevTab = MAIN_TABS.includes(state.view) ? state.view : 'customers';
+  state.editingProspectId = null;
+  resetFormDefaults();
+  state.convertProspectId = p.id;
+  $('inpCustomer').value = p.customer_name || '';
+  $('inpCtn').value = p.phone || '';
+  const mapped = PROSPECT_BUNDLE_TO_BUNDLE[p.bundle_discount] || null;
+  if (p.bundle_discount === '타사결합') {
+    $('inpFamilyMemo').value = '타사결합';
+  } else if (mapped) {
+    setChipValue('bundle', mapped);
+  }
+  if (p.bundle_discount) {
+    $('extraCard').classList.add('open');
+    $('extraBody').hidden = false;
+    $('extraToggle').setAttribute('aria-expanded', 'true');
+    updateExtraSummary();
+  }
+  document.querySelectorAll('#reportForm .field.invalid').forEach(el => el.classList.remove('invalid'));
+  $('consentCard').classList.remove('invalid');
+  showView('form');
+  toast('가망고객 정보를 불러왔어요 · 판매보고를 마저 작성해 주세요');
+}
+function openRegSheet() { $('regSheet').hidden = false; }
+function closeRegSheet() { $('regSheet').hidden = true; }
 
 /* =====================================================================
    판매보고 완료 화면 (복붙)
@@ -3074,8 +3878,80 @@ function bindEvents() {
   $('tabbar').addEventListener('click', e => {
     const b = e.target.closest('[data-tab]');
     if (b) { goTab(b.dataset.tab); return; }
-    if (e.target.closest('#tabNew')) openForm();
+    if (e.target.closest('#tabNew')) openRegSheet();
   });
+
+  // v2.2 · 등록 종류 선택 시트 — 판매고객등록 / 가망고객등록
+  $('regClose').addEventListener('click', closeRegSheet);
+  $('regSheet').addEventListener('click', e => { if (e.target === $('regSheet')) closeRegSheet(); });
+  $('regSalesBtn').addEventListener('click', () => { closeRegSheet(); openForm(); });
+  $('regProspectBtn').addEventListener('click', () => { closeRegSheet(); openProspectForm(); });
+  $('btnProspectBack').addEventListener('click', () => {
+    state.editingProspectId = null;
+    goTab(state.prevTab || 'home');
+  });
+
+  // v2.2 · 폼 상단 판매고객 / 가망고객 전환 버튼
+  document.querySelectorAll('.form-switch').forEach(sw => {
+    sw.addEventListener('click', e => {
+      const b = e.target.closest('.fs-btn');
+      if (!b) return;
+      if (b.dataset.switch === 'sales') { if (state.view !== 'form') openForm(); }
+      else if (state.view !== 'prospect') openProspectForm();
+    });
+  });
+
+  // v2.2 · 홈 요약 카드 → 해당 필터로 이동
+  $('sumRow').addEventListener('click', e => {
+    const c = e.target.closest('.sum-card');
+    if (!c) return;
+    state.filter = c.dataset.sumfilter;
+    renderHome();
+  });
+
+  // v2.2 · 고객 탭 유형 전환 (전체 / 판매고객 / 가망고객)
+  $('custTypeTabs').addEventListener('click', e => {
+    const b = e.target.closest('.tab');
+    if (!b) return;
+    state.custType = b.dataset.ctype;
+    if (state.custType !== 'sales') state.custFilter = 'all';
+    renderCustomers();
+  });
+
+  // v2.2 · 가망고객 등록/수정 폼 (결합할인 칩 · 입력 · 제출 · 연락처 자동 하이픈 · 금액 콤마 · 재콜 힌트)
+  $('prospectForm').addEventListener('click', e => {
+    const chip = e.target.closest('.chips .chip');
+    if (!chip) return;
+    const box = chip.closest('.chips');
+    const was = chip.classList.contains('on');
+    box.querySelectorAll('.chip').forEach(b => b.classList.remove('on'));
+    if (!was) chip.classList.add('on');
+    const f = document.querySelector('#prospectForm .field[data-pfield="bundle_discount"]');
+    if (f) f.classList.remove('invalid');
+  });
+  $('prospectForm').addEventListener('input', e => {
+    const field = e.target.closest('.field');
+    if (field) field.classList.remove('invalid');
+  });
+  $('prospectForm').addEventListener('submit', submitProspectForm);
+  $('inpPrPhone').addEventListener('input', e => {
+    const d = e.target.value.replace(/\D/g, '').slice(0, 11);
+    if (d.length <= 3) e.target.value = d;
+    else if (d.length <= 7) e.target.value = d.slice(0, 3) + '-' + d.slice(3);
+    else e.target.value = d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  });
+  ['inpPrMonthly', 'inpPrInstallment'].forEach(id => {
+    $(id).addEventListener('input', e => {
+      const digits = e.target.value.replace(/\D/g, '').slice(0, 9);
+      e.target.value = digits ? Number(digits).toLocaleString('ko-KR') : '';
+    });
+  });
+  ['inpPrRecallDate', 'inpPrContractEnd'].forEach(id => {
+    $(id).addEventListener('change', updatePrDates);
+    $(id).addEventListener('input', updatePrDates);
+  });
+  $('btnClearPrRecall').addEventListener('click', e => { e.preventDefault(); $('inpPrRecallDate').value = ''; updatePrDates(); });
+  $('btnClearPrContract').addEventListener('click', e => { e.preventDefault(); $('inpPrContractEnd').value = ''; updatePrDates(); });
 
   // 홈 — 필터 탭
   $('filterTabs').addEventListener('click', e => {
@@ -3113,8 +3989,13 @@ function bindEvents() {
     renderCustomers();
   });
   $('custList').addEventListener('click', e => {
-    const btn = e.target.closest('[data-action="cust-sms"]');
-    if (btn) openSmsFromCustomer(btn.dataset.id);
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const act = btn.dataset.action;
+    if (act === 'cust-sms') openSmsFromCustomer(btn.dataset.id);
+    else if (act === 'prospect-sms') openSmsFromProspect(btn.dataset.pid);
+    else if (act === 'prospect-edit') openProspectForm(btn.dataset.pid);
+    else if (act === 'prospect-convert') convertProspect(btn.dataset.pid);
   });
   $('custQueueBar').addEventListener('click', e => {
     if (e.target.closest('#btnCustQueue')) openCustomerQueue();
@@ -3246,7 +4127,10 @@ function bindEvents() {
   });
 
   // 폼 — 뒤로
-  $('btnFormBack').addEventListener('click', () => { goTab(state.prevTab || 'home'); });
+  $('btnFormBack').addEventListener('click', () => {
+    state.convertProspectId = null;
+    goTab(state.prevTab || 'home');
+  });
 
   // 폼 — 판매일 변경 시 자동 날짜 갱신
   $('inpSaleDate').addEventListener('change', updateAutoDates);
@@ -3307,6 +4191,7 @@ function bindEvents() {
     if (e.key !== 'Escape') return;
     if (!$('smsSheet').hidden) closeSmsSheet();
     if (!$('tplSheet').hidden) $('tplSheet').hidden = true;
+    if (!$('regSheet').hidden) closeRegSheet();
   });
 }
 
@@ -3331,9 +4216,16 @@ async function init() {
     if (!state.reports.length) state.reports = buildDemoReports();
     refreshDemoReports();
     saveLocal();
+
+    // v2.2 · 가망고객 (데모 3건 기본 포함 — 오늘 D-0 · D-2 임박 · 재콜 미정)
+    state.prospects = loadProspects().map(normalizeProspect);
+    if (!state.prospects.length) state.prospects = buildDemoProspects();
+    refreshDemoProspects();
+    saveProspects();
   }
   renderAll();
   resetFormDefaults();
+  resetProspectForm();
   renderTemplates();
 }
 init();
