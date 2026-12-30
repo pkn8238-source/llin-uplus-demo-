@@ -1,0 +1,3342 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E6007E">
+<title>올인U+ · 판매보고 · 영업관리</title>
+<style>
+@font-face{font-family:'Pretendard';src:url('fonts/Pretendard-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('fonts/Pretendard-SemiBold.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('fonts/Pretendard-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('fonts/Pretendard-ExtraBold.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
+
+:root{
+  --magenta:#E6007E;
+  --magenta-dark:#B8005F;
+  --magenta-tint:#FDEFF6;
+  --magenta-line:#F5C7DF;
+  --ink:#1B1C2E;
+  --ink-2:#404358;
+  --sub:#6C7084;
+  --ter:#969BAD;
+  --line:#E9E4EF;
+  --bg:#F5F4F8;
+  --card:#FFFFFF;
+  --amber:#C25E04;
+  --ok:#0E9F6E;
+  --danger:#D72C22;
+  --blue:#1E4F91;
+  --blue-dark:#173F75;
+  --blue-tint:#EEF4FD;
+  --blue-line:#CBDDF5;
+  --green:#0B7A55;
+  --green-tint:#EBF8F2;
+  --green-line:#C2E6D5;
+  --violet:#5B3FA8;
+  --violet-tint:#F1ECFB;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html,body{height:100%;margin:0}
+body{
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  background:#E9E7EF;color:var(--ink);line-height:1.4;-webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+button,input,textarea{font-family:inherit}
+button{cursor:pointer;border:none;background:none;padding:0;color:inherit}
+.app{position:relative;height:100vh;height:100dvh;max-width:430px;margin:0 auto;background:var(--bg);overflow:hidden}
+@media (min-width:500px){
+  .app{box-shadow:0 0 0 1px rgba(25,20,45,.05),0 24px 60px rgba(25,20,45,.14)}
+}
+.view{position:absolute;inset:0;display:none;flex-direction:column;background:var(--bg)}
+.view.active{display:flex}
+
+/* ---------- 상단 앱바 ---------- */
+.topbar{
+  flex:0 0 auto;height:58px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px;background:#fff;border-bottom:1px solid #EFEAF3;
+}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.logo{
+  width:34px;height:34px;border-radius:11px;flex:0 0 auto;
+  background:linear-gradient(135deg,#FF2D9C 0%,#E6007E 55%,#BD0066 100%);
+  color:#fff;font-weight:800;font-size:14px;letter-spacing:-.05em;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 10px rgba(230,0,126,.28);
+}
+.brand-name{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.15;color:var(--ink)}
+.brand-sub{font-size:9.5px;font-weight:500;color:var(--ter);letter-spacing:-.005em;margin-top:2px;line-height:1}
+.date-pill{
+  height:28px;padding:0 10px;border-radius:999px;background:#F5F3F8;border:1px solid #EAE5F0;
+  font-size:11px;font-weight:600;color:var(--ink-2);display:flex;align-items:center;
+  font-variant-numeric:tabular-nums;white-space:nowrap;flex:0 0 auto;
+}
+.icon-btn{
+  width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  color:var(--ink);flex:0 0 auto;
+}
+.icon-btn:active{background:#F2F0F6}
+.icon-btn svg{width:20px;height:20px}
+.topbar-title{font-size:16px;font-weight:700;letter-spacing:-.02em;flex:1 1 auto;text-align:left;margin-left:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar-title.no-back{margin-left:0;font-weight:800;font-size:17px}
+.topbar-side{width:36px;flex:0 0 auto;display:flex;justify-content:flex-end}
+
+.scroll{flex:1 1 auto;overflow-y:auto;padding:12px 16px 12px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.tab-scroll{padding-bottom:86px}
+
+/* ---------- 홈: 요약 카드 3개 ---------- */
+.sum-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sum-card{
+  border-radius:14px;padding:9px 10px 9px;display:flex;flex-direction:column;justify-content:space-between;
+  min-height:82px;border:1px solid var(--line);background:#fff;
+}
+.sum-plan{background:linear-gradient(160deg,#FFF2F9 0%,#FFFFFF 72%);border-color:#F7D4E6}
+.sum-vas{background:linear-gradient(160deg,#FFF7EA 0%,#FFFFFF 72%);border-color:#F5E0C3}
+.sum-opp{background:linear-gradient(160deg,#EEF4FD 0%,#FFFFFF 72%);border-color:#D3E0F3}
+.sum-top{display:flex;flex-direction:column;gap:5px}
+.sum-ic{width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center}
+.sum-ic svg{width:13px;height:13px}
+.sum-plan .sum-ic{background:#FCDDED;color:#C40069}
+.sum-vas .sum-ic{background:#FBE6C9;color:#B45309}
+.sum-opp .sum-ic{background:#DCE9FB;color:#2557A7}
+.sum-label{
+  font-size:10.5px;font-weight:600;color:var(--sub);letter-spacing:-.02em;
+  line-height:1.28;word-break:keep-all;
+}
+.sum-val{display:flex;align-items:baseline;gap:2px;margin-top:5px}
+.sum-val b{font-size:23px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.sum-plan .sum-val b{color:#D1006F}
+.sum-vas .sum-val b{color:#BE5A04}
+.sum-opp .sum-val b{color:#1F478C}
+.sum-val span{font-size:10.5px;font-weight:600;color:var(--ter)}
+
+/* ---------- 필터 탭 ---------- */
+.tabs{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:#EAE7F0;
+  border-radius:12px;padding:3px;margin-top:11px;
+}
+.tabs.five{grid-template-columns:repeat(5,1fr)}
+.tab{
+  height:42px;border-radius:9px;font-size:10.5px;font-weight:600;color:var(--sub);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  line-height:1.15;letter-spacing:-.02em;padding:0 2px;white-space:nowrap;
+}
+.tabs.five .tab{height:44px;font-size:10px;padding:0 1px}
+.tab small{font-size:8.5px;font-weight:500;color:var(--ter);letter-spacing:-.02em}
+.tabs.five .tab small{font-size:8px}
+.tab.on{background:#fff;color:var(--magenta);box-shadow:0 1px 4px rgba(30,20,50,.12)}
+.tab.on small{color:var(--magenta);opacity:.8}
+
+/* ---------- 홈: 이번 달 판매 · 순차문자 스트립 ---------- */
+.month-strip{
+  margin-top:9px;display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:0 2px;font-size:10px;font-weight:500;color:var(--ter);letter-spacing:-.01em;line-height:1.3;
+}
+.month-strip .ms-text{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.month-strip b{color:var(--sub);font-weight:700}
+.month-strip .msep{color:#C6C9D6;margin:0 1px}
+.strip-link{
+  flex:0 0 auto;height:24px;padding:0 8px;border-radius:8px;background:#fff;border:1px solid #E6E1EE;
+  font-size:10px;font-weight:700;color:var(--magenta-dark);white-space:nowrap;letter-spacing:-.01em;
+  display:inline-flex;align-items:center;gap:2px;
+}
+.strip-link:active{background:#FBF3F8}
+
+/* ---------- 홈: 예정 · 영업 기회 카드 ---------- */
+.sched-list{margin-top:9px;display:flex;flex-direction:column;gap:8px}
+.sc-card{
+  background:#fff;border:1px solid #ECE7F1;border-radius:16px;padding:10px 12px 11px;
+  box-shadow:0 1px 2px rgba(25,20,45,.03);
+}
+.sc-card.is-done{background:#FCFCFD;border-color:#E6ECE9}
+.sc-top{display:flex;align-items:center;gap:5px;min-width:0}
+.sc-top-r{margin-left:auto;display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.dd{
+  height:21px;padding:0 7px;border-radius:7px;font-size:10.5px;font-weight:700;
+  display:inline-flex;align-items:center;letter-spacing:-.01em;white-space:nowrap;flex:0 0 auto;
+  font-variant-numeric:tabular-nums;
+}
+.dd.today{background:var(--magenta);color:#fff;box-shadow:0 2px 6px rgba(230,0,126,.28)}
+.dd.soon{background:#FFEED6;color:#AC5306;border:1px solid #F5D8AC}
+.dd.future{background:#F0EFF5;color:#585C70}
+.dd.over{background:#FCE7E5;color:#C22B22;border:1px solid #F4C6C2}
+.kind{
+  height:21px;padding:0 7px;border-radius:7px;font-size:10px;font-weight:700;
+  display:inline-flex;align-items:center;white-space:nowrap;letter-spacing:-.015em;flex:0 0 auto;
+}
+.kind.plan{background:var(--magenta-tint);color:var(--magenta-dark)}
+.kind.vas{background:#FFF2E0;color:#AA5407}
+.kind.o-internet{background:var(--blue-tint);color:var(--blue)}
+.kind.o-upgrade{background:#E7F6F1;color:#0B6B52}
+.kind.o-bundle{background:var(--violet-tint);color:var(--violet)}
+.done-chip{
+  height:19px;padding:0 6px;border-radius:6px;background:#EAF8F2;color:#0B7A55;font-size:9px;font-weight:700;
+  display:inline-flex;align-items:center;border:1px solid #BFE6D5;white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.demo-chip{
+  margin-left:auto;height:19px;padding:0 6px;border-radius:6px;background:#F4F3F7;color:#878C9D;
+  font-size:9px;font-weight:600;display:inline-flex;align-items:center;border:1px dashed #D6D3DF;
+  letter-spacing:-.01em;white-space:nowrap;flex:0 0 auto;
+}
+.sc-top-r .demo-chip{margin-left:0}
+.sc-line{
+  display:flex;align-items:baseline;gap:4px;margin-top:6px;min-width:0;
+  white-space:nowrap;overflow:hidden;letter-spacing:-.01em;
+}
+.sc-store{font-size:11.5px;font-weight:700;color:var(--ink-2);flex:0 0 auto}
+.sc-line .sep{color:#C6C9D6;font-size:11px;flex:0 0 auto}
+.sc-name{font-size:14px;font-weight:700;color:var(--ink);flex:0 0 auto;letter-spacing:-.02em}
+.sc-ctn{font-size:12px;font-weight:500;color:var(--ink-2);font-variant-numeric:tabular-nums;flex:0 0 auto}
+.sc-staff{font-size:11.5px;font-weight:600;color:var(--sub);flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+.sc-target{
+  margin-top:6px;display:flex;align-items:center;gap:8px;background:#FAF8FC;
+  border:1px solid #EFE9F4;border-radius:11px;padding:5px 10px 6px;
+}
+.sc-tleft{flex:1 1 auto;min-width:0}
+.sc-tlabel{display:flex;align-items:center;gap:4px;font-size:9.5px;font-weight:600;color:var(--sub);letter-spacing:-.01em}
+.sc-tlabel i{width:5px;height:5px;border-radius:50%;display:inline-block;flex:0 0 auto}
+.plan-dot{background:var(--magenta)}
+.vas-dot{background:#E28A1A}
+.internet-dot{background:#2E6CC4}
+.upgrade-dot{background:#0E9F6E}
+.bundle-dot{background:#6D4FC4}
+.sc-tval{
+  font-size:13.5px;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin-top:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.sc-tright{flex:0 0 auto;text-align:right}
+.sc-date{font-size:11.5px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums;line-height:1.25}
+.sc-term{font-size:9.5px;font-weight:500;color:var(--ter);margin-top:1px}
+
+/* ---------- 카드 액션: 전화 / 문자 / 완료 ---------- */
+.card-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:7px}
+.card-actions.two{grid-template-columns:repeat(2,1fr)}
+.act{
+  height:38px;border-radius:10px;border:1px solid transparent;
+  display:flex;align-items:center;justify-content:center;gap:4px;
+  font-size:12px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;text-decoration:none;
+}
+.act svg{width:14px;height:14px;flex:0 0 auto}
+.act:active{transform:translateY(1px)}
+.act.call{background:var(--green-tint);border-color:var(--green-line);color:var(--green)}
+.act.call:active{background:#DFF3EB}
+.act.sms{background:var(--blue-tint);border-color:var(--blue-line);color:var(--blue)}
+.act.sms:active{background:#E1ECFA}
+.act.done{background:#FFF4FA;border-color:#F2C3DB;color:var(--magenta-dark)}
+.act.done:active{background:#FCE7F2}
+.act.done.is-done{background:#EAF8F2;border-color:#BFE6D5;color:#0B7A55}
+
+.empty{
+  margin-top:9px;background:#fff;border:1px dashed #DCD7E5;border-radius:16px;
+  padding:30px 20px 28px;text-align:center;
+}
+.empty-ic{
+  width:44px;height:44px;margin:0 auto 10px;border-radius:14px;background:#F5F2F9;
+  display:flex;align-items:center;justify-content:center;color:#A9ADBC;
+}
+.empty-ic svg{width:22px;height:22px}
+.empty-t{font-size:13.5px;font-weight:700;color:var(--ink-2);letter-spacing:-.01em}
+.empty-s{font-size:11px;font-weight:500;color:var(--ter);margin-top:4px;line-height:1.45;word-break:keep-all}
+.mode-note{margin-top:10px;text-align:center;font-size:9.5px;font-weight:500;color:#A9ADBC;line-height:1.4}
+
+/* ---------- 하단 탭바 (홈 / 고객 / + 등록 / 문자) ---------- */
+.tabbar{
+  position:absolute;left:0;right:0;bottom:0;z-index:20;
+  display:grid;grid-template-columns:repeat(4,1fr);align-items:center;
+  height:calc(60px + env(safe-area-inset-bottom, 0px));
+  padding:0 8px env(safe-area-inset-bottom, 0px);
+  background:rgba(255,255,255,.97);
+  border-top:1px solid #E9E4EF;
+  box-shadow:0 -6px 18px rgba(25,20,45,.05);
+}
+.tb-btn{
+  height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-size:10.5px;font-weight:600;color:var(--ter);letter-spacing:-.01em;white-space:nowrap;
+}
+.tb-btn svg{width:22px;height:22px}
+.tb-btn.on{color:var(--magenta)}
+.tb-btn.tb-add{align-items:center;justify-content:center}
+.tb-add span{
+  display:flex;align-items:center;justify-content:center;gap:4px;height:38px;padding:0 14px;border-radius:13px;
+  background:linear-gradient(180deg,#F0118D 0%,#E6007E 100%);color:#fff;
+  font-size:12.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;
+  box-shadow:0 5px 12px rgba(230,0,126,.30);
+}
+.tb-add span svg{width:15px;height:15px}
+.tb-add:active span{transform:translateY(1px)}
+
+/* ---------- 고객 탭 ---------- */
+.cust-search{position:relative}
+.cust-search>svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#A6ABBA;pointer-events:none}
+.cust-search input{
+  height:44px;width:100%;border:1px solid #E3DEEA;border-radius:13px;background:#fff;
+  padding:0 40px 0 36px;font-size:13px;font-weight:600;color:var(--ink);letter-spacing:-.01em;outline:none;
+  transition:border-color .12s,box-shadow .12s;
+}
+.cust-search input::placeholder{color:#A6ABBA;font-weight:500;font-size:12px}
+.cust-search input:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(230,0,126,.10)}
+.cust-clear{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:#8C90A2;
+}
+.cust-clear svg{width:13px;height:13px}
+.cust-clear:active{background:#F2F0F6}
+.fchips{display:flex;gap:6px;margin-top:9px;overflow-x:auto;scrollbar-width:none}
+.fchips::-webkit-scrollbar{display:none}
+.fchip{
+  height:32px;padding:0 8px;border-radius:999px;background:#fff;border:1px solid #E3DEEA;
+  font-size:11px;font-weight:600;color:var(--sub);white-space:nowrap;flex:0 0 auto;
+  display:inline-flex;align-items:center;gap:3px;letter-spacing:-.01em;
+}
+.fchip b{font-size:10px;font-weight:700;color:var(--ter);font-variant-numeric:tabular-nums}
+.fchip.on{background:var(--magenta);border-color:var(--magenta);color:#fff;box-shadow:0 3px 8px rgba(230,0,126,.24)}
+.fchip.on b{color:rgba(255,255,255,.92)}
+.queue-bar{
+  margin-top:9px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:#FFF7FB;border:1px solid #F5D2E4;border-radius:13px;padding:7px 8px 7px 12px;
+}
+.qb-text{font-size:11px;font-weight:500;color:var(--ink-2);letter-spacing:-.01em;line-height:1.3;min-width:0}
+.qb-text b{font-weight:700;color:var(--magenta-dark)}
+.qb-btn{
+  flex:0 0 auto;height:32px;padding:0 11px;border-radius:10px;background:var(--magenta);color:#fff;
+  font-size:11px;font-weight:700;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:3px;
+  box-shadow:0 3px 8px rgba(230,0,126,.22);white-space:nowrap;
+}
+.qb-btn svg{width:12px;height:12px}
+.qb-btn:active{transform:translateY(1px)}
+
+.cust-list{margin-top:9px;display:flex;flex-direction:column;gap:8px}
+.cu-card{background:#fff;border:1px solid #ECE7F1;border-radius:16px;padding:11px 12px 11px;box-shadow:0 1px 2px rgba(25,20,45,.03)}
+.cu-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.cu-name{font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
+.cu-sub{font-size:11px;font-weight:600;color:var(--ter);margin-left:5px;letter-spacing:-.01em;white-space:nowrap}
+.cu-ctn{font-size:12px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums;margin-top:2px;letter-spacing:.01em}
+.bundle-chip{flex:0 0 auto;height:22px;padding:0 8px;border-radius:8px;font-size:10px;font-weight:700;display:inline-flex;align-items:center;white-space:nowrap;letter-spacing:-.01em}
+.b-joined{background:#E7F6F1;color:#0B6B52;border:1px solid #BFE6D5}
+.b-together{background:var(--blue-tint);color:var(--blue);border:1px solid var(--blue-line)}
+.b-none{background:#FFF1DC;color:#A85205;border:1px solid #F5D8AC}
+.b-check{background:#F2F1F6;color:#62667A;border:1px solid #E1DEE9}
+.b-null{background:#FAF8FC;color:#969BAD;border:1px dashed #D6D3DF}
+.cu-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.cu-box{background:#FAF9FC;border:1px solid #EFEBF4;border-radius:11px;padding:6px 9px 7px;min-width:0}
+.cu-bl{font-size:9.5px;font-weight:600;color:var(--ter);letter-spacing:-.01em;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cu-car{font-weight:700;color:var(--sub)}
+.cu-bv{margin-top:2px;font-size:11.5px;font-weight:700;color:var(--ink-2);letter-spacing:-.015em;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden}
+.cu-bv .cu-muted{color:var(--ter);font-weight:600}
+.dchip{font-style:normal;font-size:9.5px;font-weight:800;height:18px;padding:0 5px;border-radius:6px;display:inline-flex;align-items:center;flex:0 0 auto;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.dchip.d-hot{background:#FCE3F0;color:#B8005F}
+.dchip.d-warm{background:#FFEED6;color:#AC5306}
+.dchip.d-cool{background:#EAF2FC;color:#1F4E8C}
+.dchip.d-over{background:#FCE7E5;color:#C22B22}
+.cu-line{display:flex;align-items:baseline;gap:6px;margin-top:6px;min-width:0}
+.cu-k{flex:0 0 auto;font-size:9.5px;font-weight:700;color:var(--ter);letter-spacing:-.01em;white-space:nowrap}
+.cu-v{font-size:11px;font-weight:600;color:var(--ink-2);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cu-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.cu-tag{height:21px;padding:0 7px;border-radius:7px;background:var(--violet-tint);color:var(--violet);font-size:9.5px;font-weight:700;display:inline-flex;align-items:center;letter-spacing:-.01em;white-space:nowrap}
+
+/* ---------- 문자 템플릿 탭 ---------- */
+.tpl-note{display:flex;gap:7px;align-items:flex-start;background:#fff;border:1px solid #ECE7F1;border-radius:13px;padding:9px 11px;font-size:10.5px;font-weight:500;color:var(--sub);line-height:1.45;letter-spacing:-.01em;word-break:keep-all}
+.tpl-note svg{width:14px;height:14px;flex:0 0 auto;margin-top:1px;color:var(--magenta)}
+.tpl-list{margin-top:8px;display:flex;flex-direction:column;gap:7px}
+.tpl-card{background:#fff;border:1px solid #ECE7F1;border-radius:14px;padding:9px 12px 10px}
+.tpl-head{display:flex;align-items:center;gap:6px;min-width:0}
+.tpl-no{width:18px;height:18px;border-radius:6px;background:var(--magenta-tint);color:var(--magenta-dark);font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.tpl-name{font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tpl-mod{flex:0 0 auto;font-size:8.5px;font-weight:700;color:var(--blue);background:var(--blue-tint);border-radius:5px;padding:1px 5px;white-space:nowrap}
+.tpl-edit{margin-left:auto;flex:0 0 auto;height:26px;padding:0 9px;border-radius:8px;background:#FFF4FA;border:1px solid #F2C3DB;color:var(--magenta-dark);font-size:10.5px;font-weight:700}
+.tpl-edit:active{background:#FCE7F2}
+.tpl-vars{margin-top:4px;font-size:9.5px;font-weight:600;color:var(--ter);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tpl-vars b{color:#7C6BB8;font-weight:700}
+.tpl-prev{
+  margin-top:4px;font-size:11px;font-weight:500;color:var(--ink-2);line-height:1.46;letter-spacing:-.01em;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;
+}
+
+/* ---------- 하단 고정 버튼 (폼 · 완료 화면) ---------- */
+.dock{flex:0 0 auto;padding:8px 16px calc(12px + env(safe-area-inset-bottom, 0px));background:var(--bg)}
+.cta{
+  width:100%;height:52px;border-radius:15px;
+  background:linear-gradient(180deg,#F0118D 0%,#E6007E 100%);color:#fff;
+  font-size:15.5px;font-weight:700;letter-spacing:-.02em;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  box-shadow:0 8px 18px rgba(230,0,126,.28);
+}
+.cta:active{transform:translateY(1px);box-shadow:0 4px 10px rgba(230,0,126,.24)}
+.cta svg{width:17px;height:17px;flex:0 0 auto}
+.cta.ghost{
+  background:#fff;color:var(--ink-2);border:1px solid #E1DBEA;box-shadow:none;
+}
+.cta.ghost:active{background:#F6F4FA}
+.cta.soft{
+  background:#FFF2F9;color:var(--magenta-dark);border:1px solid #F2C3DB;box-shadow:none;
+  height:46px;font-size:14px;
+}
+.cta.soft:active{background:#FCE7F2}
+.cta.soft.mb{margin-bottom:8px}
+.dock-row{display:flex;gap:8px}
+.dock-row .cta{flex:1 1 auto}
+.dock-row .cta.ghost{flex:0 0 88px}
+
+/* ---------- 판매보고 입력폼 ---------- */
+.form-scroll{padding:11px 16px 18px}
+.fcard{
+  background:#fff;border:1px solid #ECE7F1;border-radius:16px;
+  padding:12px 13px 13px;margin-bottom:9px;
+}
+.fcard-title{
+  display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--ink-2);
+  letter-spacing:-.01em;margin-bottom:10px;
+}
+.fcard-title i{width:3px;height:11px;border-radius:2px;background:var(--magenta);display:inline-block}
+.fcard-title span{margin-left:auto;font-size:9.5px;font-weight:500;color:var(--ter)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.field{display:flex;flex-direction:column;min-width:0;margin-bottom:10px}
+.field:last-child{margin-bottom:0}
+.flabel{
+  display:flex;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--sub);
+  margin:0 2px 5px;letter-spacing:-.01em;line-height:1.2;min-height:16px;
+}
+.flabel em{color:var(--magenta);font-style:normal;font-weight:700}
+.flabel .autodate{
+  margin-left:auto;display:inline-flex;align-items:center;height:18px;padding:0 7px;
+  border-radius:999px;background:var(--magenta-tint);border:1px solid var(--magenta-line);
+  color:var(--magenta-dark);font-size:9.5px;font-weight:700;letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.fhint-inline{margin-left:auto;font-size:9.5px;font-weight:600;color:var(--ter);letter-spacing:-.01em;white-space:nowrap}
+.fhint-inline.hot{color:#AC5306}
+.inp{
+  height:42px;width:100%;border:1px solid #E3DEEA;border-radius:11px;background:#fff;
+  padding:0 11px;font-size:13.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em;
+  outline:none;transition:border-color .12s,box-shadow .12s;
+}
+.inp::placeholder{color:#A6ABBA;font-weight:500;font-size:12.5px;letter-spacing:-.02em}
+.inp:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(230,0,126,.10)}
+textarea.inp{height:auto;min-height:62px;padding:9px 11px;resize:none;line-height:1.45;display:block}
+.inp-wrap{position:relative}
+.inp-suffix{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  font-size:12px;font-weight:600;color:var(--ter);pointer-events:none;
+}
+.inp.has-suffix{padding-right:28px}
+input[type="date"].inp{appearance:none;-webkit-appearance:none;text-align:left}
+input[type="date"].inp::-webkit-date-and-time-value{text-align:left}
+input[type="date"].inp::-webkit-calendar-picker-indicator{opacity:.45}
+
+/* 날짜 입력: 네이티브 date 피커는 그대로 쓰고, 표시만 'YYYY-MM-DD (요일)' 로 통일 */
+.date-wrap{position:relative;height:42px}
+.date-native{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:2}
+.date-display{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:0 11px;border:1px solid #E3DEEA;border-radius:11px;background:#fff;
+  font-size:13.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.date-display svg{width:15px;height:15px;color:#A6ABBA;flex:0 0 auto}
+.date-display .date-ph{color:#A6ABBA;font-weight:500;font-size:12.5px}
+.date-wrap:focus-within .date-display{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(230,0,126,.10)}
+.date-wrap.disabled{opacity:.5;pointer-events:none}
+.date-wrap.has-clear .date-display{padding-right:32px}
+.date-clear{
+  position:absolute;right:30px;top:50%;transform:translateY(-50%);z-index:3;
+  width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:#8C90A2;background:#F3F1F7;
+}
+.date-clear svg{width:11px;height:11px}
+.date-clear:active{background:#E8E5EF}
+.field.invalid .date-display{border-color:#E0524B;box-shadow:0 0 0 3px rgba(224,82,75,.10)}
+
+.seg{display:grid;gap:7px}
+.seg.cols-2{grid-template-columns:repeat(2,1fr)}
+.seg.cols-3{grid-template-columns:repeat(3,1fr)}
+.opt{
+  height:42px;border:1px solid #E3DEEA;border-radius:11px;background:#fff;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  font-size:12.5px;font-weight:600;color:var(--sub);letter-spacing:-.01em;padding:0 6px;
+  white-space:nowrap;
+}
+.opt .ck{
+  width:15px;height:15px;border-radius:50%;border:1.5px solid #C5CAD8;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.opt .ck svg{width:9px;height:9px;opacity:0;color:#fff}
+.opt.on{
+  border-color:var(--magenta);background:var(--magenta-tint);color:var(--magenta-dark);
+  box-shadow:inset 0 0 0 .5px var(--magenta);
+}
+.opt.on .ck{border-color:var(--magenta);background:var(--magenta)}
+.opt.on .ck svg{opacity:1}
+.opt:active{transform:translateY(1px)}
+
+.field.invalid .inp{border-color:#E0524B;box-shadow:0 0 0 3px rgba(224,82,75,.10)}
+.field.invalid .flabel{color:var(--danger)}
+.field.invalid .seg .opt{border-color:#EDB3AE}
+.field.invalid .flabel em{color:var(--danger)}
+
+/* 접을 수 있는 영업 정보 추가 입력 */
+.xcard{padding:0;overflow:hidden}
+.xhead{width:100%;display:flex;align-items:center;gap:6px;padding:12px 13px;text-align:left}
+.xhead .xt{font-size:11.5px;font-weight:700;color:var(--ink-2);letter-spacing:-.01em;display:flex;align-items:center;gap:5px;white-space:nowrap;flex:0 0 auto}
+.xhead .xt i{width:3px;height:11px;border-radius:2px;background:var(--magenta);display:inline-block}
+.xhead .xt em{font-style:normal;font-size:9px;font-weight:700;color:var(--ter);background:#F4F3F7;border-radius:5px;padding:1px 5px}
+.xhead .xs{margin-left:auto;font-size:10px;font-weight:600;color:var(--ter);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.xhead .xchev{width:16px;height:16px;color:#A6ABBA;flex:0 0 auto;transition:transform .15s}
+.xcard.open .xchev{transform:rotate(180deg)}
+.xbody{padding:2px 13px 13px;border-top:1px dashed #E5E0EE}
+.xbody .field{margin-top:11px}
+.chips{display:grid;gap:7px}
+.chips.cols-2{grid-template-columns:repeat(2,1fr)}
+.chips.cols-3{grid-template-columns:repeat(3,1fr)}
+.chips.cols-5{grid-template-columns:repeat(5,1fr);gap:5px}
+.chips.wrap{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  height:38px;border:1px solid #E3DEEA;border-radius:10px;background:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:600;color:var(--sub);letter-spacing:-.01em;white-space:nowrap;padding:0 4px;
+}
+.chips.cols-5 .chip{height:36px;font-size:11.5px;padding:0 2px}
+.chips.wrap .chip{height:34px;padding:0 10px;border-radius:999px;font-size:11.5px}
+.chip.on{border-color:var(--magenta);background:var(--magenta-tint);color:var(--magenta-dark);box-shadow:inset 0 0 0 .5px var(--magenta);font-weight:700}
+.chip:active{transform:translateY(1px)}
+.ro-box{display:flex;align-items:center;justify-content:space-between;gap:6px;height:42px;padding:0 11px;border:1px dashed #D9D4E3;border-radius:11px;background:#FAF9FC}
+.ro-box #upgradeDisplay{font-size:13.5px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ro-sub{font-size:10px;font-weight:600;color:var(--ter);white-space:nowrap}
+.fhint{font-size:10px;font-weight:500;color:var(--ter);margin-top:5px;padding:0 2px;line-height:1.4;letter-spacing:-.01em}
+
+.consent{
+  display:flex;align-items:flex-start;gap:9px;background:#fff;border:1px solid #ECE7F1;
+  border-radius:16px;padding:12px 13px;margin-bottom:9px;cursor:pointer;position:relative;
+}
+.consent input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.cbx{
+  width:20px;height:20px;border-radius:7px;border:1.5px solid #C9CEDC;background:#fff;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-top:1px;
+  transition:background .12s,border-color .12s;
+}
+.cbx svg{width:12px;height:12px;color:#fff;opacity:0}
+.consent input:checked + .cbx{background:var(--magenta);border-color:var(--magenta)}
+.consent input:checked + .cbx svg{opacity:1}
+.consent input:focus-visible + .cbx{box-shadow:0 0 0 3px rgba(230,0,126,.18)}
+.consent-t{font-size:12px;font-weight:700;color:var(--ink);letter-spacing:-.01em;line-height:1.35}
+.consent-t em{color:var(--magenta);font-style:normal;margin-left:3px}
+.consent-s{font-size:10.5px;font-weight:500;color:var(--ter);margin-top:2px;line-height:1.4;letter-spacing:-.01em;word-break:keep-all}
+.consent.invalid{border-color:#E0524B;background:#FFF9F9}
+.consent.invalid .cbx{border-color:#E0524B}
+.consent.invalid .consent-t em{color:var(--danger)}
+
+/* ---------- 판매보고 완료(복붙용) ---------- */
+.report-scroll{padding:11px 16px 12px}
+.ok-banner{
+  display:flex;align-items:center;gap:10px;background:#ECF9F3;border:1px solid #C6EBD9;
+  border-radius:14px;padding:10px 12px;margin-bottom:9px;
+}
+.ok-ic{
+  width:28px;height:28px;border-radius:50%;background:var(--ok);color:#fff;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.ok-ic svg{width:15px;height:15px}
+.ok-t{font-size:13px;font-weight:700;color:#0B6B4C;letter-spacing:-.01em}
+.ok-s{font-size:10.5px;font-weight:500;color:#3D8E73;margin-top:1px;line-height:1.35;letter-spacing:-.01em}
+.report-card{background:#fff;border:1px solid #ECE7F1;border-radius:16px;padding:12px 14px 14px}
+.report-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.report-title{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--ink-2);letter-spacing:-.01em}
+.report-title .hash{color:var(--magenta);font-weight:800}
+.report-tag{font-size:9px;font-weight:600;color:var(--ter);background:#F5F3F8;border:1px solid #ECE9F2;border-radius:6px;padding:2px 6px;letter-spacing:-.01em}
+pre#reportText{
+  margin:0;font-family:inherit;font-size:12.5px;line-height:1.63;font-weight:500;color:var(--ink);
+  white-space:pre-wrap;word-break:break-all;letter-spacing:-.005em;
+  user-select:text;-webkit-user-select:text;
+  padding-top:9px;border-top:1px dashed #E5E0EE;
+}
+.copy-hint{
+  margin-top:9px;display:flex;align-items:flex-start;gap:6px;
+  font-size:10.5px;font-weight:500;color:var(--ter);line-height:1.4;padding:0 2px;letter-spacing:-.01em;
+}
+.copy-hint svg{width:13px;height:13px;flex:0 0 auto;margin-top:1px}
+.copy-hint b{color:var(--sub);font-weight:700}
+
+/* ---------- 토스트 ---------- */
+.toast{
+  position:fixed;left:50%;bottom:92px;transform:translate(-50%,14px);
+  background:rgba(27,24,42,.94);color:#fff;font-size:12px;font-weight:600;letter-spacing:-.01em;
+  padding:10px 15px;border-radius:12px;box-shadow:0 10px 24px rgba(20,15,40,.28);
+  opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;
+  max-width:calc(100vw - 40px);text-align:center;z-index:80;line-height:1.35;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 바텀 시트 (문자 발송 · 템플릿 수정 · 로그인) ---------- */
+.sheet-backdrop{
+  position:fixed;inset:0;background:rgba(20,16,32,.45);z-index:60;
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.sheet-backdrop[hidden]{display:none}
+.sheet{
+  width:100%;max-width:430px;background:#fff;border-radius:20px 20px 0 0;
+  padding:10px 18px calc(16px + env(safe-area-inset-bottom, 0px));
+  max-height:94dvh;overflow-y:auto;scrollbar-width:none;
+}
+.sheet::-webkit-scrollbar{display:none}
+.sheet-handle{width:36px;height:4px;border-radius:99px;background:#DDD9E6;margin:0 auto 12px}
+.sheet-title{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.sheet-sub{font-size:11px;color:var(--ter);margin:4px 0 12px;line-height:1.4}
+.sheet .inp{margin-top:8px}
+.link-btn{width:100%;height:40px;font-size:12px;font-weight:600;color:var(--sub);margin-top:4px}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:9px}
+.sheet-head .sheet-sub{margin:2px 0 0}
+.sheet-x{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--sub);flex:0 0 auto}
+.sheet-x svg{width:18px;height:18px}
+.sheet-x:active{background:#F2F0F6}
+
+.sms-who{display:flex;align-items:center;gap:6px;background:#FAF8FC;border:1px solid #EFE9F4;border-radius:12px;padding:8px 11px;min-width:0}
+.sms-who .w-name{font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
+.sms-who .w-ctn{font-size:12px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sms-who .w-sub{margin-left:auto;font-size:10px;font-weight:600;color:var(--ter);white-space:nowrap;flex:0 0 auto}
+.sms-tpl{display:flex;gap:5px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.sms-tpl::-webkit-scrollbar{display:none}
+.tchip{
+  flex:0 0 auto;height:32px;padding:0 10px;border-radius:999px;border:1px solid #E3DEEA;background:#fff;
+  font-size:11px;font-weight:600;color:var(--sub);display:inline-flex;align-items:center;white-space:nowrap;letter-spacing:-.01em;
+}
+.tchip.on{border-color:var(--magenta);background:var(--magenta-tint);color:var(--magenta-dark);box-shadow:inset 0 0 0 .5px var(--magenta);font-weight:700}
+.sms-label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 2px 5px}
+.sms-label b{font-size:10.5px;font-weight:700;color:var(--sub);letter-spacing:-.01em;white-space:nowrap}
+.sms-label span{font-size:10px;font-weight:500;color:var(--ter);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+textarea.sms-text{
+  width:100%;min-height:104px;max-height:168px;border:1px solid #E3DEEA;border-radius:13px;background:#fff;
+  padding:10px 12px;font-size:13px;line-height:1.55;font-weight:500;color:var(--ink);letter-spacing:-.01em;
+  resize:none;outline:none;display:block;overflow-y:auto;
+}
+textarea.sms-text:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(230,0,126,.10)}
+.sms-sub{margin-top:6px;font-size:10px;font-weight:500;color:var(--ter);line-height:1.5;letter-spacing:-.01em;word-break:keep-all}
+.sms-sub b{color:var(--sub);font-weight:700}
+.sms-warn{margin-top:6px;font-size:10.5px;font-weight:600;color:#A85205;background:#FFF5E5;border:1px solid #F5D8AC;border-radius:9px;padding:6px 9px;line-height:1.4;letter-spacing:-.01em}
+.sms-actions{display:flex;gap:7px;margin-top:11px}
+.sms-actions .cta{height:48px;flex:1 1 auto;font-size:14.5px;border-radius:14px}
+.sms-actions .cta.ghost{flex:0 0 92px;font-size:12.5px}
+.sms-actions .cta.ghost.sq{flex:0 0 104px}
+.sms-actions .cta:disabled{opacity:.6}
+.sms-queue{margin-top:11px;border-top:1px dashed #E5E0EE;padding-top:10px}
+.sms-qnote{font-size:10.5px;font-weight:500;color:var(--ter);line-height:1.45;letter-spacing:-.01em}
+.sms-qnote b{color:var(--ink-2);font-weight:700}
+.sms-qpos{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:7px;background:var(--violet-tint);color:var(--violet);font-size:10px;font-weight:700;margin-right:5px;font-variant-numeric:tabular-nums}
+.sms-next{
+  margin-top:8px;width:100%;height:44px;border-radius:12px;background:var(--blue-tint);border:1px solid var(--blue-line);
+  color:var(--blue);font-size:12.5px;font-weight:700;letter-spacing:-.01em;
+  display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;
+}
+.sms-next svg{width:14px;height:14px;flex:0 0 auto}
+.sms-next.ready{background:var(--magenta);border-color:var(--magenta);color:#fff;box-shadow:0 5px 12px rgba(230,0,126,.26)}
+.sms-next:active{transform:translateY(1px)}
+
+.var-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.vchip{height:26px;padding:0 8px;border-radius:8px;background:var(--violet-tint);border:1px solid #DDD4F2;color:var(--violet);font-size:10px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.vchip:active{background:#E6DDF9}
+textarea.tpl-text{
+  width:100%;min-height:150px;max-height:240px;border:1px solid #E3DEEA;border-radius:13px;background:#fff;
+  padding:10px 12px;font-size:12.5px;line-height:1.55;font-weight:500;color:var(--ink);letter-spacing:-.01em;
+  resize:none;outline:none;display:block;margin-top:8px;
+}
+textarea.tpl-text:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(230,0,126,.10)}
+
+/* ---------- v2.1 · 가족 구성원 (자사 U+ + 타사) ---------- */
+.home-search{margin-top:9px}
+.kind.o-family{background:#E7F6F1;color:#0B6B52}
+.family-dot{background:#0E9F6E}
+.cu-fam{margin-top:7px;display:flex;flex-direction:column;gap:5px}
+.fam-sumchip{
+  align-self:flex-start;height:22px;padding:0 8px;border-radius:8px;
+  background:var(--violet-tint);border:1px solid #DDD4F2;color:var(--violet);
+  font-size:10px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums;
+}
+.fam-row{
+  display:flex;align-items:center;gap:6px;background:#FAF9FC;border:1px solid #EFEBF4;
+  border-radius:11px;padding:5px 5px 5px 9px;min-width:0;
+}
+.fam-main{flex:1 1 auto;min-width:0}
+.fam-top{display:flex;align-items:center;gap:4px;min-width:0;white-space:nowrap}
+.fam-rel{
+  flex:0 0 auto;height:18px;padding:0 5px;border-radius:6px;background:#fff;border:1px solid #E3DEEA;
+  font-size:9.5px;font-weight:700;color:var(--ink-2);display:inline-flex;align-items:center;letter-spacing:-.01em;
+}
+.fam-name{font-size:11.5px;font-weight:700;color:var(--ink);letter-spacing:-.02em;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.fam-car{flex:0 0 auto;height:18px;padding:0 5px;border-radius:6px;font-size:9.5px;font-weight:800;display:inline-flex;align-items:center;letter-spacing:-.01em;white-space:nowrap}
+.fam-car.car-u{background:var(--magenta-tint);color:var(--magenta-dark);border:1px solid var(--magenta-line)}
+.fam-car.car-o{background:var(--blue-tint);color:var(--blue);border:1px solid var(--blue-line)}
+.fam-car.car-unk{background:#F2F1F6;color:#62667A;border:1px solid #E1DEE9}
+.fam-due{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:3px}
+.fam-sub{margin-top:2px;font-size:9.5px;font-weight:600;color:var(--ter);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.fam-call{
+  flex:0 0 auto;min-width:44px;height:44px;padding:0 8px;border-radius:10px;
+  background:var(--green-tint);border:1px solid var(--green-line);color:var(--green);
+  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  font-size:9.5px;font-weight:700;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;
+}
+.fam-call svg{width:13px;height:13px}
+.fam-call:active{background:#DFF3EB}
+
+/* 폼 · 가족 추가 */
+.fam-rows{display:flex;flex-direction:column;gap:6px}
+.fam-edit{border:1px solid #ECE7F1;border-radius:13px;padding:0 10px 8px;background:#FCFBFE;min-width:0}
+.fam-edit-head{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px}
+.fam-edit-no{font-size:11px;font-weight:800;color:var(--ink-2);letter-spacing:-.01em}
+.fam-del{
+  height:44px;min-width:44px;padding:0 8px;border-radius:10px;color:var(--danger);
+  font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:3px;
+}
+.fam-del:active{background:#FDEEEC}
+.fam-flabel{font-size:10.5px;font-weight:600;color:var(--sub);margin:2px 2px 3px;letter-spacing:-.01em}
+.fam-flabel em{font-style:normal;color:var(--ter);font-weight:600;margin-left:3px}
+.fam-edit .chips.wrap{gap:5px}
+.fam-edit .chips.wrap .chip{height:36px;padding:0 10px;border-radius:999px;font-size:11.5px}
+.fam-add{
+  width:100%;height:44px;margin-top:6px;border-radius:11px;
+  border:1px dashed var(--magenta-line);background:var(--magenta-tint);color:var(--magenta-dark);
+  font-size:12.5px;font-weight:700;letter-spacing:-.01em;
+  display:flex;align-items:center;justify-content:center;gap:4px;
+}
+.fam-add:active{background:#FBE2EF}
+.fam-count{margin-left:auto;font-size:9.5px;font-weight:700;color:var(--magenta-dark);font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ============================================================
+       탭 1 · 홈 — 요금제 변경(93일·181일)·VAS 해지(93일) + 영업 기회 D-Day
+  ============================================================ -->
+  <section class="view active" id="view-home">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">U+</div>
+        <div>
+          <div class="brand-name">올인U+</div>
+          <div class="brand-sub">LG U+ 판매보고 · 영업관리</div>
+        </div>
+      </div>
+      <div class="date-pill" id="homeDatePill">2026.12.30 (수)</div>
+    </header>
+
+    <main class="scroll tab-scroll" id="homeScroll">
+      <!-- 요약 카드 3개 -->
+      <div class="sum-row" id="sumRow">
+        <div class="sum-card sum-plan">
+          <div class="sum-top">
+            <span class="sum-ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3.5"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+            </span>
+            <span class="sum-label">오늘·7일 내<br>요금제 변경</span>
+          </div>
+          <div class="sum-val"><b id="sumPlan">0</b><span>건</span></div>
+        </div>
+        <div class="sum-card sum-vas">
+          <div class="sum-top">
+            <span class="sum-ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6L12 3z"/><path d="M12 8.5v4M12 15.2v.2"/></svg>
+            </span>
+            <span class="sum-label">오늘·7일 내 VAS 해지</span>
+          </div>
+          <div class="sum-val"><b id="sumVas">0</b><span>건</span></div>
+        </div>
+        <div class="sum-card sum-opp">
+          <div class="sum-top">
+            <span class="sum-ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+            </span>
+            <span class="sum-label">영업 기회<br>만기·기변·미결합</span>
+          </div>
+          <div class="sum-val"><b id="sumOpp">0</b><span>건</span></div>
+        </div>
+      </div>
+
+      <!-- 필터 탭 -->
+      <div class="tabs five" id="filterTabs" role="tablist">
+        <button type="button" class="tab on" data-filter="all" role="tab">전체<small>예정</small></button>
+        <button type="button" class="tab" data-filter="plan" role="tab">요금제<small>93·181일</small></button>
+        <button type="button" class="tab" data-filter="vas" role="tab">VAS 해지<small>93일</small></button>
+        <button type="button" class="tab" data-filter="opp" role="tab">영업기회<small>만기·기변</small></button>
+        <button type="button" class="tab" data-filter="done" role="tab">완료됨</button>
+      </div>
+
+      <!-- 홈 검색: 고객·가족 이름·통신사 -->
+      <div class="cust-search home-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="homeSearch" type="search" autocomplete="off" placeholder="고객·가족 이름·통신사 검색" aria-label="홈 검색">
+        <button type="button" class="cust-clear" id="homeClear" aria-label="검색어 지우기" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <!-- 이번 달 판매 · 순차문자 -->
+      <div class="month-strip">
+        <span class="ms-text" id="monthStripText"></span>
+        <button type="button" class="strip-link" id="btnHomeQueue">순차문자 →</button>
+      </div>
+
+      <!-- 예정 · 영업 기회 목록 -->
+      <div class="sched-list" id="schedList"></div>
+
+      <div class="mode-note" id="modeNote"></div>
+    </main>
+  </section>
+
+  <!-- ============================================================
+       탭 2 · 고객 — 초성/이름/CTN/태그 검색 + 결합·인터넷 필터 + 순차문자 큐
+  ============================================================ -->
+  <section class="view" id="view-customers">
+    <header class="topbar">
+      <div class="topbar-title no-back">고객 관리</div>
+      <div class="date-pill" id="custCountPill">0명</div>
+    </header>
+
+    <main class="scroll tab-scroll" id="custScroll">
+      <div class="cust-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="custSearch" type="search" autocomplete="off" placeholder="초성·이름·CTN·태그·가족 검색" aria-label="고객 검색">
+        <button type="button" class="cust-clear" id="custClear" aria-label="검색어 지우기" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="fchips" id="custChips">
+        <button type="button" class="fchip on" data-cfilter="all">전체 <b>0</b></button>
+        <button type="button" class="fchip" data-cfilter="none">미결합 <b>0</b></button>
+        <button type="button" class="fchip" data-cfilter="internet">인터넷만기 <b>0</b></button>
+        <button type="button" class="fchip" data-cfilter="family">타사가족 <b>0</b></button>
+        <button type="button" class="fchip" data-cfilter="recontact">재연락 <b>0</b></button>
+      </div>
+
+      <div class="queue-bar" id="custQueueBar" hidden></div>
+
+      <div class="cust-list" id="custList"></div>
+    </main>
+  </section>
+
+  <!-- ============================================================
+       탭 3 · 문자 — 추천 문구 5종 미리보기 · 수정
+  ============================================================ -->
+  <section class="view" id="view-templates">
+    <header class="topbar">
+      <div class="topbar-title no-back">문자 템플릿</div>
+      <div class="date-pill">5종 · 자동 치환</div>
+    </header>
+
+    <main class="scroll tab-scroll" id="tplScroll">
+      <div class="tpl-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6c0 4-3.8 7.1-8.5 7.1-1.1 0-2.2-.2-3.2-.5L4 20l1.3-3.6C4.2 15.2 3.5 13.5 3.5 11.6c0-4 3.8-7.1 8.5-7.1s8.5 3.1 8.5 7.1z"/></svg>
+        <span>현장에서 바로 보내는 추천 문구 5종. 고객 정보가 <b>{변수}</b> 자리에 자동으로 치환돼요. 발송 전에 언제든 수정할 수 있고, 아래 미리보기는 예시 값이에요. 수정한 문구는 이 기기에 저장됩니다.</span>
+      </div>
+      <div class="tpl-list" id="tplList"></div>
+    </main>
+  </section>
+
+  <!-- ============================================================
+       화면 · 판매보고 작성 (15개 항목 + 접을 수 있는 영업 정보 추가 입력 + 동의)
+  ============================================================ -->
+  <section class="view" id="view-form">
+    <header class="topbar">
+      <button type="button" class="icon-btn" id="btnFormBack" aria-label="뒤로">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <div class="topbar-title">판매보고 작성</div>
+      <div class="topbar-side"></div>
+    </header>
+
+    <main class="scroll form-scroll" id="formScroll">
+      <form id="reportForm" novalidate autocomplete="off">
+
+        <!-- ① 기본 정보 -->
+        <div class="fcard">
+          <div class="fcard-title"><i></i>기본 정보</div>
+
+          <div class="field" data-field="store">
+            <div class="flabel">매장명 <em>*</em></div>
+            <div class="seg cols-3" data-group="store" role="radiogroup" aria-label="매장명">
+              <button type="button" class="opt" data-value="신당점"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>신당점</button>
+              <button type="button" class="opt" data-value="이촌점"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>이촌점</button>
+              <button type="button" class="opt" data-value="월곡점"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>월곡점</button>
+            </div>
+          </div>
+
+          <div class="frow">
+            <div class="field" data-field="staff_name">
+              <div class="flabel">담당자 <em>*</em></div>
+              <input class="inp" id="inpStaffName" type="text" placeholder="이름 입력" maxlength="20">
+            </div>
+            <div class="field" data-field="sale_date">
+              <div class="flabel">판매일 <em>*</em></div>
+              <div class="date-wrap">
+                <input class="inp date-native" id="inpSaleDate" type="date" aria-label="판매일">
+                <span class="date-display" aria-hidden="true">
+                  <span id="saleDateDisplay">2026-12-30 (수)</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3.5"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="frow">
+            <div class="field" data-field="customer_name">
+              <div class="flabel">고객명 <em>*</em></div>
+              <input class="inp" id="inpCustomer" type="text" placeholder="고객 이름" maxlength="30">
+            </div>
+            <div class="field" data-field="ctn">
+              <div class="flabel">CTN <em>*</em></div>
+              <input class="inp" id="inpCtn" type="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13">
+            </div>
+          </div>
+
+          <div class="frow">
+            <div class="field" data-field="subscription_no">
+              <div class="flabel">가입번호 <em>*</em></div>
+              <input class="inp" id="inpSubNo" type="text" inputmode="numeric" placeholder="가입번호" maxlength="24">
+            </div>
+            <div class="field" data-field="subType" style="margin-bottom:0">
+              <div class="flabel">가입유형 <em>*</em></div>
+              <div class="seg cols-3" data-group="subType" role="radiogroup" aria-label="가입유형">
+                <button type="button" class="opt" data-value="신규">신규</button>
+                <button type="button" class="opt" data-value="재가입">재가입</button>
+                <button type="button" class="opt" data-value="MNP">MNP</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field" data-field="model_name" style="margin-top:10px;margin-bottom:0">
+            <div class="flabel">모델명 <em>*</em></div>
+            <input class="inp" id="inpModel" type="text" placeholder="예: 갤럭시 S26 울트라 512GB" maxlength="60">
+          </div>
+        </div>
+
+        <!-- ② 요금제 -->
+        <div class="fcard">
+          <div class="fcard-title"><i></i>요금제 · 변경 일정</div>
+
+          <div class="field" data-field="plan_name">
+            <div class="flabel">요금제 <em>*</em></div>
+            <input class="inp" id="inpPlan" type="text" placeholder="예: 5G 시그니처" maxlength="40">
+          </div>
+
+          <div class="field" data-field="planChangeTerm">
+            <div class="flabel">변경요금제
+              <span class="autodate" id="planAutoDate">3개월(93일) · 2027-04-02</span>
+            </div>
+            <div class="seg cols-2" data-group="planChangeTerm" role="radiogroup" aria-label="변경요금제 시점">
+              <button type="button" class="opt on" data-value="3개월뒤"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>3개월(93일)</button>
+              <button type="button" class="opt" data-value="6개월뒤"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>6개월(181일)</button>
+            </div>
+            <input class="inp" id="inpPlanChangeName" type="text" placeholder="변경할 요금제명 (없으면 비워두세요)" maxlength="40" style="margin-top:7px">
+          </div>
+        </div>
+
+        <!-- ③ 부가서비스(VAS) -->
+        <div class="fcard">
+          <div class="fcard-title"><i></i>부가서비스(VAS)</div>
+
+          <div class="field" data-field="keep_vas">
+            <div class="flabel">유지VAS</div>
+            <input class="inp" id="inpKeepVas" type="text" placeholder="예: U+ 안심보험, 멜론" maxlength="60">
+          </div>
+
+          <div class="field" data-field="cancel_vas" style="margin-bottom:0">
+            <div class="flabel">해지VAS
+              <span class="autodate" id="vasAutoDate">93일뒤 · 2027-04-02</span>
+            </div>
+            <input class="inp" id="inpCancelVas" type="text" placeholder="해지할 부가서비스 (없으면 비워두세요)" maxlength="60">
+          </div>
+        </div>
+
+        <!-- ④ 판매 정보 -->
+        <div class="fcard">
+          <div class="fcard-title"><i></i>판매 정보</div>
+
+          <div class="frow">
+            <div class="field" data-field="usim" style="margin-bottom:0">
+              <div class="flabel">유심교체여부 <em>*</em></div>
+              <div class="seg cols-2" data-group="usim" role="radiogroup" aria-label="유심교체여부">
+                <button type="button" class="opt" data-value="O">O</button>
+                <button type="button" class="opt" data-value="X">X</button>
+              </div>
+            </div>
+            <div class="field" data-field="offer_amount">
+              <div class="flabel">오퍼금액 <em>*</em></div>
+              <div class="inp-wrap">
+                <input class="inp has-suffix" id="inpOffer" type="text" inputmode="numeric" placeholder="0">
+                <span class="inp-suffix">원</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field" data-field="account_number" style="margin-top:10px">
+            <div class="flabel">계좌번호 <em>*</em></div>
+            <input class="inp" id="inpAccount" type="text" placeholder="은행명 포함 · 예: 국민은행 123-45-6789" maxlength="60">
+          </div>
+
+          <div class="field" data-field="notes" style="margin-bottom:0">
+            <div class="flabel">특이사항</div>
+            <textarea class="inp" id="inpNotes" rows="2" placeholder="전달사항 · 주의사항 (없으면 비워두세요)" maxlength="300"></textarea>
+          </div>
+        </div>
+
+        <!-- ⑤ 영업 정보 추가 입력 (선택 · 접힘) -->
+        <div class="fcard xcard" id="extraCard">
+          <button type="button" class="xhead" id="extraToggle" aria-expanded="false" aria-controls="extraBody">
+            <span class="xt"><i></i>영업 정보 추가 입력 <em>선택</em></span>
+            <span class="xs" id="extraSummary">결합 · 인터넷 만기 · 태그</span>
+            <svg class="xchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="xbody" id="extraBody" hidden>
+
+            <div class="field">
+              <div class="flabel">가족·결합 상태</div>
+              <div class="chips cols-2" data-group="bundle" data-mode="single">
+                <button type="button" class="chip" data-value="참쉬운가족결합">참쉬운가족결합</button>
+                <button type="button" class="chip" data-value="투게더결합">투게더결합</button>
+                <button type="button" class="chip" data-value="미결합">미결합</button>
+                <button type="button" class="chip" data-value="확인필요">확인필요</button>
+              </div>
+              <div class="fhint">하나만 선택 · 다시 누르면 해제 · '미결합'은 홈 영업 기회에 자동 노출</div>
+            </div>
+
+            <div class="field">
+              <div class="flabel">타사 가족 메모</div>
+              <input class="inp" id="inpFamilyMemo" type="text" placeholder="예: 배우자 SKT, 부모님 KT" maxlength="80">
+            </div>
+
+            <!-- v2.1 · 가족 구성원 (자사 U+ + 타사 다중 등록) -->
+            <div class="field" id="familyField">
+              <div class="flabel">가족 구성원 <em>선택</em><span class="fam-count" id="familyCountHint">0명</span></div>
+              <div class="fam-rows" id="familyRows"></div>
+              <button type="button" class="fam-add" id="btnAddFamily"><span class="fam-add-plus" aria-hidden="true">+</span> 가족 추가</button>
+              <div class="fhint">자사 U+ · 타사 가족 모두 등록 · 약정만기 D-90 이내면 홈 영업 기회에 자동 노출</div>
+            </div>
+
+            <div class="field">
+              <div class="flabel">인터넷 통신사</div>
+              <div class="chips cols-5" data-group="internetCarrier" data-mode="single">
+                <button type="button" class="chip" data-value="없음">없음</button>
+                <button type="button" class="chip" data-value="U+">U+</button>
+                <button type="button" class="chip" data-value="SKT">SKT</button>
+                <button type="button" class="chip" data-value="KT">KT</button>
+                <button type="button" class="chip" data-value="기타">기타</button>
+              </div>
+              <div class="fhint">통신사를 고르면 약정종료일을 입력할 수 있어요</div>
+            </div>
+
+            <div class="field">
+              <div class="flabel">인터넷·TV 약정종료일
+                <span class="fhint-inline" id="internetHint"></span>
+              </div>
+              <div class="date-wrap disabled" id="internetDateWrap">
+                <input class="inp date-native" id="inpInternetEnd" type="date" aria-label="인터넷·TV 약정종료일" disabled>
+                <span class="date-display" aria-hidden="true">
+                  <span id="internetEndDisplay" class="date-ph">선택 안 함</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3.5"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+                </span>
+                <button type="button" class="date-clear" id="btnClearInternetEnd" aria-label="약정종료일 지우기" hidden>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="flabel">다음 기변 가능일
+                <span class="autodate">+730일 자동</span>
+              </div>
+              <div class="ro-box">
+                <span id="upgradeDisplay">2028-12-29 (금)</span>
+                <span class="ro-sub">판매일 + 730일 (24개월)</span>
+              </div>
+              <div class="fhint">D-60 이내가 되면 홈 영업 기회에 자동 노출</div>
+            </div>
+
+            <div class="field">
+              <div class="flabel">영업 태그 <em>복수 선택</em></div>
+              <div class="chips cols-3" data-group="salesTags" data-mode="multi">
+                <button type="button" class="chip" data-value="타사가족">#타사가족</button>
+                <button type="button" class="chip" data-value="인터넷만기">#인터넷만기</button>
+                <button type="button" class="chip" data-value="지인소개">#지인소개</button>
+                <button type="button" class="chip" data-value="재연락">#재연락</button>
+                <button type="button" class="chip" data-value="단골">#단골</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="flabel">영업 메모</div>
+              <textarea class="inp" id="inpSalesMemo" rows="2" placeholder="예: 주말 재통화, 아파트 입주 예정 (본사 보고에는 포함되지 않아요)" maxlength="200"></textarea>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ⑥ 개인정보 수집·이용 동의 (필수) -->
+        <label class="consent" id="consentCard">
+          <input type="checkbox" id="inpConsent">
+          <span class="cbx">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+          </span>
+          <span>
+            <span class="consent-t">필수 개인정보 수집·이용 동의<em>(필수)</em></span>
+            <span class="consent-s">고객 성명·CTN·가입번호·계좌번호는 판매보고 및 고객관리 목적으로만 수집·이용합니다. 담당 직원 본인과 관리자만 열람할 수 있습니다.</span>
+          </span>
+        </label>
+        <div class="mode-note" style="margin-top:4px">동의 체크 없이는 저장할 수 없습니다</div>
+      </form>
+    </main>
+
+    <div class="dock">
+      <button type="submit" form="reportForm" class="cta" id="btnSave">저장하고 판매보고 생성</button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       화면 · 판매보고 완료 — #모바일판매보고 복붙용 텍스트 + 개통 감사 문자
+  ============================================================ -->
+  <section class="view" id="view-report">
+    <header class="topbar">
+      <button type="button" class="icon-btn" id="btnReportBack" aria-label="홈으로">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <div class="topbar-title">판매보고 완료</div>
+      <div class="topbar-side"></div>
+    </header>
+
+    <main class="scroll report-scroll" id="reportScroll">
+      <div class="ok-banner">
+        <span class="ok-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+        </span>
+        <div>
+          <div class="ok-t">저장 완료 · 홈 일정에 등록했어요</div>
+          <div class="ok-s" id="okSub"></div>
+        </div>
+      </div>
+
+      <div class="report-card">
+        <div class="report-head">
+          <div class="report-title"><span class="hash">#</span>본사 보고용 텍스트</div>
+          <span class="report-tag">순수 텍스트 · 복붙용</span>
+        </div>
+        <pre id="reportText"></pre>
+      </div>
+
+      <div class="copy-hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span><b>전체 복사</b>를 누른 뒤 본사 보고방에 그대로 붙여넣으면 돼요. 텍스트는 길게 눌러 일부만 선택할 수도 있어요.</span>
+      </div>
+    </main>
+
+    <div class="dock">
+      <button type="button" class="cta soft mb" id="btnReportSms">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6c0 4-3.8 7.1-8.5 7.1-1.1 0-2.2-.2-3.2-.5L4 20l1.3-3.6C4.2 15.2 3.5 13.5 3.5 11.6c0-4 3.8-7.1 8.5-7.1s8.5 3.1 8.5 7.1z"/></svg>
+        <span>개통 감사 문자 바로 보내기</span>
+      </button>
+      <div class="dock-row">
+        <button type="button" class="cta" id="btnCopy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span id="btnCopyLabel">전체 복사</span>
+        </button>
+        <button type="button" class="cta ghost" id="btnReportHome">홈으로</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       하단 탭바 4개: 홈 / 고객 / + 등록 / 문자
+  ============================================================ -->
+  <nav class="tabbar" id="tabbar" aria-label="하단 탭">
+    <button type="button" class="tb-btn on" data-tab="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.8 12 3.8l8.5 7"/><path d="M5.8 9.6V20h12.4V9.6"/><path d="M9.8 20v-5.6h4.4V20"/></svg>
+      <span>홈</span>
+    </button>
+    <button type="button" class="tb-btn" data-tab="customers">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.2" r="3.3"/><path d="M2.8 19.5c.6-3.4 3.1-5 6.2-5s5.6 1.6 6.2 5"/><circle cx="17" cy="9.4" r="2.4"/><path d="M16.2 14.8c2.4.1 4.2 1.5 4.8 4.1"/></svg>
+      <span>고객</span>
+    </button>
+    <button type="button" class="tb-btn tb-add" id="tabNew">
+      <span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        등록
+      </span>
+    </button>
+    <button type="button" class="tb-btn" data-tab="templates">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6c0 4-3.8 7.1-8.5 7.1-1.1 0-2.2-.2-3.2-.5L4 20l1.3-3.6C4.2 15.2 3.5 13.5 3.5 11.6c0-4 3.8-7.1 8.5-7.1s8.5 3.1 8.5 7.1z"/><path d="M8.5 11.7h.01M12 11.7h.01M15.5 11.7h.01"/></svg>
+      <span>문자</span>
+    </button>
+  </nav>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<!-- ============================================================
+     문자 보내기 시트 — 추천 문구 자동 치환 + 기본 문자 앱(sms:) 발송 + 순차 큐
+============================================================ -->
+<div class="sheet-backdrop" id="smsSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="문자 보내기">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div>
+        <div class="sheet-title">문자 보내기</div>
+        <div class="sheet-sub">추천 문구 5종 · 발송 전에 수정할 수 있어요</div>
+      </div>
+      <button type="button" class="sheet-x" id="smsClose" aria-label="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="sms-who">
+      <span class="w-name" id="smsWhoName">김민수</span>
+      <span class="w-ctn" id="smsWhoCtn">010-0000-0001</span>
+      <span class="w-sub" id="smsWhoSub">월곡점 · 홍길동</span>
+    </div>
+
+    <div class="sms-tpl" id="smsTplChips"></div>
+
+    <div class="sms-label"><b>보낼 문구</b><span id="smsTplName">개통 감사 + 카톡·리뷰 안내</span></div>
+    <textarea class="sms-text" id="smsText" spellcheck="false"></textarea>
+    <div class="sms-sub" id="smsSubInfo"></div>
+    <div class="sms-warn" id="smsWarn" hidden></div>
+
+    <div class="sms-actions">
+      <button type="button" class="cta" id="btnSmsSend">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6c0 4-3.8 7.1-8.5 7.1-1.1 0-2.2-.2-3.2-.5L4 20l1.3-3.6C4.2 15.2 3.5 13.5 3.5 11.6c0-4 3.8-7.1 8.5-7.1s8.5 3.1 8.5 7.1z"/></svg>
+        <span>문자 앱으로 보내기</span>
+      </button>
+      <button type="button" class="cta ghost sq" id="btnSmsCopy">내용 복사</button>
+    </div>
+
+    <div class="sms-queue" id="smsQueue" hidden>
+      <div class="sms-qnote"><span class="sms-qpos" id="smsQPos">1 / 5</span><span id="smsQNote"></span></div>
+      <button type="button" class="sms-next" id="btnSmsNext"></button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     템플릿 수정 시트
+============================================================ -->
+<div class="sheet-backdrop" id="tplSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="문자 템플릿 수정">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div>
+        <div class="sheet-title" id="tplSheetTitle">템플릿 수정</div>
+        <div class="sheet-sub">{변수}는 고객 정보로 자동 치환돼요 · 탭하면 커서 위치에 들어가요</div>
+      </div>
+      <button type="button" class="sheet-x" id="tplClose" aria-label="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="var-chips" id="tplVarChips"></div>
+    <textarea class="tpl-text" id="tplText" spellcheck="false" maxlength="600"></textarea>
+    <div class="sms-sub" id="tplCount"></div>
+    <div class="sms-actions">
+      <button type="button" class="cta" id="btnTplSave" style="height:46px">저장</button>
+      <button type="button" class="cta ghost sq" id="btnTplReset" style="height:46px">기본값 복원</button>
+    </div>
+  </div>
+</div>
+
+<!-- 원격(Supabase) 모드 전용 로그인 시트 -->
+<div class="sheet-backdrop" id="loginSheet" hidden>
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title">올인U+ 직원 로그인</div>
+    <div class="sheet-sub">Supabase Auth에 등록된 직원 계정으로 로그인하면 본인 고객만 조회·저장됩니다.</div>
+    <input class="inp" id="loginEmail" type="email" placeholder="이메일" autocomplete="username">
+    <input class="inp" id="loginPw" type="password" placeholder="비밀번호" autocomplete="current-password">
+    <button type="button" class="cta" id="loginBtn" style="height:46px;margin-top:12px">로그인</button>
+    <button type="button" class="link-btn" id="loginClose">닫기</button>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   올인U+  판매보고 · 고객관리  v2.1 (가족 추가 — 자사 U+ · 타사 다중 등록)
+   ---------------------------------------------------------------------
+   [Supabase 연결 설정 슬롯]
+   아래 url / anonKey 가 비어 있으면 → 로컬 데모 모드
+     (이 브라우저 localStorage 저장 + 샘플 데모 5건 표시)
+   두 값을 채우면 → Supabase 모드
+     (직원 로그인 후 mobile_sales_reports INSERT / SELECT / 완료 UPDATE)
+
+     url     : Supabase > Project Settings > Data API > Project URL
+     anonKey : Supabase > Project Settings > API Keys > anon public key
+   ※ supabase_schema.sql 을 먼저 SQL Editor 에서 실행해 두세요.
+
+   v2 추가 (v1 100% 유지):
+     - 기본 문자 앱(sms:) 원터치 발송 + 추천 문구 5종 자동 치환
+     - 가족·결합 상태 / 타사 가족 메모
+     - 인터넷·TV 약정종료일 (D-90 이내 영업 기회) / 다음 기변 가능일 (판매일 + 730일, D-60)
+     - 영업 태그 · 영업 메모 / 홈·고객 카드 전화·문자·완료 버튼
+     - 하단 탭 4개: 홈 / 고객 / + 등록 / 문자
+
+   v2.1 추가:
+     - + 가족 추가: 관계 / 이름 / 연락처 / 통신사(U+·SKT·KT·알뜰폰·확인필요) / 약정만기일 다중 행
+     - 고객 카드: 가족 N명 (U+ x · 타사 y) 칩 + 가족별 한 줄 요약 · 만기 D-90 강조 · 전화 탭
+     - 홈: 가족 약정만기 D-90 이내면 '영업기회 · 가족만기' 카드 + 가족 이름·통신사 검색
+     - {가족안내} 변수: family_members 배열 기반 자동 문장 생성
+   ===================================================================== */
+const SUPABASE_CONFIG = {
+  url: '',
+  anonKey: ''
+};
+const REMOTE_MODE = /^https?:\/\//.test(SUPABASE_CONFIG.url) && SUPABASE_CONFIG.anonKey.length > 20;
+
+const STORES = ['신당점', '이촌점', '월곡점'];
+const STORAGE_KEY = 'allin_uplus_reports_v1';   // v1 데이터 승계(새 컬럼은 로드 시 자동 보정)
+const STAFF_KEY   = 'allin_uplus_last_staff';
+const STORE_KEY   = 'allin_uplus_last_store';
+const SESSION_KEY = 'allin_uplus_session_v1';
+const TPL_KEY     = 'allin_uplus_templates_v2';
+const VAS_DAYS = 93;                 // 해지 VAS 자동 계산: 판매일 + 93일
+const PLAN_DAYS = { '3개월뒤': 93, '6개월뒤': 181 };   // 요금제 변경: 3개월뒤 = +93일, 6개월뒤 = +181일
+const PLAN_LABEL = { '3개월뒤': '3개월', '6개월뒤': '6개월' };
+const UPGRADE_DAYS = 730;            // 다음 기변 가능일 = 판매일 + 730일 (24개월)
+const INTERNET_WINDOW = 90;          // 인터넷·TV 약정 만기 D-90 이내면 영업 기회 노출
+const UPGRADE_WINDOW = 60;           // 다음 기변 D-60 이내면 영업 기회 노출
+const BUNDLE_STATUSES = ['참쉬운가족결합', '투게더결합', '미결합', '확인필요'];
+const INTERNET_CARRIERS = ['없음', 'U+', 'SKT', 'KT', '기타'];
+const SALES_TAGS = ['타사가족', '인터넷만기', '지인소개', '재연락', '단골'];
+const FAMILY_RELATIONS = ['배우자', '부모', '자녀', '형제·자매', '기타'];
+const FAMILY_CARRIERS = ['U+', 'SKT', 'KT', '알뜰폰', '확인필요'];
+const FAMILY_WINDOW = 90;            // 가족 약정만기 D-90 이내면 홈 '영업기회 · 가족만기' 노출
+const FAMILY_REL_WORD = { '배우자': '배우자', '부모': '부모님', '자녀': '자녀', '형제·자매': '형제·자매', '기타': '가족' };
+const OPP_KEYS = ['internet', 'upgrade', 'bundle', 'family'];
+const MAIN_TABS = ['home', 'customers', 'templates'];
+const CFILTER_LABEL = { all: '전체', none: '미결합', internet: '인터넷만기', family: '타사가족', recontact: '재연락' };
+
+/* ---------- 날짜 유틸 (로컬 시간 기준) ---------- */
+const pad2 = n => String(n).padStart(2, '0');
+function todayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+}
+function parseDate(s) {
+  const [y, m, d] = String(s).split('-').map(Number);
+  return new Date(y, (m || 1) - 1, d || 1, 12, 0, 0);
+}
+function fmtDate(d) {
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+}
+function addDaysStr(s, n) {
+  const d = parseDate(s); d.setDate(d.getDate() + n); return fmtDate(d);
+}
+function diffDays(fromStr, toStr) {
+  return Math.round((parseDate(toStr) - parseDate(fromStr)) / 86400000);
+}
+function weekdayKo(s) {
+  return ['일', '월', '화', '수', '목', '금', '토'][parseDate(s).getDay()];
+}
+function fmtKoDate(s) {
+  if (!s) return '';
+  const d = parseDate(s);
+  return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`;
+}
+function fmtStamp(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (isNaN(d)) return '';
+  return `${d.getMonth() + 1}.${d.getDate()} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+}
+function uid() {
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return 'r-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+}
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+  ));
+}
+function digitsOnly(s) { return String(s == null ? '' : s).replace(/\D/g, ''); }
+function $(id) { return document.getElementById(id); }
+
+/* ---------- 상태 ---------- */
+const state = {
+  reports: [], filter: 'all', view: 'home', currentReportId: null,
+  prevTab: 'home', custFilter: 'all', custQuery: '', homeQuery: ''
+};
+let toastTimer = null;
+
+function toast(msg) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+/* =====================================================================
+   Supabase REST (원격 모드)
+   ===================================================================== */
+const remote = {
+  get session() {
+    try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); }
+    catch { return null; }
+  },
+  set session(s) {
+    if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+    else localStorage.removeItem(SESSION_KEY);
+  },
+  headers(extra) {
+    const tok = (this.session && this.session.access_token) || SUPABASE_CONFIG.anonKey;
+    return Object.assign({
+      apikey: SUPABASE_CONFIG.anonKey,
+      Authorization: 'Bearer ' + tok,
+      'Content-Type': 'application/json'
+    }, extra || {});
+  },
+  async signIn(email, password) {
+    const res = await fetch(SUPABASE_CONFIG.url + '/auth/v1/token?grant_type=password', {
+      method: 'POST',
+      headers: { apikey: SUPABASE_CONFIG.anonKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+    if (!res.ok) throw new Error('로그인 실패 (' + res.status + ')');
+    const data = await res.json();
+    this.session = {
+      access_token: data.access_token,
+      refresh_token: data.refresh_token,
+      user_id: data.user.id,
+      email: data.user.email
+    };
+    return this.session;
+  },
+  signOut() { this.session = null; },
+  async selectReports() {
+    const res = await fetch(
+      SUPABASE_CONFIG.url + '/rest/v1/mobile_sales_reports?select=*&order=sale_date.desc,created_at.desc',
+      { headers: this.headers() }
+    );
+    if (!res.ok) throw new Error('조회 실패 (' + res.status + ')');
+    return res.json();
+  },
+  async insertReport(row) {
+    const res = await fetch(SUPABASE_CONFIG.url + '/rest/v1/mobile_sales_reports', {
+      method: 'POST',
+      headers: this.headers({ Prefer: 'return=representation' }),
+      body: JSON.stringify(row)
+    });
+    if (!res.ok) throw new Error('저장 실패 (' + res.status + ') ' + (await res.text()).slice(0, 120));
+    const data = await res.json();
+    return Array.isArray(data) ? data[0] : data;
+  },
+  async patchReport(id, patch) {
+    const res = await fetch(
+      SUPABASE_CONFIG.url + '/rest/v1/mobile_sales_reports?id=eq.' + encodeURIComponent(id),
+      {
+        method: 'PATCH',
+        headers: this.headers({ Prefer: 'return=representation' }),
+        body: JSON.stringify(patch)
+      }
+    );
+    if (!res.ok) throw new Error('수정 실패 (' + res.status + ') ' + (await res.text()).slice(0, 120));
+    return res.json();
+  }
+};
+
+/* =====================================================================
+   로컬 저장 + 레코드 보정 + 샘플 데모 5건
+   ===================================================================== */
+function loadLocal() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+  catch { return []; }
+}
+function saveLocal() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.reports)); } catch {}
+}
+
+// v1 레코드에 v2 컬럼이 없으면 기본값으로 보정 (기존 데이터 그대로 승계)
+function normalizeRecord(r) {
+  const o = Object.assign({}, r);
+  if (!Array.isArray(o.sales_tags)) o.sales_tags = [];
+  if (!Array.isArray(o.opp_done_kinds)) o.opp_done_kinds = [];
+  if (o.opp_done_at === undefined) o.opp_done_at = null;
+  if (o.bundle_status === undefined) o.bundle_status = null;
+  if (o.family_carrier_memo === undefined) o.family_carrier_memo = null;
+  if (!Array.isArray(o.family_members)) o.family_members = [];
+  if (o.internet_carrier === undefined) o.internet_carrier = null;
+  if (o.internet_contract_end === undefined) o.internet_contract_end = null;
+  if (o.sales_memo === undefined) o.sales_memo = null;
+  if (!o.device_upgrade_date && o.sale_date) o.device_upgrade_date = addDaysStr(o.sale_date, UPGRADE_DAYS);
+  return o;
+}
+
+function buildDemoReports() {
+  const t = todayStr();
+  const nowIso = new Date().toISOString();
+  const base = {
+    is_demo: true,
+    privacy_consent: true,
+    privacy_consent_at: nowIso,
+    plan_change_done: false, plan_change_done_at: null,
+    vas_cancel_done: false, vas_cancel_done_at: null,
+    bundle_status: null, family_carrier_memo: null, family_members: [],
+    internet_carrier: null, internet_contract_end: null,
+    sales_tags: [], sales_memo: null,
+    opp_done_kinds: [], opp_done_at: null,
+    created_at: nowIso, updated_at: nowIso
+  };
+  const mk = o => Object.assign({}, base, o);
+
+  // 1) 오늘 VAS 해지(D-0) + 인터넷 약정 만기 D-3 — 김민수
+  const d1Sale = addDaysStr(t, -VAS_DAYS);
+  const demo1 = mk({
+    id: 'demo-vas-today', demo_key: 'vas_today',
+    store_name: '월곡점', staff_name: '홍길동', sale_date: d1Sale,
+    customer_name: '김민수', ctn: '010-0000-0001', subscription_no: '2026-000001',
+    subscription_type: 'MNP', model_name: '갤럭시 S26 울트라 512GB', plan_name: '5G 시그니처',
+    plan_change_term: null, plan_change_name: null, plan_change_date: null,
+    keep_vas: 'U+ 안심보험', cancel_vas: '멜론', vas_cancel_date: t,
+    usim_replaced: 'O', offer_amount: 100000, account_number: '국민은행 123-45-6789',
+    notes: '데모 예시 데이터',
+    bundle_status: '참쉬운가족결합', family_carrier_memo: null,
+    family_members: [
+      { id: 'fam-d1-1', relation: '배우자', name: '박영희', phone: '010-0000-0011', carrier: 'U+', contract_end: addDaysStr(t, 45) },
+      { id: 'fam-d1-2', relation: '자녀', name: '김민준', phone: '', carrier: 'U+', contract_end: null }
+    ],
+    internet_carrier: 'SKT', internet_contract_end: addDaysStr(t, 3),
+    device_upgrade_date: addDaysStr(d1Sale, UPGRADE_DAYS),
+    sales_tags: ['인터넷만기'], sales_memo: 'TV까지 묶는 상담 예정'
+  });
+
+  // 2) 요금제 변경(3개월·93일) D-2 + 미결합 + 인터넷 만기 D-55 — 이서연
+  const d2Due = addDaysStr(t, 2);
+  const d2Sale = addDaysStr(d2Due, -PLAN_DAYS['3개월뒤']);
+  const demo2 = mk({
+    id: 'demo-plan-d2', demo_key: 'plan_d2',
+    store_name: '신당점', staff_name: '박지훈', sale_date: d2Sale,
+    customer_name: '이서연', ctn: '010-0000-0002', subscription_no: '2026-000002',
+    subscription_type: '재가입', model_name: '아이폰 17 256GB', plan_name: '5G 슬림',
+    plan_change_term: '3개월뒤', plan_change_name: '5G 스탠다드', plan_change_date: d2Due,
+    keep_vas: 'U+ 안심보험', cancel_vas: null, vas_cancel_date: null,
+    usim_replaced: 'X', offer_amount: 80000, account_number: '신한은행 110-123-456789',
+    notes: '데모 예시 데이터',
+    bundle_status: '미결합', family_carrier_memo: '배우자 SKT, 부모님 KT',
+    family_members: [
+      { id: 'fam-d2-1', relation: '배우자', name: '이도현', phone: '010-0000-0012', carrier: 'SKT', contract_end: addDaysStr(t, 20) },
+      { id: 'fam-d2-2', relation: '부모', name: '이정숙', phone: '010-0000-0013', carrier: 'KT', contract_end: addDaysStr(t, 150) }
+    ],
+    internet_carrier: 'KT', internet_contract_end: addDaysStr(t, 55),
+    device_upgrade_date: addDaysStr(d2Sale, UPGRADE_DAYS),
+    sales_tags: ['타사가족', '재연락'], sales_memo: '주말에 남편분과 상담 가능'
+  });
+
+  // 3) 오늘 판매 — 요금제 변경(3개월·93일) D-93 — 박서준
+  const d3Due = addDaysStr(t, PLAN_DAYS['3개월뒤']);
+  const demo3 = mk({
+    id: 'demo-plan-3m', demo_key: 'plan_3m',
+    store_name: '이촌점', staff_name: '최유진', sale_date: t,
+    customer_name: '박서준', ctn: '010-0000-0003', subscription_no: '2026-000003',
+    subscription_type: '신규', model_name: '갤럭시 S26 256GB', plan_name: '5G 스탠다드',
+    plan_change_term: '3개월뒤', plan_change_name: '5G 프리미엄', plan_change_date: d3Due,
+    keep_vas: 'U+ 안심보험', cancel_vas: null, vas_cancel_date: null,
+    usim_replaced: 'O', offer_amount: 50000, account_number: '국민은행 123-45-6789',
+    notes: '데모 예시 데이터',
+    bundle_status: '확인필요', family_carrier_memo: null,
+    internet_carrier: 'U+', internet_contract_end: addDaysStr(t, 240),
+    device_upgrade_date: addDaysStr(t, UPGRADE_DAYS),
+    sales_tags: ['지인소개'], sales_memo: null
+  });
+
+  // 4) 다음 기변 가능일 D-18 (판매일 + 730일) — 최지우
+  const d4Up = addDaysStr(t, 18);
+  const d4Sale = addDaysStr(d4Up, -UPGRADE_DAYS);
+  const demo4 = mk({
+    id: 'demo-upgrade-d18', demo_key: 'upgrade_d18',
+    store_name: '월곡점', staff_name: '홍길동', sale_date: d4Sale,
+    customer_name: '최지우', ctn: '010-0000-0004', subscription_no: '2024-000004',
+    subscription_type: 'MNP', model_name: '갤럭시 S24 256GB', plan_name: '5G 시그니처',
+    plan_change_term: null, plan_change_name: null, plan_change_date: null,
+    keep_vas: 'U+ 안심보험', cancel_vas: null, vas_cancel_date: null,
+    usim_replaced: 'O', offer_amount: 60000, account_number: '하나은행 123-456789-01012',
+    notes: '데모 예시 데이터',
+    bundle_status: '투게더결합', family_carrier_memo: null,
+    family_members: [
+      { id: 'fam-d4-1', relation: '자녀', name: '최서아', phone: '', carrier: 'U+', contract_end: addDaysStr(t, 260) },
+      { id: 'fam-d4-2', relation: '형제·자매', name: '최민호', phone: '010-0000-0014', carrier: 'SKT', contract_end: addDaysStr(t, 75) }
+    ],
+    internet_carrier: 'U+', internet_contract_end: addDaysStr(t, 400),
+    device_upgrade_date: d4Up,
+    sales_tags: ['단골'], sales_memo: null
+  });
+
+  // 5) 요금제 변경(6개월·181일) D-5 + 인터넷 만기 D-28 — 정하늘
+  const d5Due = addDaysStr(t, 5);
+  const d5Sale = addDaysStr(d5Due, -PLAN_DAYS['6개월뒤']);
+  const demo5 = mk({
+    id: 'demo-plan6-d5', demo_key: 'plan6_d5',
+    store_name: '신당점', staff_name: '박지훈', sale_date: d5Sale,
+    customer_name: '정하늘', ctn: '010-0000-0005', subscription_no: '2026-000005',
+    subscription_type: '재가입', model_name: '아이폰 17 512GB', plan_name: '5G 스탠다드',
+    plan_change_term: '6개월뒤', plan_change_name: '5G 프리미엄', plan_change_date: d5Due,
+    keep_vas: 'U+ 안심보험', cancel_vas: null, vas_cancel_date: null,
+    usim_replaced: 'X', offer_amount: 70000, account_number: '국민은행 123-45-6789',
+    notes: '데모 예시 데이터',
+    bundle_status: '참쉬운가족결합', family_carrier_memo: null,
+    internet_carrier: 'SKT', internet_contract_end: addDaysStr(t, 28),
+    device_upgrade_date: addDaysStr(d5Sale, UPGRADE_DAYS),
+    sales_tags: ['인터넷만기'], sales_memo: null
+  });
+
+  return [demo1, demo2, demo3, demo4, demo5].map(r => Object.assign(r, { report_text: buildReportText(r) }));
+}
+
+// 데모 가족 약정만기 오프셋(일) — null 이면 만기 미입력
+const DEMO_FAMILY_OFFSETS = {
+  vas_today: { 'fam-d1-1': 45, 'fam-d1-2': null },
+  plan_d2: { 'fam-d2-1': 20, 'fam-d2-2': 150 },
+  upgrade_d18: { 'fam-d4-1': 260, 'fam-d4-2': 75 }
+};
+
+// 데모 5건의 날짜를 항상 '오늘' 기준으로 갱신 (D-0 / D-2 / D-3 / D-5 / D-18 유지)
+function refreshDemoReports() {
+  const t = todayStr();
+  let changed = false;
+  const set = (r, k, v) => { if (r[k] !== v) { r[k] = v; changed = true; } };
+  for (const r of state.reports) {
+    if (!r.is_demo) continue;
+    if (r.demo_key === 'vas_today') {
+      set(r, 'sale_date', addDaysStr(t, -VAS_DAYS));
+      set(r, 'vas_cancel_date', t);
+      set(r, 'internet_contract_end', addDaysStr(t, 3));
+    } else if (r.demo_key === 'plan_d2') {
+      const due = addDaysStr(t, 2);
+      set(r, 'sale_date', addDaysStr(due, -PLAN_DAYS['3개월뒤']));
+      set(r, 'plan_change_date', due);
+      set(r, 'internet_contract_end', addDaysStr(t, 55));
+    } else if (r.demo_key === 'plan_3m') {
+      set(r, 'sale_date', t);
+      set(r, 'plan_change_date', addDaysStr(t, PLAN_DAYS['3개월뒤']));
+      set(r, 'internet_contract_end', addDaysStr(t, 240));
+    } else if (r.demo_key === 'upgrade_d18') {
+      const up = addDaysStr(t, 18);
+      set(r, 'sale_date', addDaysStr(up, -UPGRADE_DAYS));
+      set(r, 'device_upgrade_date', up);
+      set(r, 'internet_contract_end', addDaysStr(t, 400));
+    } else if (r.demo_key === 'plan6_d5') {
+      const due = addDaysStr(t, 5);
+      set(r, 'sale_date', addDaysStr(due, -PLAN_DAYS['6개월뒤']));
+      set(r, 'plan_change_date', due);
+      set(r, 'internet_contract_end', addDaysStr(t, 28));
+    }
+    if (r.demo_key !== 'upgrade_d18') set(r, 'device_upgrade_date', addDaysStr(r.sale_date, UPGRADE_DAYS));
+    // 데모 가족 약정만기일도 항상 '오늘' 기준으로 갱신 (D-45 / D-20 / D-75 유지)
+    const famOffs = DEMO_FAMILY_OFFSETS[r.demo_key];
+    if (famOffs && Array.isArray(r.family_members)) {
+      for (const m of r.family_members) {
+        if (Object.prototype.hasOwnProperty.call(famOffs, m.id)) {
+          const v = famOffs[m.id] === null ? null : addDaysStr(t, famOffs[m.id]);
+          if ((m.contract_end || null) !== v) { m.contract_end = v; changed = true; }
+        }
+      }
+    }
+    const txt = buildReportText(r);
+    if (r.report_text !== txt) { r.report_text = txt; changed = true; }
+  }
+  if (changed) saveLocal();
+}
+
+/* =====================================================================
+   #모바일판매보고 텍스트 생성 (v1 그대로)
+   ===================================================================== */
+function buildReportText(r) {
+  let planLine = '없음';
+  if (r.plan_change_name) {
+    const termLabel = PLAN_LABEL[r.plan_change_term] || '3개월';
+    const termDays = PLAN_DAYS[r.plan_change_term] || 93;
+    planLine = `(${termLabel} · ${termDays}일뒤 · ${r.plan_change_date}) ${r.plan_change_name}`;
+  }
+  const vasLine = r.cancel_vas
+    ? `(93일뒤 · ${r.vas_cancel_date}) ${r.cancel_vas}`
+    : '없음';
+  const won = Number(r.offer_amount || 0).toLocaleString('ko-KR');
+  return [
+    '#모바일판매보고',
+    `매장명 : ${r.store_name}`,
+    `담당자 : ${r.staff_name}`,
+    `판매일 : ${r.sale_date}`,
+    `고객명 : ${r.customer_name}`,
+    `CTN : ${r.ctn}`,
+    `가입번호 : ${r.subscription_no || '-'}`,
+    `가입유형 : ${r.subscription_type}`,
+    `모델명 : ${r.model_name}`,
+    `요금제 : ${r.plan_name}`,
+    `변경요금제 : ${planLine}`,
+    `유지vas : ${r.keep_vas || '-'}`,
+    `해지vas : ${vasLine}`,
+    `유심교체여부 : ${r.usim_replaced}`,
+    `오퍼금액 : ${won}원`,
+    `계좌번호 : ${r.account_number}`,
+    `특이사항 : ${r.notes || '-'}`
+  ].join('\n');
+}
+
+/* =====================================================================
+   문자 템플릿 5종 (기본 문구 · 자동 치환 · 기기 저장)
+   ===================================================================== */
+const DEFAULT_TEMPLATES = [
+  { id: 't1', name: '개통 감사 + 카톡·리뷰 안내', short: '개통감사',
+    vars: ['고객명', '매장명', '담당자'],
+    text: '안녕하세요 {고객명} 고객님! {매장명} {담당자}입니다. 오늘 가입해 주셔서 진심으로 감사드려요. 궁금한 점이 있으면 이 번호로 편하게 연락 주세요. 카카오톡 채널 추가와 영수증 리뷰 남겨주시면 큰 힘이 됩니다!' },
+  { id: 't2', name: '93일 VAS 해지 안내', short: 'VAS 해지',
+    vars: ['고객명', '매장명', '담당자', '해지VAS', '해지일'],
+    text: '안녕하세요 {고객명} 고객님, {매장명} {담당자}입니다. 가입 시 안내드린 {해지VAS} 해지 예정일이 {해지일}입니다. 그 전에 유지나 변경을 원하시면 편하게 연락 주세요. 늘 감사합니다.' },
+  { id: 't3', name: '93일·181일 요금제 변경 안내', short: '요금제 변경',
+    vars: ['고객명', '매장명', '담당자', '변경요금제', '변경일', '변경기간'],
+    text: '안녕하세요 {고객명} 고객님, {매장명} {담당자}입니다. {변경기간} 시점인 {변경일}에 {변경요금제} 요금제로 변경 예정이에요. 원하시는 요금제가 있으면 그 전에 편하게 연락 주세요.' },
+  { id: 't4', name: '인터넷·TV 약정 만기 상담', short: '인터넷 만기',
+    vars: ['고객명', '매장명', '담당자', '인터넷통신사', '인터넷만기일'],
+    text: '안녕하세요 {고객명} 고객님, {매장명} {담당자}입니다. 이용 중이신 {인터넷통신사} 인터넷·TV 약정 만기가 {인터넷만기일}입니다. 만기 전에 재약정이나 가족 결합으로 통신비를 아낼 수 있는지 무료로 확인해 드릴게요. 편하실 때 답장 주세요.' },
+  { id: 't5', name: '가족 결합할인 · 기변 안내', short: '결합·기변',
+    vars: ['고객명', '매장명', '담당자', '결합안내', '가족안내', '기변일'],
+    text: '안녕하세요 {고객명} 고객님, {매장명} {담당자}입니다. {결합안내} 가족 결합으로 매달 통신비를 아낄 수 있어요. {가족안내} 기변 가능일은 {기변일}입니다.' }
+];
+const KNOWN_VARS = ['고객명', '매장명', '담당자', '변경요금제', '변경일', '변경기간', '해지VAS', '해지일', '인터넷통신사', '인터넷만기일', '기변일', '결합상태', '결합안내', '가족안내'];
+
+function readTplOverrides() {
+  try { return JSON.parse(localStorage.getItem(TPL_KEY) || '{}') || {}; }
+  catch { return {}; }
+}
+function getTemplates() {
+  const ov = readTplOverrides();
+  return DEFAULT_TEMPLATES.map(t => {
+    const has = typeof ov[t.id] === 'string' && ov[t.id].trim().length > 0;
+    const text = has ? ov[t.id] : t.text;
+    return Object.assign({}, t, { text, modified: has && text !== t.text });
+  });
+}
+function getTemplate(id) {
+  const list = getTemplates();
+  return list.find(t => t.id === id) || list[0];
+}
+function saveTemplateOverride(id, text) {
+  const ov = readTplOverrides();
+  ov[id] = text;
+  try { localStorage.setItem(TPL_KEY, JSON.stringify(ov)); } catch {}
+}
+function resetTemplateOverride(id) {
+  const ov = readTplOverrides();
+  delete ov[id];
+  try { localStorage.setItem(TPL_KEY, JSON.stringify(ov)); } catch {}
+}
+
+function buildVars(r) {
+  const hasPlanTerm = !!(r.plan_change_term && PLAN_DAYS[r.plan_change_term]);
+  const hasInternet = !!(r.internet_carrier && r.internet_carrier !== '없음');
+  const memo = String(r.family_carrier_memo || '').trim();
+  let bundleLine = '';
+  if (r.bundle_status === '미결합') bundleLine = '지금은 결합 전이에요.';
+  else if (r.bundle_status === '확인필요') bundleLine = '가족 결합 상태를 확인해 드릴게요.';
+  else if (r.bundle_status) bundleLine = `현재 ${r.bundle_status} 이용 중이세요.`;
+  // v2.1 · {가족안내}: family_members 배열이 있으면 자동 문장, 없으면 기존 메모 호환
+  const fam = familyMembers(r);
+  let familyLine;
+  if (fam.length) {
+    const parts = fam.map(m => `${FAMILY_REL_WORD[m.relation] || '가족'} ${m.carrier || '확인필요'}`);
+    familyLine = `${parts.join(', ')} 가족분과 함께 결합하시면 할인이 커져요.`;
+  } else if (memo) {
+    familyLine = `${memo} 가족분과 함께 결합하시면 할인이 커져요.`;
+  } else {
+    familyLine = '가족분과 함께 결합하시면 할인이 커져요.';
+  }
+  return {
+    '고객명': String(r.customer_name || '').trim() || '고객',
+    '매장명': r.store_name || 'LG U+ 매장',
+    '담당자': r.staff_name || '담당자',
+    '변경요금제': String(r.plan_change_name || '').trim() || '변경 요금제',
+    '변경일': r.plan_change_date ? fmtKoDate(r.plan_change_date) : '예정일',
+    '변경기간': hasPlanTerm ? `${PLAN_LABEL[r.plan_change_term]}(${PLAN_DAYS[r.plan_change_term]}일)` : '약정 종료',
+    '해지VAS': String(r.cancel_vas || '').trim() || '부가서비스',
+    '해지일': r.vas_cancel_date ? fmtKoDate(r.vas_cancel_date) : '예정일',
+    '인터넷통신사': hasInternet ? r.internet_carrier : '',
+    '인터넷만기일': r.internet_contract_end ? fmtKoDate(r.internet_contract_end) : '다가오는 시기',
+    '기변일': r.device_upgrade_date ? fmtKoDate(r.device_upgrade_date) : '판매일 기준 24개월 뒤',
+    '결합상태': r.bundle_status || '',
+    '결합안내': bundleLine,
+    '가족안내': familyLine
+  };
+}
+function fillTemplate(text, r) {
+  const map = buildVars(r);
+  return String(text || '').replace(/\{([^{}]+)\}/g, (m, k) =>
+      Object.prototype.hasOwnProperty.call(map, k) ? map[k] : m)
+    .replace(/[ \t]+/g, ' ')
+    .replace(/ ([.,!?])/g, '$1')
+    .replace(/^ +| +$/g, '');
+}
+function templateMissing(tid, r) {
+  const miss = [];
+  if (tid === 't2') { if (!r.cancel_vas || !r.vas_cancel_date) miss.push('VAS 해지'); }
+  if (tid === 't3') { if (!r.plan_change_name || !r.plan_change_date) miss.push('요금제 변경 일정'); }
+  if (tid === 't4') {
+    if (!r.internet_contract_end) miss.push('인터넷 약정종료일');
+    if (!r.internet_carrier || r.internet_carrier === '없음') miss.push('인터넷 통신사');
+  }
+  return miss;
+}
+function tplSample() {
+  const t = todayStr();
+  return {
+    customer_name: '김민수', store_name: '월곡점', staff_name: '홍길동',
+    plan_change_term: '3개월뒤', plan_change_name: '5G 스탠다드', plan_change_date: addDaysStr(t, 93),
+    cancel_vas: '멜론', vas_cancel_date: addDaysStr(t, 93),
+    bundle_status: '미결합', family_carrier_memo: '배우자 SKT, 부모님 KT',
+    family_members: [
+      { id: 'sample-1', relation: '배우자', name: '박영희', phone: '010-0000-0011', carrier: 'U+', contract_end: addDaysStr(t, 45) },
+      { id: 'sample-2', relation: '부모', name: '김정숙', phone: '', carrier: 'SKT', contract_end: addDaysStr(t, 150) }
+    ],
+    internet_carrier: 'SKT', internet_contract_end: addDaysStr(t, 25),
+    device_upgrade_date: addDaysStr(t, 730)
+  };
+}
+
+/* =====================================================================
+   SVG 아이콘
+   ===================================================================== */
+const ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+const ICON_CHAT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6c0 4-3.8 7.1-8.5 7.1-1.1 0-2.2-.2-3.2-.5L4 20l1.3-3.6C4.2 15.2 3.5 13.5 3.5 11.6c0-4 3.8-7.1 8.5-7.1s8.5 3.1 8.5 7.1z"/></svg>';
+const ICON_CHAT_S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6c0 4-3.8 7.1-8.5 7.1-1.1 0-2.2-.2-3.2-.5L4 20l1.3-3.6C4.2 15.2 3.5 13.5 3.5 11.6c0-4 3.8-7.1 8.5-7.1s8.5 3.1 8.5 7.1z"/></svg>';
+const ICON_CHECK_C = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.3 2.6 2.6 4.8-5.2"/></svg>';
+const ICON_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg>';
+const ICON_CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3.5"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>';
+const SQ_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/></svg>';
+const CHECK_SQ_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12.5 2.8 2.8L16.2 9"/></svg>';
+
+/* =====================================================================
+   v2.1 · 가족 구성원 helpers (자사 U+ + 타사)
+   ===================================================================== */
+function familyMembers(r) {
+  return Array.isArray(r.family_members) ? r.family_members.filter(m => m && typeof m === 'object') : [];
+}
+function familyCounts(r) {
+  let u = 0, other = 0, unknown = 0;
+  for (const m of familyMembers(r)) {
+    const c = m.carrier;
+    if (c === 'U+') u++;
+    else if (c === 'SKT' || c === 'KT' || c === '알뜰폰') other++;
+    else unknown++;
+  }
+  return { total: u + other + unknown, u, other, unknown };
+}
+// '가족 N명 (U+ x · 타사 y)' — 확인필요가 있을 때만 뒤에 덧붙임
+function familyCountLabel(r) {
+  const c = familyCounts(r);
+  if (!c.total) return '';
+  return `가족 ${c.total}명 (U+ ${c.u} · 타사 ${c.other}${c.unknown ? ` · 확인필요 ${c.unknown}` : ''})`;
+}
+// 가족 중 약정만기 D-90 이내(지난 날짜 포함) — 만기 빠른 순
+function familyDueMembers(r, t) {
+  const tt = t || todayStr();
+  return familyMembers(r)
+    .filter(m => m.contract_end && diffDays(tt, m.contract_end) <= FAMILY_WINDOW)
+    .sort((a, b) => String(a.contract_end).localeCompare(String(b.contract_end)));
+}
+function familyDueBadge(d) {
+  if (d === null || d === undefined) return '';
+  if (d < 0) return `<em class="dchip d-over">D+${-d}</em>`;
+  if (d <= 7) return `<em class="dchip d-hot">D-${d}</em>`;
+  if (d <= 30) return `<em class="dchip d-warm">D-${d}</em>`;
+  if (d <= FAMILY_WINDOW) return `<em class="dchip d-cool">D-${d}</em>`;
+  return '';
+}
+function familyCarClass(c) {
+  if (c === 'U+') return 'car-u';
+  if (c === 'SKT' || c === 'KT' || c === '알뜰폰') return 'car-o';
+  return 'car-unk';
+}
+
+/* =====================================================================
+   홈 — 일정(요금제 변경 · VAS 해지) + 영업 기회 D-Day
+   ===================================================================== */
+function oppDoneKinds(r) {
+  return Array.isArray(r.opp_done_kinds) ? r.opp_done_kinds : [];
+}
+function isInternetOppEligible(r) {
+  if (!r.internet_contract_end) return false;
+  if (!r.internet_carrier || r.internet_carrier === '없음') return false;
+  return diffDays(todayStr(), r.internet_contract_end) <= INTERNET_WINDOW;
+}
+
+function getHomeItems() {
+  const t = todayStr();
+  const out = [];
+  for (const r of state.reports) {
+    const dk = oppDoneKinds(r);
+    if (r.plan_change_name && r.plan_change_date) {
+      out.push({
+        key: r.id + ':plan', kind: 'plan', report: r, due: r.plan_change_date,
+        title: r.plan_change_name, term: r.plan_change_term || '3개월뒤',
+        done: !!r.plan_change_done, doneAt: r.plan_change_done_at || null
+      });
+    }
+    if (r.cancel_vas && r.vas_cancel_date) {
+      out.push({
+        key: r.id + ':vas', kind: 'vas', report: r, due: r.vas_cancel_date,
+        title: r.cancel_vas, term: '93일뒤',
+        done: !!r.vas_cancel_done, doneAt: r.vas_cancel_done_at || null
+      });
+    }
+    // 영업 기회 ① 인터넷·TV 약정 만기 D-90 이내 (이미 지난 날짜 포함)
+    if (isInternetOppEligible(r)) {
+      out.push({
+        key: r.id + ':opp_internet', kind: 'opp', opp: 'internet', report: r,
+        due: r.internet_contract_end, done: dk.includes('internet'), doneAt: r.opp_done_at || null
+      });
+    }
+    // 영업 기회 ② 다음 기변 가능일 D-60 이내 (판매일 + 730일)
+    if (r.device_upgrade_date && diffDays(t, r.device_upgrade_date) <= UPGRADE_WINDOW) {
+      out.push({
+        key: r.id + ':opp_upgrade', kind: 'opp', opp: 'upgrade', report: r,
+        due: r.device_upgrade_date, done: dk.includes('upgrade'), doneAt: r.opp_done_at || null
+      });
+    }
+    // 영업 기회 ③ 미결합
+    if (r.bundle_status === '미결합') {
+      out.push({
+        key: r.id + ':opp_bundle', kind: 'opp', opp: 'bundle', report: r,
+        due: null, done: dk.includes('bundle'), doneAt: r.opp_done_at || null
+      });
+    }
+    // 영업 기회 ④ 가족 약정만기 D-90 이내 (타사·알뜰폰·U+ 재약정 대상)
+    const famDue = familyDueMembers(r, t);
+    if (famDue.length) {
+      out.push({
+        key: r.id + ':opp_family', kind: 'opp', opp: 'family', report: r,
+        due: famDue[0].contract_end, family: famDue,
+        done: dk.includes('family'), doneAt: r.opp_done_at || null
+      });
+    }
+  }
+  return out;
+}
+
+function ddayInfo(due) {
+  const n = diffDays(todayStr(), due);
+  if (n === 0) return { cls: 'today', text: 'D-0 · 오늘' };
+  if (n > 0 && n <= 7) return { cls: 'soon', text: `D-${n} · 임박` };
+  if (n > 0) return { cls: 'future', text: `D-${n}` };
+  return { cls: 'over', text: `D+${-n} · 지남` };
+}
+function oppDday(opp, due) {
+  if (opp === 'bundle' || !due) return { cls: 'future', text: '상시' };
+  const n = diffDays(todayStr(), due);
+  if (opp === 'internet' || opp === 'family') {
+    if (n < 0) return { cls: 'over', text: `D+${-n} · 만기 지남` };
+    if (n === 0) return { cls: 'today', text: 'D-0 · 만기일' };
+    if (n <= 30) return { cls: 'soon', text: `D-${n} · 만기 임박` };
+    return { cls: 'future', text: `D-${n}` };
+  }
+  if (n < 0) return { cls: 'today', text: '기변 가능' };
+  if (n === 0) return { cls: 'today', text: 'D-0 · 기변일' };
+  if (n <= 30) return { cls: 'soon', text: `D-${n} · 기변 임박` };
+  return { cls: 'future', text: `D-${n}` };
+}
+
+function filteredItems() {
+  const all = getHomeItems().filter(i => matchesQuery(i.report, state.homeQuery));
+  const f = state.filter;
+  if (f === 'done') {
+    return all.filter(i => i.done).sort((a, b) =>
+      String(b.doneAt || '').localeCompare(String(a.doneAt || '')) || String(b.due || '').localeCompare(String(a.due || '')));
+  }
+  let rows = all.filter(i => !i.done);
+  if (f === 'plan') rows = rows.filter(i => i.kind === 'plan');
+  else if (f === 'vas') rows = rows.filter(i => i.kind === 'vas');
+  else if (f === 'opp') rows = rows.filter(i => i.kind === 'opp');
+  return rows.sort((a, b) => String(a.due || '9999-12-31').localeCompare(String(b.due || '9999-12-31')));
+}
+
+function cardHtml(it) {
+  const r = it.report;
+  const dd = it.kind === 'opp' ? oppDday(it.opp, it.due) : ddayInfo(it.due);
+  let kindCls, kindLabel, dotCls, tLabel, tVal, tDate, tTerm;
+  if (it.kind === 'plan') {
+    const planLabel = PLAN_LABEL[it.term] || '3개월';
+    const planDays = PLAN_DAYS[it.term] || 93;
+    kindCls = 'plan'; kindLabel = `요금제 변경 · ${planLabel}(${planDays}일)`;
+    dotCls = 'plan-dot'; tLabel = '변경할 요금제'; tVal = it.title; tDate = it.due;
+    tTerm = `${planLabel} · ${planDays}일뒤`;
+  } else if (it.kind === 'vas') {
+    kindCls = 'vas'; kindLabel = 'VAS 해지 · 93일뒤';
+    dotCls = 'vas-dot'; tLabel = '해지할 VAS'; tVal = it.title; tDate = it.due; tTerm = '93일 뒤';
+  } else if (it.opp === 'internet') {
+    kindCls = 'o-internet'; kindLabel = '영업기회 · 인터넷만기';
+    dotCls = 'internet-dot'; tLabel = '인터넷·TV 약정 만기';
+    tVal = `${r.internet_carrier} 인터넷·TV`; tDate = it.due; tTerm = '약정종료일';
+  } else if (it.opp === 'upgrade') {
+    kindCls = 'o-upgrade'; kindLabel = '영업기회 · 기변가능';
+    dotCls = 'upgrade-dot'; tLabel = '다음 기기 교체 가능일';
+    tVal = r.model_name || '기기 교체 상담'; tDate = it.due; tTerm = '판매일 + 730일';
+  } else if (it.opp === 'family') {
+    kindCls = 'o-family'; kindLabel = '영업기회 · 가족만기';
+    dotCls = 'family-dot'; tLabel = '가족 약정 만기';
+    const fm = it.family[0];
+    const relWord = FAMILY_REL_WORD[fm.relation] || '가족';
+    const fmName = String(fm.name || '').trim();
+    const fmCar = fm.carrier || '확인필요';
+    tVal = `${relWord}${fmName ? ' ' + fmName : ''} ${fmCar}${it.family.length > 1 ? ` 외 ${it.family.length - 1}명` : ''}`;
+    tDate = it.due; tTerm = '가족 약정만기';
+  } else {
+    kindCls = 'o-bundle'; kindLabel = '영업기회 · 미결합';
+    dotCls = 'bundle-dot'; tLabel = '가족 결합 상담';
+    tVal = r.family_carrier_memo || '결합 전 고객'; tDate = '미결합'; tTerm = '결합 상담';
+  }
+  const doneChip = it.done && it.doneAt ? `<span class="done-chip">${esc(fmtStamp(it.doneAt))} 완료</span>` : '';
+  const demo = (r.is_demo && !it.done) ? '<span class="demo-chip">데모 예시</span>' : '';
+  const phoneDigits = digitsOnly(r.ctn);
+  const doneLabel = it.done ? '완료됨' : '완료';
+  return `
+  <article class="sc-card${it.done ? ' is-done' : ''}" data-key="${esc(it.key)}">
+    <div class="sc-top">
+      <span class="dd ${dd.cls}">${esc(dd.text)}</span>
+      <span class="kind ${kindCls}">${esc(kindLabel)}</span>
+      <span class="sc-top-r">${doneChip}${demo}</span>
+    </div>
+    <div class="sc-line">
+      <span class="sc-store">${esc(r.store_name)}</span><span class="sep">·</span><span class="sc-name">${esc(r.customer_name)}</span><span class="sep">·</span><span class="sc-ctn">${esc(r.ctn)}</span><span class="sep">·</span><span class="sc-staff">${esc(r.staff_name)}</span>
+    </div>
+    <div class="sc-target">
+      <div class="sc-tleft">
+        <div class="sc-tlabel"><i class="${dotCls}"></i>${esc(tLabel)}</div>
+        <div class="sc-tval">${esc(tVal)}</div>
+      </div>
+      <div class="sc-tright">
+        <div class="sc-date">${esc(tDate)}</div>
+        <div class="sc-term">${esc(tTerm)}</div>
+      </div>
+    </div>
+    <div class="card-actions">
+      <a class="act call" href="tel:${phoneDigits}" aria-label="${esc(r.customer_name)} 전화">${ICON_PHONE}<span>전화</span></a>
+      <button type="button" class="act sms" data-action="sms" data-key="${esc(it.key)}">${ICON_CHAT}<span>추천문자</span></button>
+      <button type="button" class="act done${it.done ? ' is-done' : ''}" data-action="toggle" data-key="${esc(it.key)}">${it.done ? CHECK_SQ_SVG : SQ_SVG}<span>${doneLabel}</span></button>
+    </div>
+  </article>`;
+}
+
+function renderHome() {
+  const t = todayStr();
+  $('homeDatePill').textContent = `${t.replace(/-/g, '.')} (${weekdayKo(t)})`;
+
+  // 요약 카드 3개
+  const items = getHomeItems();
+  const in7 = d => d >= t && d <= addDaysStr(t, 7);
+  const planCount = items.filter(i => i.kind === 'plan' && !i.done && in7(i.due)).length;
+  const vasCount  = items.filter(i => i.kind === 'vas'  && !i.done && in7(i.due)).length;
+  const oppCount  = items.filter(i => i.kind === 'opp'  && !i.done).length;
+  const ym = t.slice(0, 7);
+  const monthCount = state.reports.filter(r => String(r.sale_date || '').slice(0, 7) === ym).length;
+  $('sumPlan').textContent = planCount;
+  $('sumVas').textContent = vasCount;
+  $('sumOpp').textContent = oppCount;
+  $('monthStripText').innerHTML = `이번 달 판매 <b>${monthCount}건</b> <span class="msep">·</span> 영업기회 <b>인터넷 D-90</b><span class="msep">·</span><b>기변 D-60</b>`;
+
+  // 필터 탭 상태
+  document.querySelectorAll('#filterTabs .tab').forEach(b => {
+    b.classList.toggle('on', b.dataset.filter === state.filter);
+  });
+
+  // 예정 목록
+  const list = $('schedList');
+  const rows = filteredItems();
+  $('btnHomeQueue').style.display = rows.length ? '' : 'none';
+  if (!rows.length) {
+    const msg = String(state.homeQuery || '').trim()
+      ? { t: '검색 결과가 없어요', s: '다른 고객·가족 이름이나 통신사로 검색하거나 검색어를 지워 보세요.' }
+      : state.filter === 'done'
+      ? { t: '완료 처리한 일정이 아직 없어요', s: '예정 목록에서 <b>완료</b>를 누르면 여기에 쌓여요.' }
+      : state.filter === 'plan'
+        ? { t: '예정된 요금제 변경이 없어요', s: '판매보고를 작성하면 3개월(93일)·6개월(181일) 뒤 요금제 변경 일정이 자동으로 등록돼요.' }
+        : state.filter === 'vas'
+          ? { t: '예정된 VAS 해지가 없어요', s: '판매보고를 작성하면 93일 뒤 VAS 해지 일정이 자동으로 등록돼요.' }
+          : state.filter === 'opp'
+            ? { t: '지금 잡을 수 있는 영업 기회가 없어요', s: '인터넷·TV 약정 만기 D-90, 다음 기변 D-60 이내 고객과 미결합 고객이 여기에 자동으로 떠요.' }
+            : { t: '예정된 일정이 없어요', s: '판매보고를 작성하면 93일·181일 요금제 변경과 93일 VAS 해지, 영업 기회가 여기에 자동으로 등록돼요.' };
+    list.innerHTML = `
+      <div class="empty">
+        <div class="empty-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3.5"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>
+        </div>
+        <div class="empty-t">${msg.t}</div>
+        <div class="empty-s">${msg.s}</div>
+      </div>`;
+  } else {
+    list.innerHTML = rows.map(cardHtml).join('');
+  }
+
+  // 모드 안내 (원격 연결 시에만 표시)
+  const note = $('modeNote');
+  if (REMOTE_MODE) {
+    note.style.display = '';
+    note.textContent = 'Supabase 연결됨 · 내 고객만 조회·저장됩니다';
+  } else {
+    note.style.display = 'none';
+    note.textContent = '';
+  }
+}
+
+async function toggleItem(key) {
+  const idx = key.lastIndexOf(':');
+  const id = key.slice(0, idx);
+  const sub = key.slice(idx + 1);
+  const r = state.reports.find(x => x.id === id);
+  if (!r) return;
+
+  try {
+    if (sub === 'plan' || sub === 'vas') {
+      const field = sub === 'plan' ? 'plan_change_done' : 'vas_cancel_done';
+      const atField = sub === 'plan' ? 'plan_change_done_at' : 'vas_cancel_done_at';
+      const next = !r[field];
+      if (REMOTE_MODE) {
+        await remote.patchReport(id, { [field]: next });
+        await loadRemote();
+      } else {
+        r[field] = next;
+        r[atField] = next ? new Date().toISOString() : null;
+        saveLocal();
+      }
+      renderAll();
+      toast(next ? '처리 완료로 저장했어요' : '처리 완료를 해제했어요');
+      return;
+    }
+    if (sub.startsWith('opp_')) {
+      const kind = sub.slice(4);           // internet / upgrade / bundle
+      if (!OPP_KEYS.includes(kind)) return;
+      const cur = oppDoneKinds(r).slice();
+      const next = !cur.includes(kind);
+      const nextKinds = next ? cur.concat([kind]) : cur.filter(k => k !== kind);
+      if (REMOTE_MODE) {
+        await remote.patchReport(id, { opp_done_kinds: nextKinds });
+        await loadRemote();
+      } else {
+        r.opp_done_kinds = nextKinds;
+        r.opp_done_at = nextKinds.length ? new Date().toISOString() : null;
+        saveLocal();
+      }
+      renderAll();
+      toast(next ? '영업 기회 완료로 저장했어요' : '영업 기회 완료를 해제했어요');
+    }
+  } catch (e) {
+    toast('저장에 실패했어요 · ' + e.message);
+  }
+}
+
+/* =====================================================================
+   고객 탭 — 검색(초성·이름·CTN·태그) + 필터 + 순차 문자 큐
+   ===================================================================== */
+const CHOSUNG = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+function chosung(s) {
+  let out = '';
+  for (const ch of String(s || '')) {
+    const c = ch.charCodeAt(0);
+    if (c >= 0xAC00 && c <= 0xD7A3) out += CHOSUNG[Math.floor((c - 0xAC00) / 588)];
+    else out += ch;
+  }
+  return out;
+}
+function matchesFilter(r, f, t) {
+  if (f === 'all') return true;
+  if (f === 'none') return r.bundle_status === '미결합';
+  if (f === 'internet') {
+    if (!r.internet_contract_end) return false;
+    if (!r.internet_carrier || r.internet_carrier === '없음') return false;
+    return diffDays(t || todayStr(), r.internet_contract_end) <= INTERNET_WINDOW;
+  }
+  if (f === 'family') {
+    return (r.sales_tags || []).includes('타사가족')
+      || !!(r.family_carrier_memo && String(r.family_carrier_memo).trim())
+      || familyMembers(r).some(m => m.carrier && m.carrier !== 'U+');
+  }
+  if (f === 'recontact') return (r.sales_tags || []).includes('재연락');
+  return true;
+}
+function matchesQuery(r, q) {
+  const raw = String(q || '').trim().toLowerCase();
+  if (!raw) return true;
+  const qq = raw.replace(/[\s#]/g, '');
+  if (!qq) return true;
+  const name = r.customer_name || '';
+  const tags = Array.isArray(r.sales_tags) ? r.sales_tags : [];
+  const fams = familyMembers(r);
+  const fields = [
+    name, chosung(name), r.ctn || '', r.store_name || '', r.staff_name || '',
+    r.bundle_status || '', r.family_carrier_memo || '',
+    r.sales_memo || '', r.model_name || '', r.plan_name || '', r.notes || '',
+    ...tags, ...tags.map(x => '#' + x)
+  ].map(x => String(x || '').toLowerCase());
+  // v2.1 · 가족 구성원 이름·관계·연락처도 검색 대상
+  for (const m of fams) {
+    fields.push(String(m.name || '').toLowerCase(), chosung(m.name || '').toLowerCase(),
+      String(m.relation || '').toLowerCase(), String(m.phone || '').toLowerCase());
+  }
+  // 통신사(U+·SKT·KT·알뜰폰)는 정확히 일치할 때만 (KT 검색에 SKT 가 섞이지 않게)
+  const carriers = [r.internet_carrier || '', ...fams.map(m => m.carrier || '')]
+    .map(x => String(x).toLowerCase().replace(/\s+/g, ''));
+  if (['u+', 'skt', 'kt', '알뜰폰'].includes(qq)) return carriers.includes(qq);
+  if (fields.some(f => f.replace(/\s+/g, '').includes(qq))) return true;
+  const qd = raw.replace(/\D/g, '');
+  if (qd.length >= 3 && (digitsOnly(r.ctn).includes(qd) || fams.some(m => digitsOnly(m.phone).includes(qd)))) return true;
+  return false;
+}
+function urgencyScore(r, t) {
+  let best = 99999;
+  const consider = dueStr => {
+    if (!dueStr) return;
+    const d = diffDays(t, dueStr);
+    if (d < best) best = d;
+  };
+  const dk = oppDoneKinds(r);
+  if (r.plan_change_name && r.plan_change_date && !r.plan_change_done) consider(r.plan_change_date);
+  if (r.cancel_vas && r.vas_cancel_date && !r.vas_cancel_done) consider(r.vas_cancel_date);
+  if (!dk.includes('internet') && isInternetOppEligible(r)) consider(r.internet_contract_end);
+  if (!dk.includes('upgrade') && r.device_upgrade_date && diffDays(t, r.device_upgrade_date) <= UPGRADE_WINDOW) consider(r.device_upgrade_date);
+  if (!dk.includes('bundle') && r.bundle_status === '미결합') consider(addDaysStr(t, 30));
+  if (!dk.includes('family')) {
+    const famDue = familyDueMembers(r, t);
+    if (famDue.length) consider(famDue[0].contract_end);
+  }
+  return best;
+}
+function filteredCustomers() {
+  const t = todayStr();
+  const q = state.custQuery;
+  const rows = state.reports.filter(r => matchesFilter(r, state.custFilter, t) && matchesQuery(r, q));
+  // '인터넷만기' 필터는 약정종료일이 가까운 순으로 정렬 → 문자 큐도 가장 급한 고객부터
+  if (state.custFilter === 'internet') {
+    return rows.sort((a, b) => String(a.internet_contract_end || '').localeCompare(String(b.internet_contract_end || '')) ||
+      urgencyScore(a, t) - urgencyScore(b, t));
+  }
+  return rows.sort((a, b) => urgencyScore(a, t) - urgencyScore(b, t) || String(b.sale_date || '').localeCompare(String(a.sale_date || '')));
+}
+
+// v2.1 · 고객 카드 안 가족 구성원 블록: 합산 칩 + 한 줄 요약 + D-90 강조 + 전화 탭
+function familyBlockHtml(r, t) {
+  const list = familyMembers(r);
+  if (!list.length) return '';
+  const rows = list.map(m => {
+    const rel = m.relation || '기타';
+    const nm = String(m.name || '').trim();
+    const car = m.carrier || '확인필요';
+    const phone = String(m.phone || '').trim();
+    const phoneDigits = digitsOnly(phone);
+    const due = m.contract_end || null;
+    const d = due ? diffDays(t, due) : null;
+    const badge = d === null ? '' : familyDueBadge(d);
+    const subBits = [];
+    if (due) {
+      subBits.push(`만기 ${esc(due)}` + (d > FAMILY_WINDOW ? ` · D-${d}` : ''));
+    } else {
+      subBits.push('만기 미입력');
+    }
+    if (phone) subBits.push(esc(phone));
+    const call = phoneDigits
+      ? `<a class="fam-call" href="tel:${phoneDigits}" aria-label="${esc(nm || FAMILY_REL_WORD[rel] || '가족')} 전화">${ICON_PHONE}<span>전화</span></a>`
+      : '';
+    return `
+      <div class="fam-row">
+        <div class="fam-main">
+          <div class="fam-top">
+            <span class="fam-rel">${esc(rel)}</span>${nm ? `<span class="fam-name">${esc(nm)}</span>` : ''}<span class="fam-car ${familyCarClass(car)}">${esc(car)}</span>${badge ? `<span class="fam-due">${badge}</span>` : ''}
+          </div>
+          <div class="fam-sub">${subBits.join(' · ')}</div>
+        </div>${call}
+      </div>`;
+  }).join('');
+  return `<div class="cu-fam"><span class="fam-sumchip">${esc(familyCountLabel(r))}</span>${rows}</div>`;
+}
+
+function customerCardHtml(r) {
+  const t = todayStr();
+  const bMap = { '참쉬운가족결합': 'b-joined', '투게더결합': 'b-together', '미결합': 'b-none', '확인필요': 'b-check' };
+  const bCls = bMap[r.bundle_status] || 'b-null';
+  const bText = r.bundle_status || '결합 미입력';
+  const hasNet = !!(r.internet_carrier && r.internet_carrier !== '없음');
+
+  // 인터넷·TV 박스
+  let netLabel = '인터넷·TV', netValHtml = '<span class="cu-muted">미입력</span>';
+  if (hasNet) {
+    netLabel = `인터넷·TV <span class="cu-car">${esc(r.internet_carrier)}</span>`;
+    if (r.internet_contract_end) {
+      const d = diffDays(t, r.internet_contract_end);
+      let chip = '';
+      if (d <= INTERNET_WINDOW) {
+        const cc = d < 0 ? 'd-over' : (d <= 7 ? 'd-hot' : (d <= 30 ? 'd-warm' : 'd-cool'));
+        chip = `<em class="dchip ${cc}">${d < 0 ? 'D+' + (-d) : 'D-' + d}</em>`;
+      }
+      netValHtml = `<span>${esc(r.internet_contract_end)}</span>${chip}`;
+    } else {
+      netValHtml = '<span class="cu-muted">종료일 미입력</span>';
+    }
+  } else if (r.internet_carrier === '없음') {
+    netValHtml = '<span class="cu-muted">없음</span>';
+  }
+
+  // 다음 기변 박스
+  let upValHtml = '<span class="cu-muted">미입력</span>';
+  if (r.device_upgrade_date) {
+    const d = diffDays(t, r.device_upgrade_date);
+    let chip = '';
+    if (d <= UPGRADE_WINDOW) {
+      const cc = d < 0 ? 'd-hot' : (d <= 30 ? 'd-warm' : 'd-cool');
+      chip = `<em class="dchip ${cc}">${d < 0 ? '가능' : 'D-' + d}</em>`;
+    }
+    upValHtml = `<span>${esc(r.device_upgrade_date)}</span>${chip}`;
+  }
+
+  const tagsHtml = (r.sales_tags || []).length
+    ? `<div class="cu-tags">${r.sales_tags.map(tg => `<span class="cu-tag">#${esc(tg)}</span>`).join('')}</div>` : '';
+  const famHtml = (r.family_carrier_memo || '').trim()
+    ? `<div class="cu-line"><span class="cu-k">타사 가족</span><span class="cu-v">${esc(r.family_carrier_memo)}</span></div>` : '';
+  const memoHtml = (r.sales_memo || '').trim()
+    ? `<div class="cu-line"><span class="cu-k">영업 메모</span><span class="cu-v">${esc(r.sales_memo)}</span></div>` : '';
+  const phoneDigits = digitsOnly(r.ctn);
+
+  return `
+  <article class="cu-card" data-id="${esc(r.id)}">
+    <div class="cu-head">
+      <div>
+        <span class="cu-name">${esc(r.customer_name)}</span><span class="cu-sub">${esc(r.store_name)} · ${esc(r.staff_name)}</span>
+      </div>
+      <span class="bundle-chip ${bCls}">${esc(bText)}</span>
+    </div>
+    <div class="cu-ctn">${esc(r.ctn)}</div>
+    <div class="cu-grid">
+      <div class="cu-box">
+        <div class="cu-bl">${netLabel}</div>
+        <div class="cu-bv">${netValHtml}</div>
+      </div>
+      <div class="cu-box">
+        <div class="cu-bl">다음 기변 가능일</div>
+        <div class="cu-bv">${upValHtml}</div>
+      </div>
+    </div>
+    ${familyBlockHtml(r, t)}
+    ${famHtml}
+    ${tagsHtml}
+    ${memoHtml}
+    <div class="card-actions two">
+      <a class="act call" href="tel:${phoneDigits}" aria-label="${esc(r.customer_name)} 전화">${ICON_PHONE}<span>전화</span></a>
+      <button type="button" class="act sms" data-action="cust-sms" data-id="${esc(r.id)}">${ICON_CHAT}<span>문자</span></button>
+    </div>
+  </article>`;
+}
+
+function renderCustomers() {
+  const t = todayStr();
+  // 필터 칩 카운트 + 상태
+  const counts = { all: 0, none: 0, internet: 0, family: 0, recontact: 0 };
+  for (const r of state.reports) {
+    for (const f of Object.keys(counts)) if (matchesFilter(r, f, t)) counts[f]++;
+  }
+  document.querySelectorAll('#custChips .fchip').forEach(b => {
+    const f = b.dataset.cfilter;
+    b.querySelector('b').textContent = counts[f];
+    b.classList.toggle('on', f === state.custFilter);
+  });
+
+  const rows = filteredCustomers();
+  $('custCountPill').textContent = `${rows.length}명`;
+
+  // 순차 문자 큐 바
+  const qb = $('custQueueBar');
+  if (rows.length) {
+    const label = String(state.custQuery || '').trim() ? '검색 결과' : (CFILTER_LABEL[state.custFilter] || '전체');
+    qb.hidden = false;
+    qb.innerHTML = `<div class="qb-text"><b>${esc(label)}</b> 고객 <b>${rows.length}명</b> · 차례로 문자</div>
+      <button type="button" class="qb-btn" id="btnCustQueue">${ICON_CHAT_S}<span>문자 보내기</span></button>`;
+  } else {
+    qb.hidden = true;
+    qb.innerHTML = '';
+  }
+
+  // 고객 카드 목록
+  const list = $('custList');
+  if (!rows.length) {
+    list.innerHTML = `
+      <div class="empty">
+        <div class="empty-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        </div>
+        <div class="empty-t">조건에 맞는 고객이 없어요</div>
+        <div class="empty-s">검색어를 지우거나 다른 필터를 눌러 보세요.</div>
+      </div>`;
+  } else {
+    list.innerHTML = rows.map(customerCardHtml).join('');
+  }
+}
+
+/* =====================================================================
+   문자 템플릿 탭
+   ===================================================================== */
+function renderTemplates() {
+  const tpls = getTemplates();
+  const sample = tplSample();
+  $('tplList').innerHTML = tpls.map((tp, i) => {
+    const prev = fillTemplate(tp.text, sample);
+    const vars = tp.vars.map(v => `{${v}}`).join(' ');
+    return `
+    <article class="tpl-card" data-id="${tp.id}">
+      <div class="tpl-head">
+        <span class="tpl-no">${i + 1}</span>
+        <span class="tpl-name">${esc(tp.name)}</span>
+        ${tp.modified ? '<span class="tpl-mod">수정됨</span>' : ''}
+        <button type="button" class="tpl-edit" data-action="edit-tpl" data-id="${tp.id}">편집</button>
+      </div>
+      <div class="tpl-vars"><b>치환 변수</b> ${esc(vars)}</div>
+      <div class="tpl-prev">${esc(prev)}</div>
+    </article>`;
+  }).join('');
+}
+
+let tplEditId = null;
+function updateTplCount() {
+  const v = $('tplText').value;
+  $('tplCount').textContent = `${v.length}자 · 예시 고객 기준으로 치환돼요 · 빈 줄과 줄바꿈도 그대로 전송돼요`;
+}
+function openTplEdit(id) {
+  const tp = getTemplate(id);
+  if (!tp) return;
+  tplEditId = tp.id;
+  $('tplSheetTitle').textContent = `템플릿 수정 · ${tp.name}`;
+  $('tplText').value = tp.text;
+  $('tplVarChips').innerHTML = tp.vars.map(v => `<button type="button" class="vchip" data-v="${esc(v)}">{${esc(v)}}</button>`).join('');
+  updateTplCount();
+  $('tplSheet').hidden = false;
+}
+function saveTplEdit() {
+  if (!tplEditId) return;
+  const text = $('tplText').value.trim();
+  if (text.length < 5) { toast('템플릿 문구를 입력해 주세요'); return; }
+  const unknown = Array.from(new Set((text.match(/\{[^{}]+\}/g) || [])
+    .map(x => x.slice(1, -1)).filter(k => !KNOWN_VARS.includes(k))));
+  if (unknown.length) {
+    toast(`알 수 없는 변수예요: ${unknown.map(k => '{' + k + '}').join(' ')}`);
+    return;
+  }
+  saveTemplateOverride(tplEditId, text);
+  $('tplSheet').hidden = true;
+  renderTemplates();
+  toast('템플릿을 저장했어요');
+}
+
+/* =====================================================================
+   문자 보내기 시트 (sms: 원터치 발송 + 클립보드 fallback + 순차 큐)
+   ===================================================================== */
+const sms = { queue: [], idx: 0, tplId: 't1' };
+
+function recommendTemplate(entry) {
+  if (entry && entry.item) {
+    const it = entry.item;
+    if (it.kind === 'plan') return 't3';
+    if (it.kind === 'vas') return 't2';
+    if (it.kind === 'opp') return it.opp === 'internet' ? 't4' : 't5';
+  }
+  const r = entry.report;
+  if (isInternetOppEligible(r) && !oppDoneKinds(r).includes('internet')) return 't4';
+  if (r.bundle_status === '미결합' || (r.sales_tags || []).includes('타사가족')) return 't5';
+  return 't5';
+}
+
+// iOS는 sms:번호&body= / 안드로이드·기타는 sms:번호?body=
+function buildSmsUri(phone, body) {
+  const num = digitsOnly(phone);
+  const ua = navigator.userAgent || '';
+  const isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1);
+  return 'sms:' + num + (isIOS ? '&' : '?') + 'body=' + encodeURIComponent(body);
+}
+
+function openSmsSheet(queue, idx, tplId) {
+  if (!queue || !queue.length) return;
+  const i = Math.max(0, Math.min(idx || 0, queue.length - 1));
+  sms.queue = queue;
+  sms.idx = i;
+  sms.tplId = tplId || recommendTemplate(queue[i]);
+  $('smsSheet').hidden = false;
+  renderSmsSheet(true);
+}
+function closeSmsSheet() { $('smsSheet').hidden = true; }
+
+function autoGrow(el, max) {
+  el.style.height = 'auto';
+  const h = Math.min(el.scrollHeight, max || 168);
+  el.style.height = h + 'px';
+}
+
+function renderSmsSheet(refill) {
+  const e = sms.queue[sms.idx];
+  if (!e) return;
+  const r = e.report;
+  $('smsWhoName').textContent = r.customer_name || '고객';
+  $('smsWhoCtn').textContent = r.ctn || '';
+  $('smsWhoSub').textContent = [r.store_name, r.staff_name].filter(Boolean).join(' · ');
+
+  const tpls = getTemplates();
+  if (!tpls.some(tp => tp.id === sms.tplId)) sms.tplId = tpls[0].id;
+  $('smsTplChips').innerHTML = tpls.map(tp =>
+    `<button type="button" class="tchip${tp.id === sms.tplId ? ' on' : ''}" data-id="${tp.id}">${esc(tp.short)}</button>`).join('');
+  const tpl = tpls.find(tp => tp.id === sms.tplId) || tpls[0];
+  $('smsTplName').textContent = tpl.name;
+
+  if (refill !== false) {
+    $('smsText').value = fillTemplate(tpl.text, r);
+    autoGrow($('smsText'), 168);
+  }
+
+  // 자동 치환 결과 안내
+  const map = buildVars(r);
+  const bits = tpl.vars.filter(v => map[v] !== '' && map[v] != null).map(v => `${v} ${map[v]}`);
+  $('smsSubInfo').innerHTML = `<b>자동 치환</b> ${esc(bits.join(' · '))}`;
+
+  const miss = templateMissing(tpl.id, r);
+  if (miss.length) {
+    $('smsWarn').hidden = false;
+    $('smsWarn').textContent = `이 고객은 ${miss.join(', ')} 정보가 없어 문구 일부가 기본값으로 들어갔어요. 발송 전에 확인해 주세요.`;
+  } else {
+    $('smsWarn').hidden = true;
+    $('smsWarn').textContent = '';
+  }
+
+  // 순차 큐
+  const total = sms.queue.length;
+  if (total > 1) {
+    $('smsQueue').hidden = false;
+    $('smsQPos').textContent = `${sms.idx + 1} / ${total}`;
+    const nxt = sms.queue[sms.idx + 1];
+    if (nxt) {
+      $('smsQNote').textContent = '기본 문자 앱은 1명씩 열려요. 보낸 뒤 다음 고객을 눌러 주세요.';
+      $('btnSmsNext').hidden = false;
+      $('btnSmsNext').classList.remove('ready');
+      $('btnSmsNext').innerHTML = `${ICON_ARROW}<span>다음 고객 문자 보내기 · ${esc(nxt.report.customer_name)} (${sms.idx + 2}/${total})</span>`;
+    } else {
+      $('smsQNote').textContent = '마지막 고객이에요. 보낸 뒤 닫아 주세요.';
+      $('btnSmsNext').hidden = true;
+    }
+  } else {
+    $('smsQueue').hidden = true;
+  }
+}
+
+async function copyText(text) {
+  let ok = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    }
+  } catch (err) { ok = false; }
+  if (!ok) { try { legacyCopy(text); ok = true; } catch (err) { ok = false; } }
+  return ok;
+}
+
+function launchSmsUri(uri) {
+  const a = document.createElement('a');
+  a.href = uri;
+  a.style.display = 'none';
+  a.rel = 'noopener';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { try { a.remove(); } catch (e) {} }, 60);
+}
+
+async function sendSmsFromSheet() {
+  const e = sms.queue[sms.idx];
+  if (!e) return;
+  const body = $('smsText').value.trim();
+  if (!body) { toast('보낼 문구를 입력해 주세요'); return; }
+  const uri = buildSmsUri(e.report.ctn, body);
+  // 클립보드 fallback (실패해도 문자 앱은 그대로 엶)
+  try {
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(body).catch(() => {});
+    else legacyCopy(body);
+  } catch (err) {}
+  launchSmsUri(uri);
+  if (!$('btnSmsNext').hidden) $('btnSmsNext').classList.add('ready');
+  toast('문자 앱을 열었어요 · 안 열리면 "내용 복사" 후 붙여넣어 주세요');
+}
+
+async function copySmsText() {
+  const body = $('smsText').value;
+  if (!body.trim()) { toast('복사할 문구가 없어요'); return; }
+  const ok = await copyText(body);
+  toast(ok ? '문구를 복사했어요 · 문자 앱에 붙여넣어 보내세요' : '복사에 실패했어요 · 문구를 길게 눌러 직접 복사해 주세요');
+}
+
+function smsNextCustomer() {
+  if (sms.idx + 1 >= sms.queue.length) return;
+  sms.idx++;
+  sms.tplId = recommendTemplate(sms.queue[sms.idx]);
+  renderSmsSheet(true);
+  $('smsText').scrollTop = 0;
+  $('smsText').focus(); $('smsText').blur();
+}
+
+// 홈 카드의 추천문자 → 현재 목록 기준(같은 고객 중복 제거) 순차 큐
+function buildHomeQueue(rows) {
+  const seen = new Set();
+  const q = [];
+  for (const it of rows) {
+    if (seen.has(it.report.id)) continue;
+    seen.add(it.report.id);
+    q.push({ report: it.report, item: it });
+  }
+  return q;
+}
+function openSmsFromHomeCard(key) {
+  const rows = filteredItems();
+  const clicked = rows.find(i => i.key === key);
+  if (!clicked) return;
+  const queue = buildHomeQueue(rows);
+  const idx = Math.max(0, queue.findIndex(e => e.report.id === clicked.report.id));
+  openSmsSheet(queue, idx, recommendTemplate({ report: clicked.report, item: clicked }));
+}
+function openHomeQueue() {
+  const rows = filteredItems();
+  if (!rows.length) { toast('문자를 보낼 고객이 없어요'); return; }
+  const queue = buildHomeQueue(rows);
+  openSmsSheet(queue, 0, recommendTemplate(queue[0]));
+}
+function openSmsFromCustomer(id) {
+  const rows = filteredCustomers();
+  const idx = rows.findIndex(r => r.id === id);
+  if (idx < 0) return;
+  const queue = rows.map(r => ({ report: r, item: null }));
+  openSmsSheet(queue, idx, recommendTemplate({ report: rows[idx], item: null }));
+}
+function openCustomerQueue() {
+  const rows = filteredCustomers();
+  if (!rows.length) { toast('문자를 보낼 고객이 없어요'); return; }
+  const queue = rows.map(r => ({ report: r, item: null }));
+  openSmsSheet(queue, 0, recommendTemplate({ report: rows[0], item: null }));
+}
+
+/* =====================================================================
+   원격 로드 / 로그인
+   ===================================================================== */
+function renderAll() {
+  renderHome();
+  renderCustomers();
+  if (state.view === 'templates') renderTemplates();
+}
+
+async function loadRemote() {
+  if (!remote.session) { state.reports = []; renderAll(); return; }
+  state.reports = (await remote.selectReports()).map(normalizeRecord);
+  renderAll();
+}
+
+function openLoginSheet() { $('loginSheet').hidden = false; }
+function closeLoginSheet() { $('loginSheet').hidden = true; }
+
+/* =====================================================================
+   폼
+   ===================================================================== */
+function getSegValue(group) {
+  const on = document.querySelector(`.seg[data-group="${group}"] .opt.on`);
+  return on ? on.dataset.value : null;
+}
+function setSegValue(group, value) {
+  document.querySelectorAll(`.seg[data-group="${group}"] .opt`).forEach(b => {
+    b.classList.toggle('on', b.dataset.value === value);
+  });
+}
+function getChipValue(group) {
+  const on = document.querySelector(`.chips[data-group="${group}"] .chip.on`);
+  return on ? on.dataset.value : null;
+}
+function getChipValues(group) {
+  return Array.from(document.querySelectorAll(`.chips[data-group="${group}"] .chip.on`)).map(b => b.dataset.value);
+}
+function setChipValue(group, value) {
+  document.querySelectorAll(`.chips[data-group="${group}"] .chip`).forEach(b => b.classList.toggle('on', b.dataset.value === value));
+}
+function setChipValues(group, values) {
+  const set = new Set(values || []);
+  document.querySelectorAll(`.chips[data-group="${group}"] .chip`).forEach(b => b.classList.toggle('on', set.has(b.dataset.value)));
+}
+function internetEnabled() {
+  const c = getChipValue('internetCarrier');
+  return !!c && c !== '없음';
+}
+
+function updateAutoDates() {
+  const sale = $('inpSaleDate').value || todayStr();
+  $('saleDateDisplay').textContent = `${sale} (${weekdayKo(sale)})`;
+  const term = getSegValue('planChangeTerm') || '3개월뒤';
+  const days = PLAN_DAYS[term] || 93;
+  const label = PLAN_LABEL[term] || '3개월';
+  $('planAutoDate').textContent = `${label}(${days}일) · ${addDaysStr(sale, days)}`;
+  $('vasAutoDate').textContent = `93일뒤 · ${addDaysStr(sale, VAS_DAYS)}`;
+  const up = addDaysStr(sale, UPGRADE_DAYS);
+  $('upgradeDisplay').textContent = `${up} (${weekdayKo(up)})`;
+}
+
+function updateExtraSummary() {
+  const parts = [];
+  const b = getChipValue('bundle'); if (b) parts.push(b);
+  const c = getChipValue('internetCarrier'); if (c) parts.push(c === '없음' ? '인터넷 없음' : `인터넷 ${c}`);
+  const famN = document.querySelectorAll('#familyRows .fam-edit').length;
+  if (famN) parts.push(`가족 ${famN}명`);
+  // 가족이 등록되면 요약 줄이 넘치지 않도록 태그는 생략 (접힌 상태에서도 가족 수가 보임)
+  if (!famN) {
+    const tags = getChipValues('salesTags'); if (tags.length) parts.push(tags.map(tg => '#' + tg).join(' '));
+  }
+  $('extraSummary').textContent = parts.length ? parts.join(' · ') : '결합 · 인터넷 만기 · 태그';
+}
+
+/* ---------- v2.1 · 가족 추가 행(무제한) ---------- */
+let famSeq = 0;
+function familyRowHtml(f, no) {
+  const relChips = FAMILY_RELATIONS.map(v =>
+    `<button type="button" class="chip${f.relation === v ? ' on' : ''}" data-value="${esc(v)}">${esc(v)}</button>`).join('');
+  const carChips = FAMILY_CARRIERS.map(v =>
+    `<button type="button" class="chip${f.carrier === v ? ' on' : ''}" data-value="${esc(v)}">${esc(v)}</button>`).join('');
+  return `<div class="fam-edit" data-fid="${esc(f.id)}">
+    <div class="fam-edit-head">
+      <span class="fam-edit-no">가족 ${no}</span>
+      <button type="button" class="fam-del" data-action="del-family" aria-label="가족 ${no} 삭제">× 삭제</button>
+    </div>
+    <div class="fam-flabel">관계<em>선택</em></div>
+    <div class="chips wrap" data-fgroup="relation" data-mode="single">${relChips}</div>
+    <div class="frow" style="margin-top:6px">
+      <div class="field" style="margin-bottom:0">
+        <div class="fam-flabel" style="margin-top:0">이름<em>선택</em></div>
+        <input class="inp fam-name-inp" type="text" placeholder="이름" maxlength="20" value="${esc(f.name || '')}">
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <div class="fam-flabel" style="margin-top:0">연락처<em>선택</em></div>
+        <input class="inp fam-phone" type="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13" value="${esc(f.phone || '')}">
+      </div>
+    </div>
+    <div class="fam-flabel">통신사<em>선택</em></div>
+    <div class="chips wrap" data-fgroup="carrier" data-mode="single">${carChips}</div>
+    <div class="fam-flabel">약정만기일<em>선택</em></div>
+    <input class="inp fam-end" type="date" aria-label="가족 약정만기일" value="${esc(f.contract_end || '')}">
+  </div>`;
+}
+function renumberFamilyRows() {
+  const rows = document.querySelectorAll('#familyRows .fam-edit');
+  rows.forEach((el, i) => {
+    const n = el.querySelector('.fam-edit-no');
+    if (n) n.textContent = `가족 ${i + 1}`;
+  });
+  $('familyCountHint').textContent = `${rows.length}명`;
+  updateExtraSummary();
+}
+function addFamilyRow(prefill) {
+  const f = Object.assign({ id: 'fam-' + (++famSeq) + '-' + Date.now().toString(36), relation: '', name: '', phone: '', carrier: '', contract_end: '' }, prefill || {});
+  const no = document.querySelectorAll('#familyRows .fam-edit').length + 1;
+  const wrap = document.createElement('div');
+  wrap.innerHTML = familyRowHtml(f, no).trim();
+  const el = wrap.firstElementChild;
+  $('familyRows').appendChild(el);
+  renumberFamilyRows();
+  return el;
+}
+function clearFamilyRows() {
+  $('familyRows').innerHTML = '';
+  famSeq = 0;
+  $('familyCountHint').textContent = '0명';
+}
+function collectFamilyMembers() {
+  return Array.from(document.querySelectorAll('#familyRows .fam-edit')).map(el => {
+    const rel = (el.querySelector('.chips[data-fgroup="relation"] .chip.on') || {}).dataset;
+    const car = (el.querySelector('.chips[data-fgroup="carrier"] .chip.on') || {}).dataset;
+    return {
+      id: el.dataset.fid,
+      relation: rel ? rel.value : '',
+      name: el.querySelector('.fam-name-inp').value.trim(),
+      phone: el.querySelector('.fam-phone').value.trim(),
+      carrier: car ? car.value : '',
+      contract_end: el.querySelector('.fam-end').value || ''
+    };
+  }).filter(m => m.relation || m.name || m.phone || m.carrier || m.contract_end)
+    .map(m => Object.assign({}, m, {
+      relation: m.relation || '기타',
+      carrier: m.carrier || '확인필요',
+      contract_end: m.contract_end || null
+    }));
+}
+
+function updateInternetUI() {
+  const en = internetEnabled();
+  const inp = $('inpInternetEnd');
+  $('internetDateWrap').classList.toggle('disabled', !en);
+  inp.disabled = !en;
+  if (!en) inp.value = '';
+  const v = inp.value;
+  const disp = $('internetEndDisplay');
+  disp.textContent = v || '선택 안 함';
+  disp.classList.toggle('date-ph', !v);
+  $('btnClearInternetEnd').hidden = !v;
+  $('internetDateWrap').classList.toggle('has-clear', !!v);
+  const hint = $('internetHint');
+  if (!en) {
+    hint.textContent = '';
+    hint.className = 'fhint-inline';
+  } else if (!v) {
+    hint.textContent = 'D-90 이내면 홈 영업 기회 노출';
+    hint.className = 'fhint-inline';
+  } else {
+    const d = diffDays(todayStr(), v);
+    if (d >= 0 && d <= INTERNET_WINDOW) {
+      hint.textContent = `D-${d} · 홈 영업 기회 노출`;
+      hint.className = 'fhint-inline hot';
+    } else if (d < 0) {
+      hint.textContent = `D+${-d} · 만기 지남 · 영업 기회 노출`;
+      hint.className = 'fhint-inline hot';
+    } else {
+      hint.textContent = `D-${d} · D-90 이내가 되면 노출`;
+      hint.className = 'fhint-inline';
+    }
+  }
+  updateExtraSummary();
+}
+
+function resetFormDefaults() {
+  $('inpSaleDate').value = todayStr();
+  $('inpStaffName').value = localStorage.getItem(STAFF_KEY) || '';
+  $('inpCustomer').value = '';
+  $('inpCtn').value = '';
+  $('inpSubNo').value = '';
+  $('inpModel').value = '';
+  $('inpPlan').value = '';
+  $('inpPlanChangeName').value = '';
+  $('inpKeepVas').value = '';
+  $('inpCancelVas').value = '';
+  $('inpOffer').value = '';
+  $('inpAccount').value = '';
+  $('inpNotes').value = '';
+  $('inpConsent').checked = false;
+  // 영업 정보 추가 입력
+  $('inpFamilyMemo').value = '';
+  clearFamilyRows();
+  $('inpSalesMemo').value = '';
+  $('inpInternetEnd').value = '';
+  setChipValue('bundle', null);
+  setChipValue('internetCarrier', null);
+  setChipValues('salesTags', []);
+  $('extraCard').classList.remove('open');
+  $('extraBody').hidden = true;
+  $('extraToggle').setAttribute('aria-expanded', 'false');
+
+  setSegValue('store', STORES.includes(localStorage.getItem(STORE_KEY)) ? localStorage.getItem(STORE_KEY) : null);
+  setSegValue('subType', null);
+  setSegValue('planChangeTerm', '3개월뒤');
+  setSegValue('usim', null);
+  document.querySelectorAll('.field.invalid').forEach(el => el.classList.remove('invalid'));
+  $('consentCard').classList.remove('invalid');
+  updateAutoDates();
+  updateInternetUI();
+  updateExtraSummary();
+}
+
+function openForm() {
+  state.prevTab = MAIN_TABS.includes(state.view) ? state.view : 'home';
+  resetFormDefaults();
+  showView('form');
+}
+
+function collectForm() {
+  const offerDigits = $('inpOffer').value.replace(/\D/g, '');
+  return {
+    store: getSegValue('store'),
+    staff_name: $('inpStaffName').value.trim(),
+    sale_date: $('inpSaleDate').value,
+    customer_name: $('inpCustomer').value.trim(),
+    ctn: $('inpCtn').value.trim(),
+    subscription_no: $('inpSubNo').value.trim(),
+    subType: getSegValue('subType'),
+    model_name: $('inpModel').value.trim(),
+    plan_name: $('inpPlan').value.trim(),
+    planChangeTerm: getSegValue('planChangeTerm') || '3개월뒤',
+    planChangeName: $('inpPlanChangeName').value.trim(),
+    keep_vas: $('inpKeepVas').value.trim(),
+    cancel_vas: $('inpCancelVas').value.trim(),
+    usim: getSegValue('usim'),
+    offer_amount: offerDigits === '' ? null : Number(offerDigits),
+    account_number: $('inpAccount').value.trim(),
+    notes: $('inpNotes').value.trim(),
+    privacy_consent: $('inpConsent').checked,
+    // v2 영업 정보 (선택)
+    bundle_status: getChipValue('bundle') || null,
+    family_carrier_memo: $('inpFamilyMemo').value.trim() || null,
+    family_members: collectFamilyMembers(),
+    internet_carrier: getChipValue('internetCarrier') || null,
+    internet_contract_end: (internetEnabled() && $('inpInternetEnd').value) ? $('inpInternetEnd').value : null,
+    sales_tags: getChipValues('salesTags'),
+    sales_memo: $('inpSalesMemo').value.trim() || null
+  };
+}
+
+function validateForm(d) {
+  const errs = [];
+  if (!d.store) errs.push(['store', '매장명을 선택해 주세요']);
+  if (!d.staff_name) errs.push(['staff_name', '담당자를 입력해 주세요']);
+  if (!d.sale_date) errs.push(['sale_date', '판매일을 선택해 주세요']);
+  if (!d.customer_name) errs.push(['customer_name', '고객명을 입력해 주세요']);
+  if (!/^01[016789]-\d{3,4}-\d{4}$/.test(d.ctn)) errs.push(['ctn', 'CTN을 010-0000-0000 형식으로 입력해 주세요']);
+  if (!d.subscription_no) errs.push(['subscription_no', '가입번호를 입력해 주세요']);
+  if (!d.subType) errs.push(['subType', '가입유형을 선택해 주세요']);
+  if (!d.model_name) errs.push(['model_name', '모델명을 입력해 주세요']);
+  if (!d.plan_name) errs.push(['plan_name', '요금제를 입력해 주세요']);
+  if (!d.usim) errs.push(['usim', '유심교체여부를 선택해 주세요']);
+  if (d.offer_amount === null) errs.push(['offer_amount', '오퍼금액을 입력해 주세요']);
+  if (!d.account_number) errs.push(['account_number', '계좌번호를 입력해 주세요 (은행명 포함)']);
+  if (!d.privacy_consent) errs.push(['consent', '개인정보 수집·이용 동의를 체크해 주세요']);
+  return errs;
+}
+
+function markErrors(errs) {
+  document.querySelectorAll('.field.invalid').forEach(el => el.classList.remove('invalid'));
+  $('consentCard').classList.remove('invalid');
+  for (const [key] of errs) {
+    if (key === 'consent') { $('consentCard').classList.add('invalid'); continue; }
+    const f = document.querySelector(`.field[data-field="${key}"]`);
+    if (f) f.classList.add('invalid');
+  }
+  const first = document.querySelector('.field.invalid, .consent.invalid');
+  if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+async function submitForm(e) {
+  e.preventDefault();
+  const d = collectForm();
+  const errs = validateForm(d);
+  if (errs.length) {
+    markErrors(errs);
+    toast(errs[0][1]);
+    return;
+  }
+
+  const sale = d.sale_date;
+  const planTerm = d.planChangeName ? d.planChangeTerm : null;
+  const planDate = d.planChangeName ? addDaysStr(sale, PLAN_DAYS[d.planChangeTerm] || 93) : null;
+  const vasDate = d.cancel_vas ? addDaysStr(sale, VAS_DAYS) : null;
+  const nowIso = new Date().toISOString();
+
+  const rec = {
+    id: uid(),
+    store_name: d.store,
+    staff_name: d.staff_name,
+    sale_date: sale,
+    customer_name: d.customer_name,
+    ctn: d.ctn,
+    subscription_no: d.subscription_no,
+    subscription_type: d.subType,
+    model_name: d.model_name,
+    plan_name: d.plan_name,
+    plan_change_term: planTerm,
+    plan_change_name: d.planChangeName || null,
+    plan_change_date: planDate,
+    plan_change_done: false,
+    plan_change_done_at: null,
+    keep_vas: d.keep_vas || null,
+    cancel_vas: d.cancel_vas || null,
+    vas_cancel_date: vasDate,
+    vas_cancel_done: false,
+    vas_cancel_done_at: null,
+    usim_replaced: d.usim,
+    offer_amount: d.offer_amount,
+    account_number: d.account_number,
+    notes: d.notes || null,
+    // v2 영업 정보
+    bundle_status: d.bundle_status,
+    family_carrier_memo: d.family_carrier_memo,
+    family_members: d.family_members || [],
+    internet_carrier: d.internet_carrier,
+    internet_contract_end: d.internet_contract_end,
+    device_upgrade_date: addDaysStr(sale, UPGRADE_DAYS),
+    sales_tags: d.sales_tags || [],
+    sales_memo: d.sales_memo,
+    opp_done_kinds: [],
+    opp_done_at: null,
+    privacy_consent: true,
+    privacy_consent_at: nowIso,
+    created_at: nowIso,
+    updated_at: nowIso
+  };
+  rec.report_text = buildReportText(rec);
+
+  localStorage.setItem(STAFF_KEY, d.staff_name);
+  localStorage.setItem(STORE_KEY, d.store);
+
+  if (REMOTE_MODE) {
+    if (!remote.session) { openLoginSheet(); return; }
+    try {
+      const row = Object.assign({}, rec, { salesperson_id: remote.session.user_id });
+      delete row.id;
+      delete row.plan_change_date;      // DB 트리거가 판매일 기준으로 자동 계산
+      delete row.vas_cancel_date;       // DB 트리거가 +93일로 자동 계산
+      delete row.device_upgrade_date;   // DB 트리거가 +730일로 자동 계산
+      delete row.plan_change_done_at;
+      delete row.vas_cancel_done_at;
+      delete row.opp_done_at;
+      const saved = await remote.insertReport(row);
+      await loadRemote();
+      openReport(saved.id);
+      toast('저장 완료 · 홈 일정에 등록했어요');
+    } catch (err) {
+      toast('DB 저장 실패 · ' + err.message);
+    }
+  } else {
+    state.reports.unshift(rec);
+    saveLocal();
+    renderAll();
+    openReport(rec.id);
+    toast('저장 완료 · 홈 일정에 등록했어요');
+  }
+}
+
+/* =====================================================================
+   판매보고 완료 화면 (복붙)
+   ===================================================================== */
+function openReport(id) {
+  const r = state.reports.find(x => x.id === id);
+  if (!r) return;
+  state.currentReportId = id;
+  $('reportText').textContent = r.report_text || buildReportText(r);
+
+  const bits = [];
+  if (r.plan_change_name && r.plan_change_date) {
+    const termLabel = PLAN_LABEL[r.plan_change_term] || '3개월';
+    const termDays = PLAN_DAYS[r.plan_change_term] || 93;
+    bits.push(`요금제 변경 ${r.plan_change_date} (${termLabel}·${termDays}일뒤)`);
+  }
+  if (r.cancel_vas && r.vas_cancel_date) bits.push(`VAS 해지 ${r.vas_cancel_date} (93일뒤)`);
+  $('okSub').textContent = bits.length
+    ? '홈 일정 등록 · ' + bits.join(' / ')
+    : '등록된 변경·해지 일정은 없어요';
+
+  showView('report');
+}
+
+function legacyCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.focus(); ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch { ok = false; }
+  ta.remove();
+  if (!ok) throw new Error('copy failed');
+}
+
+function selectReportText() {
+  const el = $('reportText');
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+}
+
+async function copyReportText() {
+  const text = $('reportText').textContent;
+  let ok = await copyText(text);
+  if (ok) {
+    toast('복사됐어요 · 본사 보고방에 붙여넣기 하세요');
+    const label = $('btnCopyLabel');
+    const prev = label.textContent;
+    label.textContent = '복사 완료 ✓';
+    setTimeout(() => { label.textContent = prev === '복사 완료 ✓' ? '전체 복사' : prev; }, 1800);
+  } else {
+    selectReportText();
+    toast('텍스트를 선택했어요 · 길게 눌러 복사하세요');
+  }
+}
+
+/* =====================================================================
+   화면 전환 / 이벤트
+   ===================================================================== */
+function showView(name) {
+  state.view = name;
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+  $('tabbar').hidden = !MAIN_TABS.includes(name);
+  document.querySelectorAll('#tabbar .tb-btn[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
+  const sc = document.querySelector('#view-' + name + ' .scroll');
+  if (sc) sc.scrollTop = 0;
+}
+function goTab(name) {
+  if (!MAIN_TABS.includes(name)) return;
+  showView(name);
+  if (name === 'home') renderHome();
+  else if (name === 'customers') renderCustomers();
+  else if (name === 'templates') renderTemplates();
+}
+
+function bindEvents() {
+  // 하단 탭바
+  $('tabbar').addEventListener('click', e => {
+    const b = e.target.closest('[data-tab]');
+    if (b) { goTab(b.dataset.tab); return; }
+    if (e.target.closest('#tabNew')) openForm();
+  });
+
+  // 홈 — 필터 탭
+  $('filterTabs').addEventListener('click', e => {
+    const btn = e.target.closest('.tab');
+    if (!btn) return;
+    state.filter = btn.dataset.filter;
+    renderHome();
+  });
+  // 홈 — 카드 액션 (추천문자 / 완료)
+  $('schedList').addEventListener('click', e => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    if (btn.dataset.action === 'sms') openSmsFromHomeCard(btn.dataset.key);
+    else if (btn.dataset.action === 'toggle') toggleItem(btn.dataset.key);
+  });
+  $('btnHomeQueue').addEventListener('click', openHomeQueue);
+
+  // 고객 — 검색 / 필터 / 목록 / 순차문자
+  $('custSearch').addEventListener('input', e => {
+    state.custQuery = e.target.value;
+    $('custClear').hidden = !e.target.value;
+    renderCustomers();
+  });
+  $('custClear').addEventListener('click', () => {
+    $('custSearch').value = '';
+    state.custQuery = '';
+    $('custClear').hidden = true;
+    renderCustomers();
+    $('custSearch').focus();
+  });
+  $('custChips').addEventListener('click', e => {
+    const btn = e.target.closest('.fchip');
+    if (!btn) return;
+    state.custFilter = btn.dataset.cfilter;
+    renderCustomers();
+  });
+  $('custList').addEventListener('click', e => {
+    const btn = e.target.closest('[data-action="cust-sms"]');
+    if (btn) openSmsFromCustomer(btn.dataset.id);
+  });
+  $('custQueueBar').addEventListener('click', e => {
+    if (e.target.closest('#btnCustQueue')) openCustomerQueue();
+  });
+
+  // 문자 템플릿 탭 — 편집 열기
+  $('tplList').addEventListener('click', e => {
+    const btn = e.target.closest('[data-action="edit-tpl"]');
+    if (btn) openTplEdit(btn.dataset.id);
+  });
+
+  // 문자 시트
+  $('smsClose').addEventListener('click', closeSmsSheet);
+  $('smsSheet').addEventListener('click', e => { if (e.target === $('smsSheet')) closeSmsSheet(); });
+  $('smsTplChips').addEventListener('click', e => {
+    const b = e.target.closest('.tchip');
+    if (!b) return;
+    if (sms.tplId === b.dataset.id) return;
+    sms.tplId = b.dataset.id;
+    renderSmsSheet(true);
+  });
+  $('smsText').addEventListener('input', e => autoGrow(e.target, 168));
+  $('btnSmsSend').addEventListener('click', sendSmsFromSheet);
+  $('btnSmsCopy').addEventListener('click', copySmsText);
+  $('btnSmsNext').addEventListener('click', smsNextCustomer);
+
+  // 템플릿 수정 시트
+  $('tplClose').addEventListener('click', () => { $('tplSheet').hidden = true; });
+  $('tplSheet').addEventListener('click', e => { if (e.target === $('tplSheet')) $('tplSheet').hidden = true; });
+  $('tplText').addEventListener('input', updateTplCount);
+  $('tplVarChips').addEventListener('click', e => {
+    const b = e.target.closest('.vchip');
+    if (!b) return;
+    const ta = $('tplText');
+    const token = '{' + b.dataset.v + '}';
+    const s = ta.selectionStart == null ? ta.value.length : ta.selectionStart;
+    const en = ta.selectionEnd == null ? ta.value.length : ta.selectionEnd;
+    ta.value = ta.value.slice(0, s) + token + ta.value.slice(en);
+    const pos = s + token.length;
+    ta.focus();
+    ta.setSelectionRange(pos, pos);
+    updateTplCount();
+  });
+  $('btnTplSave').addEventListener('click', saveTplEdit);
+  $('btnTplReset').addEventListener('click', () => {
+    if (!tplEditId) return;
+    resetTemplateOverride(tplEditId);
+    const tp = getTemplate(tplEditId);
+    $('tplText').value = tp.text;
+    updateTplCount();
+    renderTemplates();
+    toast('기본 문구로 되돌렸어요');
+  });
+
+  // 폼 — 단일 체크 버튼(라디오형)
+  document.querySelectorAll('.seg').forEach(seg => {
+    seg.addEventListener('click', e => {
+      const btn = e.target.closest('.opt');
+      if (!btn || !seg.contains(btn)) return;
+      seg.querySelectorAll('.opt').forEach(b => b.classList.toggle('on', b === btn));
+      const grp = seg.dataset.group;
+      const field = document.querySelector(`.field[data-field="${grp}"]`);
+      if (field) field.classList.remove('invalid');
+      if (grp === 'planChangeTerm') updateAutoDates();
+    });
+  });
+
+  // 폼 — 영업 정보 칩 (단일/복수 선택) · 접기/펼치기
+  $('extraToggle').addEventListener('click', () => {
+    const card = $('extraCard');
+    const open = card.classList.toggle('open');
+    $('extraBody').hidden = !open;
+    $('extraToggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  // v2.1 · + 가족 추가 (행 추가/삭제 · 연락처 자동 하이픈 · 검색)
+  $('btnAddFamily').addEventListener('click', () => {
+    const el = addFamilyRow();
+    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+  $('familyRows').addEventListener('click', e => {
+    const del = e.target.closest('[data-action="del-family"]');
+    if (!del) return;
+    const row = del.closest('.fam-edit');
+    if (row) row.remove();
+    renumberFamilyRows();
+  });
+  $('familyRows').addEventListener('input', e => {
+    if (!e.target.classList.contains('fam-phone')) return;
+    const d = e.target.value.replace(/\D/g, '').slice(0, 11);
+    if (d.length <= 3) e.target.value = d;
+    else if (d.length <= 7) e.target.value = d.slice(0, 3) + '-' + d.slice(3);
+    else e.target.value = d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  });
+  $('homeSearch').addEventListener('input', e => {
+    state.homeQuery = e.target.value;
+    $('homeClear').hidden = !e.target.value;
+    renderHome();
+  });
+  $('homeClear').addEventListener('click', () => {
+    $('homeSearch').value = '';
+    state.homeQuery = '';
+    $('homeClear').hidden = true;
+    renderHome();
+    $('homeSearch').focus();
+  });
+  $('reportForm').addEventListener('click', e => {
+    const chip = e.target.closest('.chips .chip');
+    if (!chip) return;
+    const box = chip.closest('.chips');
+    const mode = box.dataset.mode || 'single';
+    if (mode === 'multi') {
+      chip.classList.toggle('on');
+    } else {
+      const was = chip.classList.contains('on');
+      box.querySelectorAll('.chip').forEach(b => b.classList.remove('on'));
+      if (!was) chip.classList.add('on');
+    }
+    const grp = box.dataset.group;
+    if (grp === 'internetCarrier') updateInternetUI();
+    updateExtraSummary();
+  });
+  $('inpInternetEnd').addEventListener('change', updateInternetUI);
+  $('inpInternetEnd').addEventListener('input', updateInternetUI);
+  $('btnClearInternetEnd').addEventListener('click', e => {
+    e.preventDefault();
+    $('inpInternetEnd').value = '';
+    updateInternetUI();
+  });
+
+  // 폼 — 뒤로
+  $('btnFormBack').addEventListener('click', () => { goTab(state.prevTab || 'home'); });
+
+  // 폼 — 판매일 변경 시 자동 날짜 갱신
+  $('inpSaleDate').addEventListener('change', updateAutoDates);
+  $('inpSaleDate').addEventListener('input', updateAutoDates);
+
+  // CTN 자동 하이픈
+  $('inpCtn').addEventListener('input', e => {
+    const d = e.target.value.replace(/\D/g, '').slice(0, 11);
+    if (d.length <= 3) e.target.value = d;
+    else if (d.length <= 7) e.target.value = d.slice(0, 3) + '-' + d.slice(3);
+    else e.target.value = d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  });
+
+  // 오퍼금액 천단위 콤마
+  $('inpOffer').addEventListener('input', e => {
+    const digits = e.target.value.replace(/\D/g, '').slice(0, 9);
+    e.target.value = digits ? Number(digits).toLocaleString('ko-KR') : '';
+  });
+
+  // 입력하면 해당 필드 오류 해제
+  $('reportForm').addEventListener('input', e => {
+    const field = e.target.closest('.field');
+    if (field) field.classList.remove('invalid');
+    if (e.target.id === 'inpConsent') $('consentCard').classList.remove('invalid');
+  });
+  $('inpConsent').addEventListener('change', () => {
+    if ($('inpConsent').checked) $('consentCard').classList.remove('invalid');
+  });
+
+  // 폼 제출
+  $('reportForm').addEventListener('submit', submitForm);
+
+  // 완료 화면
+  $('btnCopy').addEventListener('click', copyReportText);
+  $('btnReportBack').addEventListener('click', () => goTab('home'));
+  $('btnReportHome').addEventListener('click', () => goTab('home'));
+  $('btnReportSms').addEventListener('click', () => {
+    const r = state.reports.find(x => x.id === state.currentReportId);
+    if (!r) return;
+    openSmsSheet([{ report: r, item: null }], 0, 't1');
+  });
+
+  // 로그인 시트
+  $('loginBtn').addEventListener('click', async () => {
+    try {
+      await remote.signIn($('loginEmail').value.trim(), $('loginPw').value);
+      closeLoginSheet();
+      await loadRemote();
+      toast('로그인 완료');
+    } catch (err) {
+      toast(err.message || '로그인에 실패했어요');
+    }
+  });
+  $('loginClose').addEventListener('click', closeLoginSheet);
+
+  // ESC로 시트 닫기 (데스크톱 검수 편의)
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (!$('smsSheet').hidden) closeSmsSheet();
+    if (!$('tplSheet').hidden) $('tplSheet').hidden = true;
+  });
+}
+
+/* ---------- 시작 ---------- */
+async function init() {
+  bindEvents();
+  if (REMOTE_MODE) {
+    if (remote.session) {
+      try { await loadRemote(); }
+      catch (e) { state.reports = []; toast('조회 실패 · ' + e.message); }
+    } else {
+      state.reports = [];
+      openLoginSheet();
+    }
+  } else {
+    let rows = loadLocal();
+    // v1 데모(새 컬럼 없음)는 v2 데모 5건으로 교체, 사용자가 저장한 실제 기록은 그대로 승계
+    if (rows.some(r => r.is_demo && (!Array.isArray(r.sales_tags) || !Array.isArray(r.family_members)))) {
+      rows = rows.filter(r => !r.is_demo);
+    }
+    state.reports = rows.map(normalizeRecord);
+    if (!state.reports.length) state.reports = buildDemoReports();
+    refreshDemoReports();
+    saveLocal();
+  }
+  renderAll();
+  resetFormDefaults();
+  renderTemplates();
+}
+init();
+</script>
+</body>
+</html>
