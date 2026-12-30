@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#E6007E">
 <title>올인U+ · 판매보고 · 영업관리</title>
+<!-- v2.3 · PWA / 홈 화면에 추가 (아이폰 사파리 · 안드로이드 크롬) -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="올인U+">
 <style>
 @font-face{font-family:'Pretendard';src:url('fonts/Pretendard-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Pretendard';src:url('fonts/Pretendard-SemiBold.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
@@ -183,12 +191,6 @@ button{cursor:pointer;border:none;background:none;padding:0;color:inherit}
   height:19px;padding:0 6px;border-radius:6px;background:#EAF8F2;color:#0B7A55;font-size:9px;font-weight:700;
   display:inline-flex;align-items:center;border:1px solid #BFE6D5;white-space:nowrap;font-variant-numeric:tabular-nums;
 }
-.demo-chip{
-  margin-left:auto;height:19px;padding:0 6px;border-radius:6px;background:#F4F3F7;color:#878C9D;
-  font-size:9px;font-weight:600;display:inline-flex;align-items:center;border:1px dashed #D6D3DF;
-  letter-spacing:-.01em;white-space:nowrap;flex:0 0 auto;
-}
-.sc-top-r .demo-chip{margin-left:0}
 .sc-line{
   display:flex;align-items:baseline;gap:4px;margin-top:6px;min-width:0;
   white-space:nowrap;overflow:hidden;letter-spacing:-.01em;
@@ -715,6 +717,59 @@ textarea.tpl-text:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(23
 .fam-add:active{background:#FBE2EF}
 .fam-count{margin-left:auto;font-size:9.5px;font-weight:700;color:var(--magenta-dark);font-variant-numeric:tabular-nums;white-space:nowrap}
 
+/* ---------- v2.3 · 로그인 화면 (Auth Gate) ---------- */
+#view-login{background:linear-gradient(180deg,#FFF5FB 0%,#F5F4F8 40%,#F5F4F8 100%)}
+.login-scroll{flex:1 1 auto;overflow-y:auto;padding:calc(24px + env(safe-area-inset-top, 0px)) 22px calc(16px + env(safe-area-inset-bottom, 0px));display:flex;flex-direction:column;scrollbar-width:none}
+.login-scroll::-webkit-scrollbar{display:none}
+.login-wrap{flex:1 1 auto;display:flex;flex-direction:column;min-height:100%}
+.login-brand{display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 0 18px}
+.login-logo{width:66px;height:66px;border-radius:20px;background:linear-gradient(135deg,#FF2D9C 0%,#E6007E 55%,#BD0066 100%);color:#fff;font-size:26px;font-weight:800;letter-spacing:-.05em;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px rgba(230,0,126,.30)}
+.login-name{font-size:24px;font-weight:800;letter-spacing:-.04em;color:var(--ink);margin-top:12px;line-height:1.15}
+.login-sub{font-size:11.5px;font-weight:600;color:var(--sub);margin-top:4px;letter-spacing:-.01em}
+.login-card{background:#fff;border:1px solid #ECE7F1;border-radius:18px;padding:16px 14px 15px;box-shadow:0 10px 26px rgba(25,20,45,.06)}
+.login-title{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.login-desc{font-size:11px;font-weight:500;color:var(--ter);margin:3px 0 12px;line-height:1.4}
+.login-label{display:block;font-size:11px;font-weight:700;color:var(--sub);margin:9px 2px 5px;letter-spacing:-.01em}
+.login-card .inp{height:46px;font-size:14px}
+.login-err{margin-top:9px;padding:8px 10px;border-radius:10px;background:#FDEEEC;border:1px solid #F5C9C5;color:#B3261E;font-size:11.5px;font-weight:600;line-height:1.4;letter-spacing:-.01em}
+.login-btn{height:50px;margin-top:14px;font-size:15px}
+.login-btn:disabled{opacity:.6}
+.setup-box{margin-top:12px;background:#fff;border:1px dashed var(--magenta-line);border-radius:16px;padding:13px 13px 12px;text-align:center}
+.setup-t{font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.setup-s{font-size:10.5px;font-weight:500;color:var(--ter);margin:4px 0 10px;line-height:1.45}
+.setup-box .cta{height:44px;font-size:13px}
+.login-note{margin-top:12px;text-align:center;font-size:10px;font-weight:600;color:#9A9EB0;letter-spacing:-.01em}
+.login-foot{margin-top:auto;padding-top:18px;text-align:center}
+.login-help{font-size:10.5px;font-weight:600;color:var(--sub);letter-spacing:-.01em}
+.login-admin{margin-top:10px;padding-top:10px;border-top:1px solid #EAE6F0;font-size:11px;font-weight:700;letter-spacing:.06em;color:#9EA2B4}
+
+/* ---------- v2.3 · 계정 스트립 (홈 상단 · 로그아웃) ---------- */
+.acct-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;padding:6px 8px 6px 9px;background:#fff;border:1px solid #ECE7F1;border-radius:13px;min-width:0}
+.acct-me{display:flex;align-items:center;gap:7px;min-width:0}
+.acct-av{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,#FF2D9C 0%,#E6007E 55%,#BD0066 100%);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.acct-info{display:flex;flex-direction:column;min-width:0;line-height:1.22}
+.acct-info b{font-size:12px;font-weight:800;color:var(--ink);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acct-info small{font-size:9.5px;font-weight:500;color:var(--ter);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acct-actions{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.acct-btn{height:32px;padding:0 9px;border-radius:9px;border:1px solid #E3DEEA;background:#fff;font-size:10.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;letter-spacing:-.01em}
+.acct-btn.logout{color:var(--magenta-dark);border-color:var(--magenta-line);background:var(--magenta-tint)}
+.acct-btn:active{background:#F3F0F7}
+
+/* ---------- v2.3 · 계정 발급 시트 (로컬 모드) ---------- */
+.acct-list{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.acct-item{display:flex;align-items:center;gap:8px;background:#FAF8FC;border:1px solid #EFE9F4;border-radius:11px;padding:8px 10px;min-width:0}
+.acct-item-av{width:28px;height:28px;border-radius:9px;background:var(--magenta-tint);border:1px solid var(--magenta-line);color:var(--magenta-dark);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.acct-item-info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.acct-item-info b{font-size:12px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acct-item-info small{font-size:10px;font-weight:500;color:var(--ter);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acct-role-chip{flex:0 0 auto;height:20px;padding:0 7px;border-radius:7px;font-size:9.5px;font-weight:800;display:inline-flex;align-items:center;background:#F2F1F6;color:#62667A;border:1px solid #E1DEE9}
+.acct-role-chip.admin{background:var(--magenta-tint);color:var(--magenta-dark);border-color:var(--magenta-line)}
+.acct-form{border-top:1px dashed #E5E0EE;padding-top:10px}
+.acct-form-t{font-size:11.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.01em;margin-bottom:2px}
+.acct-form .inp{margin-top:7px}
+.acct-role{margin-top:8px}
+.acct-note{font-size:9.5px;font-weight:500;color:var(--ter);line-height:1.45;margin-top:9px;text-align:center}
+
 /* ---------- v2.2 · 가망고객 · 재콜 홈 노출 · 판매 전환 ---------- */
 .sum-prospect{background:linear-gradient(160deg,#F1ECFB 0%,#FFFFFF 72%);border-color:#DDD4F2}
 .sum-prospect .sum-ic{background:#E2D8F8;color:#5B3FA8}
@@ -774,9 +829,50 @@ textarea.tpl-text:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(23
 <div class="app" id="app">
 
   <!-- ============================================================
+       v2.3 · 로그인 화면 (Auth Gate) — 접속 시 항상 로그인 화면이 먼저 보임
+       비로그인 상태에서 홈/고객/문자/등록 화면은 절대 먼저 보여 주지 않는다
+  ============================================================ -->
+  <section class="view active" id="view-login">
+    <main class="login-scroll" id="loginScroll">
+      <div class="login-wrap">
+        <div class="login-brand">
+          <div class="login-logo">U+</div>
+          <div class="login-name">올인U+</div>
+          <div class="login-sub">LG U+ 판매보고 · 고객관리</div>
+        </div>
+
+        <form id="loginForm" class="login-card" novalidate autocomplete="on">
+          <div class="login-title">직원 로그인</div>
+          <div class="login-desc">관리자가 발급한 계정으로 로그인해 주세요.</div>
+          <label class="login-label" for="loginEmail">이메일</label>
+          <input class="inp" id="loginEmail" name="username" type="text" inputmode="email" autocomplete="username" autocapitalize="off" placeholder="이메일 입력" maxlength="80">
+          <label class="login-label" for="loginPw">비밀번호</label>
+          <input class="inp" id="loginPw" name="password" type="password" autocomplete="current-password" placeholder="비밀번호 입력" maxlength="80">
+          <div class="login-err" id="loginErr" role="alert" hidden></div>
+          <button type="submit" class="cta login-btn" id="loginBtn">로그인</button>
+        </form>
+
+        <!-- 로컬 모드 전용 · 이 기기에 발급된 계정이 0개일 때만 보이는 관리자 첫 계정 안내 -->
+        <div class="setup-box" id="firstSetupBox" hidden>
+          <div class="setup-t">이 기기에 발급된 계정이 없어요</div>
+          <div class="setup-s">관리자 박기남이 이 기기에서 첫 계정(관리자)을 만들어 주세요.</div>
+          <button type="button" class="cta ghost" id="btnFirstSetup">관리자 첫 계정 만들기</button>
+        </div>
+
+        <div class="login-note" id="loginModeNote"></div>
+
+        <footer class="login-foot">
+          <div class="login-help">계정 발급·비밀번호 문의: 관리자 박기남</div>
+          <div class="login-admin">관리자 박기남</div>
+        </footer>
+      </div>
+    </main>
+  </section>
+
+  <!-- ============================================================
        탭 1 · 홈 — 요금제 변경(93일·181일)·VAS 해지(93일) + 영업 기회 D-Day
   ============================================================ -->
-  <section class="view active" id="view-home">
+  <section class="view" id="view-home">
     <header class="topbar">
       <div class="brand">
         <div class="logo">U+</div>
@@ -789,6 +885,18 @@ textarea.tpl-text:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(23
     </header>
 
     <main class="scroll tab-scroll" id="homeScroll">
+      <!-- v2.3 · 로그인한 계정 표시 + 로그아웃 (홈 상단) -->
+      <div class="acct-strip" id="acctStrip" hidden>
+        <div class="acct-me">
+          <span class="acct-av" id="acctAv">관</span>
+          <span class="acct-info"><b id="acctName">-</b><small id="acctMeta">-</small></span>
+        </div>
+        <span class="acct-actions">
+          <button type="button" class="acct-btn" id="btnAcctSheet" hidden>계정 발급</button>
+          <button type="button" class="acct-btn logout" id="btnLogout">로그아웃</button>
+        </span>
+      </div>
+
       <!-- 요약 카드 4개 (v2.2 · 가망·재콜 추가 · 누르면 해당 필터로 이동) -->
       <div class="sum-row" id="sumRow">
         <button type="button" class="sum-card sum-plan" data-sumfilter="plan">
@@ -1371,7 +1479,7 @@ textarea.tpl-text:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(23
   <!-- ============================================================
        하단 탭바 4개: 홈 / 고객 / + 등록 / 문자
   ============================================================ -->
-  <nav class="tabbar" id="tabbar" aria-label="하단 탭">
+  <nav class="tabbar" id="tabbar" hidden aria-label="하단 탭">
     <button type="button" class="tb-btn on" data-tab="home">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.8 12 3.8l8.5 7"/><path d="M5.8 9.6V20h12.4V9.6"/><path d="M9.8 20v-5.6h4.4V20"/></svg>
       <span>홈</span>
@@ -1452,9 +1560,9 @@ textarea.tpl-text:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(23
     </div>
 
     <div class="sms-who">
-      <span class="w-name" id="smsWhoName">김민수</span>
-      <span class="w-ctn" id="smsWhoCtn">010-0000-0001</span>
-      <span class="w-sub" id="smsWhoSub">월곡점 · 홍길동</span>
+      <span class="w-name" id="smsWhoName">고객</span>
+      <span class="w-ctn" id="smsWhoCtn">010-0000-0000</span>
+      <span class="w-sub" id="smsWhoSub">매장 · 담당자</span>
     </div>
 
     <div class="sms-tpl" id="smsTplChips"></div>
@@ -1504,54 +1612,86 @@ textarea.tpl-text:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(23
   </div>
 </div>
 
-<!-- 원격(Supabase) 모드 전용 로그인 시트 -->
-<div class="sheet-backdrop" id="loginSheet" hidden>
-  <div class="sheet">
+<!-- ============================================================
+     v2.3 · 로컬 모드 전용 — 관리자 첫 계정 만들기 (계정 0개일 때만 열림)
+============================================================ -->
+<div class="sheet-backdrop" id="setupSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="관리자 첫 계정 만들기">
     <div class="sheet-handle"></div>
-    <div class="sheet-title">올인U+ 직원 로그인</div>
-    <div class="sheet-sub">Supabase Auth에 등록된 직원 계정으로 로그인하면 본인 고객만 조회·저장됩니다.</div>
-    <input class="inp" id="loginEmail" type="email" placeholder="이메일" autocomplete="username">
-    <input class="inp" id="loginPw" type="password" placeholder="비밀번호" autocomplete="current-password">
-    <button type="button" class="cta" id="loginBtn" style="height:46px;margin-top:12px">로그인</button>
-    <button type="button" class="link-btn" id="loginClose">닫기</button>
+    <div class="sheet-head">
+      <div>
+        <div class="sheet-title">관리자 첫 계정 만들기</div>
+        <div class="sheet-sub">서버 미연결 상태예요 · 이 기기에서만 쓰는 관리자 계정이 만들어져요</div>
+      </div>
+      <button type="button" class="sheet-x" id="setupClose" aria-label="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <input class="inp" id="setupName" type="text" placeholder="이름 (예: 박기남)" maxlength="20" autocomplete="off">
+    <input class="inp" id="setupEmail" type="text" inputmode="email" autocapitalize="off" placeholder="이메일 또는 아이디" maxlength="60" autocomplete="off">
+    <input class="inp" id="setupPw" type="password" autocomplete="new-password" placeholder="비밀번호 (4자 이상)" maxlength="60">
+    <input class="inp" id="setupPw2" type="password" autocomplete="new-password" placeholder="비밀번호 확인" maxlength="60">
+    <button type="button" class="cta" id="btnSetupCreate" style="height:46px;margin-top:12px">관리자 계정 만들기</button>
+    <div class="acct-note">로컬 모드는 이 기기 안에서 계정을 구분해 저장할 뿐, 암호화·서버 보안이 아닙니다</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     v2.3 · 로컬 모드 전용 — 관리자 계정 발급 시트
+============================================================ -->
+<div class="sheet-backdrop" id="acctSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="계정 발급">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div>
+        <div class="sheet-title">계정 발급</div>
+        <div class="sheet-sub">관리자가 이 기기에 발급하는 계정 · 발급 후 로그아웃하고 새 계정으로 로그인</div>
+      </div>
+      <button type="button" class="sheet-x" id="acctClose" aria-label="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="acct-list" id="acctList"></div>
+    <div class="acct-form">
+      <div class="acct-form-t">새 계정 발급</div>
+      <input class="inp" id="newAcctName" type="text" placeholder="이름 (예: 신당점 직원)" maxlength="20" autocomplete="off">
+      <input class="inp" id="newAcctEmail" type="text" inputmode="email" autocapitalize="off" placeholder="이메일 또는 아이디" maxlength="60" autocomplete="off">
+      <input class="inp" id="newAcctPw" type="password" autocomplete="new-password" placeholder="비밀번호 (4자 이상)" maxlength="60">
+      <div class="chips cols-2 acct-role" data-group="acctRole" data-mode="single">
+        <button type="button" class="chip on" data-value="staff">직원</button>
+        <button type="button" class="chip" data-value="admin">관리자</button>
+      </div>
+      <button type="button" class="cta" id="btnAcctCreate" style="height:46px;margin-top:10px">계정 발급</button>
+    </div>
+    <div class="acct-note">서버 미연결 · 이 기기 안에서만 계정별 데이터가 구분됩니다</div>
   </div>
 </div>
 
 <script>
 /* =====================================================================
-   올인U+  판매보고 · 고객관리  v2.2 (가망고객 등록 · 재콜 홈 노출 · 판매 전환)
+   올인U+  판매보고 · 고객관리  v2.3
+   (로그인 게이트 · 테스트 데이터 0건 · 계정별 데이터 분리 · 홈 화면 추가 PWA)
    ---------------------------------------------------------------------
    [Supabase 연결 설정 슬롯]
-   아래 url / anonKey 가 비어 있으면 → 로컬 데모 모드
-     (이 브라우저 localStorage 저장 + 샘플 데모 5건 표시)
-   두 값을 채우면 → Supabase 모드
-     (직원 로그인 후 mobile_sales_reports INSERT / SELECT / 완료 UPDATE)
+   아래 url / anonKey 가 비어 있으면 → 로컬 모드
+     - 이 기기에 발급된 계정으로 로그인 (allin_uplus_v23_accounts)
+     - 계정 id 별로 localStorage 키를 나눠 저장: allin_uplus_v23:<accountId>:reports | prospects | templates
+     - 화면·로그인에 '서버 미연결 · 기기 내 계정별 저장' 을 표시하며,
+       이는 기기 안에서의 구분일 뿐 실제 보안·암호화가 아님을 명시
+   두 값을 채우면 → 원격(Supabase) 모드
+     - Supabase Auth 이메일+비밀번호 로그인 (관리자가 발급한 계정만 · 공개 가입 없음)
+     - mobile_sales_reports / prospect_customers 를 본인(auth.uid()) RLS 범위로 읽기·쓰기
+     - 관리자(is_admin)는 전체 조회 가능 — supabase_schema.sql 정책 그대로 사용
 
      url     : Supabase > Project Settings > Data API > Project URL
      anonKey : Supabase > Project Settings > API Keys > anon public key
    ※ supabase_schema.sql 을 먼저 SQL Editor 에서 실행해 두세요.
 
-   v2 추가 (v1 100% 유지):
-     - 기본 문자 앱(sms:) 원터치 발송 + 추천 문구 5종 자동 치환
-     - 가족·결합 상태 / 타사 가족 메모
-     - 인터넷·TV 약정종료일 (D-90 이내 영업 기회) / 다음 기변 가능일 (판매일 + 730일, D-60)
-     - 영업 태그 · 영업 메모 / 홈·고객 카드 전화·문자·완료 버튼
-     - 하단 탭 4개: 홈 / 고객 / + 등록 / 문자
-
-   v2.1 추가:
-     - + 가족 추가: 관계 / 이름 / 연락처 / 통신사(U+·SKT·KT·알뜰폰·확인필요) / 약정만기일 다중 행
-     - 고객 카드: 가족 N명 (U+ x · 타사 y) 칩 + 가족별 한 줄 요약 · 만기 D-90 강조 · 전화 탭
-     - 홈: 가족 약정만기 D-90 이내면 '영업기회 · 가족만기' 카드 + 가족 이름·통신사 검색
-     - {가족안내} 변수: family_members 배열 기반 자동 문장 생성
-
-   v2.2 추가 (v2.1 100% 유지):
-     - + 등록 → 선택 시트: 판매고객등록 / 가망고객등록 (+ 폼 상단 판매고객·가망고객 전환 버튼)
-     - 가망고객등록 폼: 고객성함·연락처(필수) · 사용폰 · 잔여할부 · 약정종료 · 월요금 · 결합할인 · 특이사항 · 재콜 예정일 · 재콜 메모
-     - 저장: localStorage 'allin_uplus_prospects_v1' (데모 3건 기본 포함 — D-0 오늘 · D-2 임박 · 재콜 미정 1건)
-     - 홈: 재콜 예정일 있는 가망고객 → '가망고객 · 재콜' D-Day 카드 (전화 · 추천문자 · 완료) · KPI 4개(가망·재콜) · 필터 '가망·재콜'
-     - 고객 탭: 전체 / 판매고객 / 가망고객 전환 · 가망고객 카드(전화 · 문자 · 수정 · 판매 전환)
-     - 판매 전환: 성함·연락처·결합 정보를 판매고객등록 폼에 채워 바로 이동 · 저장 시 converted_report_id 연결
-     - 가망고객 문자 3종(약정 상담 · 결합 상담 · 재콜 확인) — 기본 문자 앱(sms:) 원터치
+   v2.3 변경점 (v2.2 기능·원칙 유지):
+     - 테스트 고객·가망고객·보고 데이터와 예시 표시 전부 제거 (초기 0건)
+     - 접속 시 무조건 로그인 화면 먼저 (Auth Gate) · 공개 가입 버튼 없음
+     - 로그아웃 버튼(홈 상단 계정 스트립) · 계정별 데이터 완전 분리
+     - PWA: manifest.webmanifest + apple-touch-icon(180×180) + 홈 화면 추가 메타
    ===================================================================== */
 const SUPABASE_CONFIG = {
   url: '',
@@ -1560,11 +1700,11 @@ const SUPABASE_CONFIG = {
 const REMOTE_MODE = /^https?:\/\//.test(SUPABASE_CONFIG.url) && SUPABASE_CONFIG.anonKey.length > 20;
 
 const STORES = ['신당점', '이촌점', '월곡점'];
-const STORAGE_KEY = 'allin_uplus_reports_v1';   // v1 데이터 승계(새 컬럼은 로드 시 자동 보정)
-const STAFF_KEY   = 'allin_uplus_last_staff';
-const STORE_KEY   = 'allin_uplus_last_store';
-const SESSION_KEY = 'allin_uplus_session_v1';
-const TPL_KEY     = 'allin_uplus_templates_v2';
+const APP_NS       = 'allin_uplus_v23';
+const ACCOUNTS_KEY = APP_NS + '_accounts';        // 로컬 모드: 이 기기에 발급된 계정 목록
+const SESSION_KEY  = APP_NS + '_session';          // 현재 로그인 세션(로컬 / Supabase)
+const LEGACY_KEYS  = ['allin_uplus_reports_v1', 'allin_uplus_prospects_v1', 'allin_uplus_templates_v2', 'allin_uplus_session_v1', 'allin_uplus_last_staff', 'allin_uplus_last_store'];
+const LEGACY_CLEARED_KEY = APP_NS + '_legacy_cleared_v1';
 const VAS_DAYS = 93;                 // 해지 VAS 자동 계산: 판매일 + 93일
 const PLAN_DAYS = { '3개월뒤': 93, '6개월뒤': 181 };   // 요금제 변경: 3개월뒤 = +93일, 6개월뒤 = +181일
 const PLAN_LABEL = { '3개월뒤': '3개월', '6개월뒤': '6개월' };
@@ -1582,7 +1722,6 @@ const OPP_KEYS = ['internet', 'upgrade', 'bundle', 'family'];
 const MAIN_TABS = ['home', 'customers', 'templates'];
 const CFILTER_LABEL = { all: '전체', none: '미결합', internet: '인터넷만기', family: '타사가족', recontact: '재연락' };
 // v2.2 · 가망고객 (재콜·상담 예정 고객)
-const PROSPECT_KEY = 'allin_uplus_prospects_v1';
 const PROSPECT_BUNDLES = ['미결합', '참쉬운가족', '투게더', '타사결합', '확인필요'];
 const PROSPECT_BUNDLE_TO_BUNDLE = { '참쉬운가족': '참쉬운가족결합', '투게더': '투게더결합', '미결합': '미결합', '확인필요': '확인필요' };
 const PROSPECT_BUNDLE_CLASS = { '참쉬운가족': 'b-joined', '투게더': 'b-together', '미결합': 'b-none', '타사결합': 'b-other', '확인필요': 'b-check' };
@@ -1649,19 +1788,144 @@ function toast(msg) {
 }
 
 /* =====================================================================
-   Supabase REST (원격 모드)
+   v2.3 · 계정 스토리지 (계정별 완전 분리)
+   - 키 형식: allin_uplus_v23:<accountId>:reports | prospects | templates | last_staff | last_store
+   - 로컬 모드: 계정 id 별 localStorage 분리 (기기 내 구분일 뿐 보안·암호화 아님)
+   - 원격 모드: 데이터는 Supabase RLS(본인/관리자)로 분리, 로컬 캐시 없음
+   ===================================================================== */
+function scopedKey(suffix) {
+  const u = auth.user;
+  if (!u || !u.id) return null;
+  return `${APP_NS}:${u.id}:${suffix}`;
+}
+function sget(suffix, fallback) {
+  const k = scopedKey(suffix);
+  if (!k) return fallback;
+  try { const v = localStorage.getItem(k); return v == null ? fallback : v; } catch { return fallback; }
+}
+function sset(suffix, value) {
+  const k = scopedKey(suffix);
+  if (!k) return;
+  try { localStorage.setItem(k, value); } catch {}
+}
+function sgetJSON(suffix, fallback) {
+  try { const v = JSON.parse(sget(suffix, 'null')); return v == null ? fallback : v; } catch { return fallback; }
+}
+function prefGet(suffix) { return sget(suffix, '') || ''; }
+function prefSet(suffix, value) { sset(suffix, value); }
+
+function loadLocal() {
+  const arr = sgetJSON('reports', []);
+  return Array.isArray(arr) ? arr : [];
+}
+function saveLocal() {
+  sset('reports', JSON.stringify(state.reports));
+}
+
+/* =====================================================================
+   v2.3 · 로그인(Auth Gate) · 계정
+   - 공개 가입 없음: 관리자가 발급한 계정으로만 로그인
+   - 원격 모드: Supabase Auth(/auth/v1/token, /auth/v1/user, /auth/v1/logout)
+   - 로컬 모드: 이 기기에 발급된 계정 목록(allin_uplus_v23_accounts)으로 로그인
+     ※ 로컬 계정 비밀번호 해시는 기기 안 구분용이며 실제 보안·암호화가 아니다
+   ===================================================================== */
+const auth = {
+  user: null   // { id, email, name, role: 'admin'|'staff', mode: 'local'|'remote' }
+};
+
+function loadSession() {
+  try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch { return null; }
+}
+function saveSession(s) {
+  try {
+    if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+    else localStorage.removeItem(SESSION_KEY);
+  } catch {}
+}
+
+// v1~v2.2 시절 임시 데이터·세션 키는 1회 정리 → 접속 시 깨끗한 빈 화면으로 시작
+function clearLegacyStorageOnce() {
+  try {
+    if (localStorage.getItem(LEGACY_CLEARED_KEY) === '1') return;
+    LEGACY_KEYS.forEach(k => localStorage.removeItem(k));
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const k = localStorage.key(i);
+      if (k && k.indexOf('allin_uplus_') === 0 && k.indexOf(APP_NS) !== 0) localStorage.removeItem(k);
+    }
+    localStorage.setItem(LEGACY_CLEARED_KEY, '1');
+  } catch {}
+}
+
+function loadAccounts() {
+  try { const a = JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || '[]'); return Array.isArray(a) ? a : []; }
+  catch { return []; }
+}
+function saveAccounts(list) {
+  try { localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(list)); } catch {}
+}
+// 기기 내 비밀번호 비교용 해시 — 실제 보안·암호화 아님
+async function hashPassword(pw, salt) {
+  const raw = String(salt || '') + ':' + String(pw || '');
+  if (window.crypto && crypto.subtle && window.TextEncoder) {
+    try {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
+      return 'sha256-' + Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    } catch (e) {}
+  }
+  let h1 = 0x811c9dc5, h2 = 0x01000193;
+  for (let i = 0; i < raw.length; i++) {
+    const c = raw.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 16777619) >>> 0;
+    h2 = (h2 + Math.imul(c, i + 7)) >>> 0;
+  }
+  return 'fnv-' + h1.toString(16) + '-' + h2.toString(16);
+}
+async function createLocalAccount({ name, email, password, role }) {
+  const em = String(email || '').trim().toLowerCase();
+  const nm = String(name || '').trim();
+  const accounts = loadAccounts();
+  if (!nm) throw new Error('이름을 입력해 주세요');
+  if (em.length < 3 || /\s/.test(em)) throw new Error('이메일(아이디)을 3자 이상 입력해 주세요');
+  if (accounts.some(a => String(a.email || '').toLowerCase() === em)) throw new Error('이미 발급된 이메일이에요');
+  if (String(password || '').length < 4) throw new Error('비밀번호는 4자 이상으로 정해 주세요');
+  const salt = uid();
+  const acc = {
+    id: 'u-' + uid(), name: nm, email: em,
+    role: role === 'admin' ? 'admin' : 'staff',
+    salt, pw_hash: await hashPassword(password, salt),
+    created_at: new Date().toISOString()
+  };
+  accounts.push(acc);
+  saveAccounts(accounts);
+  return acc;
+}
+async function findLocalAccount(email, password) {
+  const em = String(email || '').trim().toLowerCase();
+  const acc = loadAccounts().find(a => String(a.email || '').toLowerCase() === em);
+  if (!acc) return { error: 'account' };
+  const h = await hashPassword(password, acc.salt);
+  if (h !== acc.pw_hash) return { error: 'password' };
+  return { account: acc };
+}
+function localUser(acc) {
+  return { id: acc.id, email: acc.email, name: acc.name, role: acc.role, mode: 'local' };
+}
+
+/* =====================================================================
+   Supabase REST (원격 모드) — Auth + mobile_sales_reports + prospect_customers
    ===================================================================== */
 const remote = {
   get session() {
-    try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); }
-    catch { return null; }
+    const s = loadSession();
+    return (s && s.mode === 'remote') ? s : null;
   },
   set session(s) {
-    if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
-    else localStorage.removeItem(SESSION_KEY);
+    if (s) saveSession(Object.assign({ mode: 'remote' }, s));
+    else saveSession(null);
   },
   headers(extra) {
-    const tok = (this.session && this.session.access_token) || SUPABASE_CONFIG.anonKey;
+    const s = this.session;
+    const tok = (s && s.access_token) || SUPABASE_CONFIG.anonKey;
     return Object.assign({
       apikey: SUPABASE_CONFIG.anonKey,
       Authorization: 'Bearer ' + tok,
@@ -1674,23 +1938,82 @@ const remote = {
       headers: { apikey: SUPABASE_CONFIG.anonKey, 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password })
     });
-    if (!res.ok) throw new Error('로그인 실패 (' + res.status + ')');
+    if (!res.ok) throw new Error('이메일 또는 비밀번호가 맞지 않아요');
     const data = await res.json();
+    if (!data || !data.access_token || !data.user) throw new Error('이메일 또는 비밀번호가 맞지 않아요');
     this.session = {
       access_token: data.access_token,
       refresh_token: data.refresh_token,
+      expires_at: Date.now() + ((data.expires_in || 3600) * 1000),
       user_id: data.user.id,
       email: data.user.email
     };
     return this.session;
   },
-  signOut() { this.session = null; },
+  async refresh() {
+    const s = this.session;
+    if (!s || !s.refresh_token) throw new Error('세션 없음');
+    const res = await fetch(SUPABASE_CONFIG.url + '/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST',
+      headers: { apikey: SUPABASE_CONFIG.anonKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh_token: s.refresh_token })
+    });
+    if (!res.ok) throw new Error('세션 만료');
+    const data = await res.json();
+    this.session = {
+      access_token: data.access_token,
+      refresh_token: data.refresh_token || s.refresh_token,
+      expires_at: Date.now() + ((data.expires_in || 3600) * 1000),
+      user_id: (data.user && data.user.id) || s.user_id,
+      email: (data.user && data.user.email) || s.email
+    };
+    return this.session;
+  },
+  // 세션 확인(GET /auth/v1/user) — 만료 임박 시 refresh 후 재확인
+  async ensureValid() {
+    let s = this.session;
+    if (!s) throw new Error('로그인이 필요해요');
+    if (s.expires_at && Date.now() > s.expires_at - 30000) {
+      try { s = await this.refresh(); }
+      catch (e) { this.session = null; throw new Error('세션이 만료됐어요 · 다시 로그인해 주세요'); }
+    }
+    let res = await fetch(SUPABASE_CONFIG.url + '/auth/v1/user', { headers: this.headers() });
+    if (res.status === 401 && s.refresh_token) {
+      try { await this.refresh(); } catch (e) { this.session = null; throw new Error('세션이 만료됐어요 · 다시 로그인해 주세요'); }
+      res = await fetch(SUPABASE_CONFIG.url + '/auth/v1/user', { headers: this.headers() });
+    }
+    if (!res.ok) { this.session = null; throw new Error('세션이 만료됐어요 · 다시 로그인해 주세요'); }
+    return res.json();   // { id, email, user_metadata, ... }
+  },
+  async signOut() {
+    const s = this.session;
+    if (s && s.access_token) {
+      try {
+        await fetch(SUPABASE_CONFIG.url + '/auth/v1/logout', {
+          method: 'POST',
+          headers: { apikey: SUPABASE_CONFIG.anonKey, Authorization: 'Bearer ' + s.access_token }
+        });
+      } catch (e) {}
+    }
+    this.session = null;
+  },
+  async profile(uid) {
+    try {
+      const res = await fetch(
+        SUPABASE_CONFIG.url + '/rest/v1/staff_profiles?id=eq.' + encodeURIComponent(uid) + '&select=id,name,role,store_name',
+        { headers: this.headers() }
+      );
+      if (!res.ok) return null;
+      const rows = await res.json();
+      return (Array.isArray(rows) && rows.length) ? rows[0] : null;
+    } catch (e) { return null; }
+  },
   async selectReports() {
     const res = await fetch(
       SUPABASE_CONFIG.url + '/rest/v1/mobile_sales_reports?select=*&order=sale_date.desc,created_at.desc',
       { headers: this.headers() }
     );
-    if (!res.ok) throw new Error('조회 실패 (' + res.status + ')');
+    if (!res.ok) throw new Error('판매보고 조회 실패 (' + res.status + ')');
     return res.json();
   },
   async insertReport(row) {
@@ -1714,21 +2037,40 @@ const remote = {
     );
     if (!res.ok) throw new Error('수정 실패 (' + res.status + ') ' + (await res.text()).slice(0, 120));
     return res.json();
+  },
+  async selectProspects() {
+    const res = await fetch(
+      SUPABASE_CONFIG.url + '/rest/v1/prospect_customers?select=*&order=created_at.desc',
+      { headers: this.headers() }
+    );
+    if (!res.ok) throw new Error('가망고객 조회 실패 (' + res.status + ')');
+    return res.json();
+  },
+  async insertProspect(row) {
+    const res = await fetch(SUPABASE_CONFIG.url + '/rest/v1/prospect_customers', {
+      method: 'POST',
+      headers: this.headers({ Prefer: 'return=representation' }),
+      body: JSON.stringify(row)
+    });
+    if (!res.ok) throw new Error('가망고객 저장 실패 (' + res.status + ') ' + (await res.text()).slice(0, 120));
+    const data = await res.json();
+    return Array.isArray(data) ? data[0] : data;
+  },
+  async patchProspect(id, patch) {
+    const res = await fetch(
+      SUPABASE_CONFIG.url + '/rest/v1/prospect_customers?id=eq.' + encodeURIComponent(id),
+      {
+        method: 'PATCH',
+        headers: this.headers({ Prefer: 'return=representation' }),
+        body: JSON.stringify(patch)
+      }
+    );
+    if (!res.ok) throw new Error('가망고객 수정 실패 (' + res.status + ') ' + (await res.text()).slice(0, 120));
+    return res.json();
   }
 };
 
-/* =====================================================================
-   로컬 저장 + 레코드 보정 + 샘플 데모 5건
-   ===================================================================== */
-function loadLocal() {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
-  catch { return []; }
-}
-function saveLocal() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.reports)); } catch {}
-}
-
-// v1 레코드에 v2 컬럼이 없으면 기본값으로 보정 (기존 데이터 그대로 승계)
+// 레코드 보정 (예전 컬럼이 없어도 안전하게)
 function normalizeRecord(r) {
   const o = Object.assign({}, r);
   if (!Array.isArray(o.sales_tags)) o.sales_tags = [];
@@ -1744,181 +2086,6 @@ function normalizeRecord(r) {
   return o;
 }
 
-function buildDemoReports() {
-  const t = todayStr();
-  const nowIso = new Date().toISOString();
-  const base = {
-    is_demo: true,
-    privacy_consent: true,
-    privacy_consent_at: nowIso,
-    plan_change_done: false, plan_change_done_at: null,
-    vas_cancel_done: false, vas_cancel_done_at: null,
-    bundle_status: null, family_carrier_memo: null, family_members: [],
-    internet_carrier: null, internet_contract_end: null,
-    sales_tags: [], sales_memo: null,
-    opp_done_kinds: [], opp_done_at: null,
-    created_at: nowIso, updated_at: nowIso
-  };
-  const mk = o => Object.assign({}, base, o);
-
-  // 1) 오늘 VAS 해지(D-0) + 인터넷 약정 만기 D-3 — 김민수
-  const d1Sale = addDaysStr(t, -VAS_DAYS);
-  const demo1 = mk({
-    id: 'demo-vas-today', demo_key: 'vas_today',
-    store_name: '월곡점', staff_name: '홍길동', sale_date: d1Sale,
-    customer_name: '김민수', ctn: '010-0000-0001', subscription_no: '2026-000001',
-    subscription_type: 'MNP', model_name: '갤럭시 S26 울트라 512GB', plan_name: '5G 시그니처',
-    plan_change_term: null, plan_change_name: null, plan_change_date: null,
-    keep_vas: 'U+ 안심보험', cancel_vas: '멜론', vas_cancel_date: t,
-    usim_replaced: 'O', offer_amount: 100000, account_number: '국민은행 123-45-6789',
-    notes: '데모 예시 데이터',
-    bundle_status: '참쉬운가족결합', family_carrier_memo: null,
-    family_members: [
-      { id: 'fam-d1-1', relation: '배우자', name: '박영희', phone: '010-0000-0011', carrier: 'U+', contract_end: addDaysStr(t, 45) },
-      { id: 'fam-d1-2', relation: '자녀', name: '김민준', phone: '', carrier: 'U+', contract_end: null }
-    ],
-    internet_carrier: 'SKT', internet_contract_end: addDaysStr(t, 3),
-    device_upgrade_date: addDaysStr(d1Sale, UPGRADE_DAYS),
-    sales_tags: ['인터넷만기'], sales_memo: 'TV까지 묶는 상담 예정'
-  });
-
-  // 2) 요금제 변경(3개월·93일) D-2 + 미결합 + 인터넷 만기 D-55 — 이서연
-  const d2Due = addDaysStr(t, 2);
-  const d2Sale = addDaysStr(d2Due, -PLAN_DAYS['3개월뒤']);
-  const demo2 = mk({
-    id: 'demo-plan-d2', demo_key: 'plan_d2',
-    store_name: '신당점', staff_name: '박지훈', sale_date: d2Sale,
-    customer_name: '이서연', ctn: '010-0000-0002', subscription_no: '2026-000002',
-    subscription_type: '재가입', model_name: '아이폰 17 256GB', plan_name: '5G 슬림',
-    plan_change_term: '3개월뒤', plan_change_name: '5G 스탠다드', plan_change_date: d2Due,
-    keep_vas: 'U+ 안심보험', cancel_vas: null, vas_cancel_date: null,
-    usim_replaced: 'X', offer_amount: 80000, account_number: '신한은행 110-123-456789',
-    notes: '데모 예시 데이터',
-    bundle_status: '미결합', family_carrier_memo: '배우자 SKT, 부모님 KT',
-    family_members: [
-      { id: 'fam-d2-1', relation: '배우자', name: '이도현', phone: '010-0000-0012', carrier: 'SKT', contract_end: addDaysStr(t, 20) },
-      { id: 'fam-d2-2', relation: '부모', name: '이정숙', phone: '010-0000-0013', carrier: 'KT', contract_end: addDaysStr(t, 150) }
-    ],
-    internet_carrier: 'KT', internet_contract_end: addDaysStr(t, 55),
-    device_upgrade_date: addDaysStr(d2Sale, UPGRADE_DAYS),
-    sales_tags: ['타사가족', '재연락'], sales_memo: '주말에 남편분과 상담 가능'
-  });
-
-  // 3) 오늘 판매 — 요금제 변경(3개월·93일) D-93 — 박서준
-  const d3Due = addDaysStr(t, PLAN_DAYS['3개월뒤']);
-  const demo3 = mk({
-    id: 'demo-plan-3m', demo_key: 'plan_3m',
-    store_name: '이촌점', staff_name: '최유진', sale_date: t,
-    customer_name: '박서준', ctn: '010-0000-0003', subscription_no: '2026-000003',
-    subscription_type: '신규', model_name: '갤럭시 S26 256GB', plan_name: '5G 스탠다드',
-    plan_change_term: '3개월뒤', plan_change_name: '5G 프리미엄', plan_change_date: d3Due,
-    keep_vas: 'U+ 안심보험', cancel_vas: null, vas_cancel_date: null,
-    usim_replaced: 'O', offer_amount: 50000, account_number: '국민은행 123-45-6789',
-    notes: '데모 예시 데이터',
-    bundle_status: '확인필요', family_carrier_memo: null,
-    internet_carrier: 'U+', internet_contract_end: addDaysStr(t, 240),
-    device_upgrade_date: addDaysStr(t, UPGRADE_DAYS),
-    sales_tags: ['지인소개'], sales_memo: null
-  });
-
-  // 4) 다음 기변 가능일 D-18 (판매일 + 730일) — 최지우
-  const d4Up = addDaysStr(t, 18);
-  const d4Sale = addDaysStr(d4Up, -UPGRADE_DAYS);
-  const demo4 = mk({
-    id: 'demo-upgrade-d18', demo_key: 'upgrade_d18',
-    store_name: '월곡점', staff_name: '홍길동', sale_date: d4Sale,
-    customer_name: '최지우', ctn: '010-0000-0004', subscription_no: '2024-000004',
-    subscription_type: 'MNP', model_name: '갤럭시 S24 256GB', plan_name: '5G 시그니처',
-    plan_change_term: null, plan_change_name: null, plan_change_date: null,
-    keep_vas: 'U+ 안심보험', cancel_vas: null, vas_cancel_date: null,
-    usim_replaced: 'O', offer_amount: 60000, account_number: '하나은행 123-456789-01012',
-    notes: '데모 예시 데이터',
-    bundle_status: '투게더결합', family_carrier_memo: null,
-    family_members: [
-      { id: 'fam-d4-1', relation: '자녀', name: '최서아', phone: '', carrier: 'U+', contract_end: addDaysStr(t, 260) },
-      { id: 'fam-d4-2', relation: '형제·자매', name: '최민호', phone: '010-0000-0014', carrier: 'SKT', contract_end: addDaysStr(t, 75) }
-    ],
-    internet_carrier: 'U+', internet_contract_end: addDaysStr(t, 400),
-    device_upgrade_date: d4Up,
-    sales_tags: ['단골'], sales_memo: null
-  });
-
-  // 5) 요금제 변경(6개월·181일) D-5 + 인터넷 만기 D-28 — 정하늘
-  const d5Due = addDaysStr(t, 5);
-  const d5Sale = addDaysStr(d5Due, -PLAN_DAYS['6개월뒤']);
-  const demo5 = mk({
-    id: 'demo-plan6-d5', demo_key: 'plan6_d5',
-    store_name: '신당점', staff_name: '박지훈', sale_date: d5Sale,
-    customer_name: '정하늘', ctn: '010-0000-0005', subscription_no: '2026-000005',
-    subscription_type: '재가입', model_name: '아이폰 17 512GB', plan_name: '5G 스탠다드',
-    plan_change_term: '6개월뒤', plan_change_name: '5G 프리미엄', plan_change_date: d5Due,
-    keep_vas: 'U+ 안심보험', cancel_vas: null, vas_cancel_date: null,
-    usim_replaced: 'X', offer_amount: 70000, account_number: '국민은행 123-45-6789',
-    notes: '데모 예시 데이터',
-    bundle_status: '참쉬운가족결합', family_carrier_memo: null,
-    internet_carrier: 'SKT', internet_contract_end: addDaysStr(t, 28),
-    device_upgrade_date: addDaysStr(d5Sale, UPGRADE_DAYS),
-    sales_tags: ['인터넷만기'], sales_memo: null
-  });
-
-  return [demo1, demo2, demo3, demo4, demo5].map(r => Object.assign(r, { report_text: buildReportText(r) }));
-}
-
-// 데모 가족 약정만기 오프셋(일) — null 이면 만기 미입력
-const DEMO_FAMILY_OFFSETS = {
-  vas_today: { 'fam-d1-1': 45, 'fam-d1-2': null },
-  plan_d2: { 'fam-d2-1': 20, 'fam-d2-2': 150 },
-  upgrade_d18: { 'fam-d4-1': 260, 'fam-d4-2': 75 }
-};
-
-// 데모 5건의 날짜를 항상 '오늘' 기준으로 갱신 (D-0 / D-2 / D-3 / D-5 / D-18 유지)
-function refreshDemoReports() {
-  const t = todayStr();
-  let changed = false;
-  const set = (r, k, v) => { if (r[k] !== v) { r[k] = v; changed = true; } };
-  for (const r of state.reports) {
-    if (!r.is_demo) continue;
-    if (r.demo_key === 'vas_today') {
-      set(r, 'sale_date', addDaysStr(t, -VAS_DAYS));
-      set(r, 'vas_cancel_date', t);
-      set(r, 'internet_contract_end', addDaysStr(t, 3));
-    } else if (r.demo_key === 'plan_d2') {
-      const due = addDaysStr(t, 2);
-      set(r, 'sale_date', addDaysStr(due, -PLAN_DAYS['3개월뒤']));
-      set(r, 'plan_change_date', due);
-      set(r, 'internet_contract_end', addDaysStr(t, 55));
-    } else if (r.demo_key === 'plan_3m') {
-      set(r, 'sale_date', t);
-      set(r, 'plan_change_date', addDaysStr(t, PLAN_DAYS['3개월뒤']));
-      set(r, 'internet_contract_end', addDaysStr(t, 240));
-    } else if (r.demo_key === 'upgrade_d18') {
-      const up = addDaysStr(t, 18);
-      set(r, 'sale_date', addDaysStr(up, -UPGRADE_DAYS));
-      set(r, 'device_upgrade_date', up);
-      set(r, 'internet_contract_end', addDaysStr(t, 400));
-    } else if (r.demo_key === 'plan6_d5') {
-      const due = addDaysStr(t, 5);
-      set(r, 'sale_date', addDaysStr(due, -PLAN_DAYS['6개월뒤']));
-      set(r, 'plan_change_date', due);
-      set(r, 'internet_contract_end', addDaysStr(t, 28));
-    }
-    if (r.demo_key !== 'upgrade_d18') set(r, 'device_upgrade_date', addDaysStr(r.sale_date, UPGRADE_DAYS));
-    // 데모 가족 약정만기일도 항상 '오늘' 기준으로 갱신 (D-45 / D-20 / D-75 유지)
-    const famOffs = DEMO_FAMILY_OFFSETS[r.demo_key];
-    if (famOffs && Array.isArray(r.family_members)) {
-      for (const m of r.family_members) {
-        if (Object.prototype.hasOwnProperty.call(famOffs, m.id)) {
-          const v = famOffs[m.id] === null ? null : addDaysStr(t, famOffs[m.id]);
-          if ((m.contract_end || null) !== v) { m.contract_end = v; changed = true; }
-        }
-      }
-    }
-    const txt = buildReportText(r);
-    if (r.report_text !== txt) { r.report_text = txt; changed = true; }
-  }
-  if (changed) saveLocal();
-}
-
 /* =====================================================================
    v2.2 · 가망고객 — 등록 · 재콜 · 판매 전환 (localStorage allin_uplus_prospects_v1)
    ===================================================================== */
@@ -1930,21 +2097,12 @@ const PROSPECT_TEMPLATES = [
   { id: 'pr_recall', short: '재콜 확인', name: '재콜 예약 확인 안내', vars: ['고객성함', '재콜일'],
     text: '안녕하세요 {고객성함} 고객님, LG U+ 매장 담당자입니다. 지난번 상담 때 말씀드린 건으로 {재콜일} 다시 연락드리기로 했어요. 그때 편하신 시간을 알려 주시면 맞춰서 연락드릴게요. 감사합니다.' }
 ];
-// 데모 가망고객 날짜 오프셋(일) — null 이면 미입력 (recall D-0 / D-2 · 재콜 미정 1건)
-const DEMO_PROSPECT_OFFSETS = {
-  pr_today: { recall: 0, contract: 95 },
-  pr_d2: { recall: 2, contract: 15 },
-  pr_none: { recall: null, contract: 140 }
-};
-
 function loadProspects() {
-  try {
-    const v = JSON.parse(localStorage.getItem(PROSPECT_KEY) || '[]');
-    return Array.isArray(v) ? v : [];
-  } catch { return []; }
+  const v = sgetJSON('prospects', []);
+  return Array.isArray(v) ? v : [];
 }
 function saveProspects() {
-  try { localStorage.setItem(PROSPECT_KEY, JSON.stringify(state.prospects)); } catch {}
+  sset('prospects', JSON.stringify(state.prospects));
 }
 function normalizeProspect(p) {
   const o = Object.assign({}, p);
@@ -1953,64 +2111,6 @@ function normalizeProspect(p) {
     .forEach(k => { if (o[k] === undefined) o[k] = null; });
   o.recall_done = !!o.recall_done;
   return o;
-}
-function buildDemoProspects() {
-  const t = todayStr();
-  const nowIso = new Date().toISOString();
-  const base = {
-    is_demo: true, store_name: null,
-    current_device: null, remaining_installment: null, contract_end_date: null, monthly_fee: null,
-    bundle_discount: null, special_note: null, recall_date: null, recall_memo: null,
-    recall_done: false, recall_done_at: null, converted_report_id: null,
-    created_at: nowIso, updated_at: nowIso
-  };
-  const mk = o => Object.assign({}, base, o);
-  return [
-    // 1) 오늘(D-0) 재콜 — 강민지
-    mk({
-      id: 'demo-prospect-today', demo_key: 'pr_today',
-      customer_name: '강민지', phone: '010-0000-0101',
-      current_device: '갤럭시 S23 256GB', remaining_installment: 240000,
-      contract_end_date: addDaysStr(t, 95), monthly_fee: 69000,
-      bundle_discount: '타사결합',
-      special_note: '현재 SKT 사용 · 위약금 확인 요청',
-      recall_date: t, recall_memo: '오전 11시 통화 예정 · 남편분 상의 후 결정'
-    }),
-    // 2) D-2 임박 재콜 — 임도윤
-    mk({
-      id: 'demo-prospect-d2', demo_key: 'pr_d2',
-      customer_name: '임도윤', phone: '010-0000-0102',
-      current_device: '아이폰 14 128GB', remaining_installment: 120000,
-      contract_end_date: addDaysStr(t, 15), monthly_fee: 55000,
-      bundle_discount: '미결합',
-      special_note: 'KT 인터넷 약정 만기 함께 상담 요청',
-      recall_date: addDaysStr(t, 2), recall_memo: '주말 오후 2시 남편분 상의 후'
-    }),
-    // 3) 재콜 예정일 미정 — 서지안 (홈 미노출 · 고객 탭에만)
-    mk({
-      id: 'demo-prospect-norecall', demo_key: 'pr_none',
-      customer_name: '서지안', phone: '010-0000-0103',
-      current_device: '갤럭시 S24 256GB', remaining_installment: 380000,
-      contract_end_date: addDaysStr(t, 140), monthly_fee: 78000,
-      bundle_discount: '확인필요',
-      special_note: '지인 소개 · 다음 달 결합 상담 예정'
-    })
-  ];
-}
-// 데모 가망고객의 날짜를 항상 '오늘' 기준으로 갱신 (D-0 / D-2 유지)
-function refreshDemoProspects() {
-  const t = todayStr();
-  let changed = false;
-  for (const p of state.prospects) {
-    if (!p.is_demo) continue;
-    const off = DEMO_PROSPECT_OFFSETS[p.demo_key];
-    if (!off) continue;
-    const rv = off.recall === null ? null : addDaysStr(t, off.recall);
-    const cv = off.contract === null ? null : addDaysStr(t, off.contract);
-    if ((p.recall_date || null) !== rv) { p.recall_date = rv; changed = true; }
-    if ((p.contract_end_date || null) !== cv) { p.contract_end_date = cv; changed = true; }
-  }
-  if (changed) saveProspects();
 }
 function fmtWon(v) {
   if (v === null || v === undefined || v === '') return '';
@@ -2157,7 +2257,7 @@ const DEFAULT_TEMPLATES = [
 const KNOWN_VARS = ['고객명', '매장명', '담당자', '변경요금제', '변경일', '변경기간', '해지VAS', '해지일', '인터넷통신사', '인터넷만기일', '기변일', '결합상태', '결합안내', '가족안내'];
 
 function readTplOverrides() {
-  try { return JSON.parse(localStorage.getItem(TPL_KEY) || '{}') || {}; }
+  try { return JSON.parse(sget('templates', '{}')) || {}; }
   catch { return {}; }
 }
 function getTemplates() {
@@ -2175,12 +2275,12 @@ function getTemplate(id) {
 function saveTemplateOverride(id, text) {
   const ov = readTplOverrides();
   ov[id] = text;
-  try { localStorage.setItem(TPL_KEY, JSON.stringify(ov)); } catch {}
+  sset('templates', JSON.stringify(ov));
 }
 function resetTemplateOverride(id) {
   const ov = readTplOverrides();
   delete ov[id];
-  try { localStorage.setItem(TPL_KEY, JSON.stringify(ov)); } catch {}
+  sset('templates', JSON.stringify(ov));
 }
 
 function buildVars(r) {
@@ -2239,16 +2339,17 @@ function templateMissing(tid, r) {
   }
   return miss;
 }
+// 템플릿 미리보기용 값 — 실제 고객 정보가 아닌 일반 자리표시자
 function tplSample() {
   const t = todayStr();
   return {
-    customer_name: '김민수', store_name: '월곡점', staff_name: '홍길동',
+    customer_name: '고객', store_name: 'LG U+ 매장', staff_name: '담당자',
     plan_change_term: '3개월뒤', plan_change_name: '5G 스탠다드', plan_change_date: addDaysStr(t, 93),
     cancel_vas: '멜론', vas_cancel_date: addDaysStr(t, 93),
-    bundle_status: '미결합', family_carrier_memo: '배우자 SKT, 부모님 KT',
+    bundle_status: '미결합', family_carrier_memo: '',
     family_members: [
-      { id: 'sample-1', relation: '배우자', name: '박영희', phone: '010-0000-0011', carrier: 'U+', contract_end: addDaysStr(t, 45) },
-      { id: 'sample-2', relation: '부모', name: '김정숙', phone: '', carrier: 'SKT', contract_end: addDaysStr(t, 150) }
+      { id: 'sample-1', relation: '배우자', name: '', phone: '', carrier: 'U+', contract_end: addDaysStr(t, 45) },
+      { id: 'sample-2', relation: '부모', name: '', phone: '', carrier: 'SKT', contract_end: addDaysStr(t, 150) }
     ],
     internet_carrier: 'SKT', internet_contract_end: addDaysStr(t, 25),
     device_upgrade_date: addDaysStr(t, 730)
@@ -2436,7 +2537,6 @@ function prospectHomeCardHtml(it) {
   const t = todayStr();
   const dd = ddayInfo(it.due);
   const doneChip = it.done && it.doneAt ? `<span class="done-chip">${esc(fmtStamp(it.doneAt))} 완료</span>` : '';
-  const demo = (p.is_demo && !it.done) ? '<span class="demo-chip">데모 예시</span>' : '';
   const phoneDigits = digitsOnly(p.phone);
   const dev = String(p.current_device || '').trim();
   const mFee = fmtWon(p.monthly_fee);
@@ -2452,7 +2552,7 @@ function prospectHomeCardHtml(it) {
     <div class="sc-top">
       <span class="dd ${dd.cls}">${esc(dd.text)}</span>
       <span class="kind pr-recall">가망고객 · 재콜</span>
-      <span class="sc-top-r">${doneChip}${demo}</span>
+      <span class="sc-top-r">${doneChip}</span>
     </div>
     <div class="sc-line">
       <span class="sc-name">${esc(p.customer_name)}</span><span class="sep">·</span><span class="sc-ctn">${esc(p.phone)}</span>${bundleTxt ? `<span class="sep">·</span><span class="sc-staff">${esc(bundleTxt)}</span>` : ''}
@@ -2509,7 +2609,6 @@ function cardHtml(it) {
     tVal = r.family_carrier_memo || '결합 전 고객'; tDate = '미결합'; tTerm = '결합 상담';
   }
   const doneChip = it.done && it.doneAt ? `<span class="done-chip">${esc(fmtStamp(it.doneAt))} 완료</span>` : '';
-  const demo = (r.is_demo && !it.done) ? '<span class="demo-chip">데모 예시</span>' : '';
   const phoneDigits = digitsOnly(r.ctn);
   const doneLabel = it.done ? '완료됨' : '완료';
   return `
@@ -2517,7 +2616,7 @@ function cardHtml(it) {
     <div class="sc-top">
       <span class="dd ${dd.cls}">${esc(dd.text)}</span>
       <span class="kind ${kindCls}">${esc(kindLabel)}</span>
-      <span class="sc-top-r">${doneChip}${demo}</span>
+      <span class="sc-top-r">${doneChip}</span>
     </div>
     <div class="sc-line">
       <span class="sc-store">${esc(r.store_name)}</span><span class="sep">·</span><span class="sc-name">${esc(r.customer_name)}</span><span class="sep">·</span><span class="sc-ctn">${esc(r.ctn)}</span><span class="sep">·</span><span class="sc-staff">${esc(r.staff_name)}</span>
@@ -2594,14 +2693,14 @@ function renderHome() {
     list.innerHTML = rows.map(cardHtml).join('');
   }
 
-  // 모드 안내 (원격 연결 시에만 표시)
+  // 모드 안내 — 원격 연결 여부를 솔직하게 표기
   const note = $('modeNote');
   if (REMOTE_MODE) {
     note.style.display = '';
-    note.textContent = 'Supabase 연결됨 · 내 고객만 조회·저장됩니다';
+    note.textContent = 'Supabase 연결됨 · 내 계정 고객만 조회·저장됩니다';
   } else {
-    note.style.display = 'none';
-    note.textContent = '';
+    note.style.display = '';
+    note.textContent = '서버 미연결 · 기기 내 계정별 저장';
   }
 }
 
@@ -2613,13 +2712,23 @@ async function toggleItem(key) {
   if (sub === 'recall') {
     const p = state.prospects.find(x => x.id === id);
     if (!p) return;
-    const nowIso = new Date().toISOString();
-    p.recall_done = !p.recall_done;
-    p.recall_done_at = p.recall_done ? nowIso : null;
-    p.updated_at = nowIso;
-    saveProspects();
-    renderAll();
-    toast(p.recall_done ? '재콜 완료로 저장했어요 · 완료됨 탭으로 이동했어요' : '재콜 완료를 해제했어요');
+    const next = !p.recall_done;
+    try {
+      if (REMOTE_MODE) {
+        await remote.patchProspect(id, { recall_done: next });
+        await loadRemote();
+      } else {
+        const nowIso = new Date().toISOString();
+        p.recall_done = next;
+        p.recall_done_at = next ? nowIso : null;
+        p.updated_at = nowIso;
+        saveProspects();
+        renderAll();
+      }
+      toast(next ? '재콜 완료로 저장했어요 · 완료됨 탭으로 이동했어요' : '재콜 완료를 해제했어요');
+    } catch (e) {
+      toast('저장에 실패했어요 · ' + e.message);
+    }
     return;
   }
   const r = state.reports.find(x => x.id === id);
@@ -3261,19 +3370,183 @@ function openCustomerQueue() {
    원격 로드 / 로그인
    ===================================================================== */
 function renderAll() {
+  if (!auth.user) return;
   renderHome();
   renderCustomers();
   if (state.view === 'templates') renderTemplates();
 }
 
 async function loadRemote() {
-  if (!remote.session) { state.reports = []; renderAll(); return; }
-  state.reports = (await remote.selectReports()).map(normalizeRecord);
+  if (!remote.session) { state.reports = []; state.prospects = []; renderAll(); return; }
+  const [reps, prs] = await Promise.all([remote.selectReports(), remote.selectProspects()]);
+  state.reports = (reps || []).map(normalizeRecord);
+  state.prospects = (prs || []).map(normalizeProspect);
   renderAll();
 }
 
-function openLoginSheet() { $('loginSheet').hidden = false; }
-function closeLoginSheet() { $('loginSheet').hidden = true; }
+/* =====================================================================
+   v2.3 · Auth Gate — 로그인 화면 · 로그인 / 로그아웃 · 계정 발급
+   ===================================================================== */
+function renderAuthChrome() {
+  const u = auth.user;
+  const lm = $('loginModeNote');
+  if (lm) lm.textContent = REMOTE_MODE
+    ? '서버 연결됨 · Supabase 계정으로 로그인'
+    : '서버 미연결 · 기기 내 계정별 저장';
+  const fb = $('firstSetupBox');
+  if (fb) fb.hidden = REMOTE_MODE || loadAccounts().length > 0;
+  const strip = $('acctStrip');
+  if (strip) {
+    strip.hidden = !u;
+    if (u) {
+      $('acctAv').textContent = String(u.name || u.email || '?').slice(0, 1);
+      $('acctName').textContent = (u.name || '직원') + (u.role === 'admin' ? ' · 관리자' : '');
+      $('acctMeta').textContent = (u.email || '') + (REMOTE_MODE ? ' · 서버 연결' : ' · 기기 내 저장');
+      $('btnAcctSheet').hidden = REMOTE_MODE || u.role !== 'admin';
+    }
+  }
+}
+
+function showLogin(msg) {
+  auth.user = null;
+  state.reports = []; state.prospects = [];
+  state.filter = 'all'; state.custType = 'all'; state.custFilter = 'all';
+  state.custQuery = ''; state.homeQuery = '';
+  state.currentReportId = null; state.editingProspectId = null; state.convertProspectId = null;
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-login'));
+  $('tabbar').hidden = true;
+  if ($('homeSearch')) $('homeSearch').value = '';
+  if ($('custSearch')) $('custSearch').value = '';
+  $('loginEmail').value = '';
+  $('loginPw').value = '';
+  const le = $('loginErr');
+  if (msg) { le.textContent = msg; le.hidden = false; } else { le.textContent = ''; le.hidden = true; }
+  $('loginBtn').disabled = false;
+  renderAuthChrome();
+}
+
+function enterLocal(user, session) {
+  auth.user = user;
+  if (session) saveSession(session);
+  state.reports = loadLocal().map(normalizeRecord);
+  state.prospects = loadProspects().map(normalizeProspect);
+  state.filter = 'all'; state.custType = 'all'; state.custFilter = 'all';
+  state.custQuery = ''; state.homeQuery = '';
+  renderAuthChrome();
+  resetFormDefaults();
+  resetProspectForm();
+  renderAll();
+  renderTemplates();
+  showView('home');
+}
+
+async function doLogin(e) {
+  if (e) e.preventDefault();
+  const email = $('loginEmail').value.trim();
+  const pw = $('loginPw').value;
+  const errEl = $('loginErr');
+  const fail = (msg) => { errEl.textContent = msg; errEl.hidden = false; };
+  if (!email) { fail('이메일을 입력해 주세요'); $('loginEmail').focus(); return; }
+  if (!pw) { fail('비밀번호를 입력해 주세요'); $('loginPw').focus(); return; }
+  errEl.hidden = true;
+  const btn = $('loginBtn');
+  btn.disabled = true;
+  try {
+    if (REMOTE_MODE) {
+      await remote.signIn(email, pw);
+      const u = await remote.ensureValid();
+      const prof = await remote.profile(u.id);
+      auth.user = {
+        id: u.id, email: u.email || email,
+        name: (prof && prof.name) || (u.user_metadata && u.user_metadata.name) || String(u.email || email).split('@')[0],
+        role: (prof && prof.role) || 'staff', mode: 'remote'
+      };
+      try { await loadRemote(); }
+      catch (e) { await remote.signOut(); auth.user = null; showLogin(); throw new Error('데이터 조회 실패 · ' + e.message); }
+      renderAuthChrome();
+      resetFormDefaults(); resetProspectForm(); renderTemplates();
+      showView('home');
+      toast((auth.user.name || '직원') + ' 님 로그인 완료');
+    } else {
+      const r = await findLocalAccount(email, pw);
+      if (r.error === 'account') { fail('등록되지 않은 계정이에요 · 계정 발급은 관리자 박기남에게 문의해 주세요'); return; }
+      if (r.error === 'password') { fail('비밀번호가 맞지 않아요'); return; }
+      const acc = r.account;
+      enterLocal(localUser(acc), { mode: 'local', user_id: acc.id, email: acc.email, name: acc.name, role: acc.role });
+      toast(acc.name + ' 님 로그인 완료');
+    }
+  } catch (err) {
+    fail(err.message || '로그인에 실패했어요');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function doLogout() {
+  if (REMOTE_MODE) { try { await remote.signOut(); } catch (e) {} }
+  else saveSession(null);
+  document.querySelectorAll('.sheet-backdrop').forEach(s => { s.hidden = true; });
+  showLogin();
+  toast('로그아웃했어요');
+}
+
+function openFirstSetup() {
+  if (REMOTE_MODE) return;
+  $('setupSheet').hidden = false;
+}
+async function doCreateFirstAccount() {
+  if (REMOTE_MODE) return;
+  const name = $('setupName').value.trim();
+  const email = $('setupEmail').value.trim();
+  const pw = $('setupPw').value;
+  const pw2 = $('setupPw2').value;
+  if (pw !== pw2) { toast('비밀번호 확인이 맞지 않아요'); return; }
+  try {
+    const acc = await createLocalAccount({ name, email, password: pw, role: 'admin' });
+    $('setupSheet').hidden = true;
+    $('setupName').value = ''; $('setupEmail').value = ''; $('setupPw').value = ''; $('setupPw2').value = '';
+    enterLocal(localUser(acc), { mode: 'local', user_id: acc.id, email: acc.email, name: acc.name, role: acc.role });
+    toast('관리자 계정을 만들었어요 · ' + acc.email);
+  } catch (err) {
+    toast(err.message);
+  }
+}
+
+function renderAcctList() {
+  const list = $('acctList');
+  if (!list) return;
+  const accounts = loadAccounts();
+  list.innerHTML = accounts.map(a => {
+    const initial = String(a.name || a.email || '?').slice(0, 1);
+    const roleTxt = a.role === 'admin' ? '관리자' : '직원';
+    return `<div class="acct-item">
+      <span class="acct-item-av">${esc(initial)}</span>
+      <span class="acct-item-info"><b>${esc(a.name)}</b><small>${esc(a.email)}</small></span>
+      <span class="acct-role-chip${a.role === 'admin' ? ' admin' : ''}">${roleTxt}</span>
+    </div>`;
+  }).join('') || '<div class="acct-note">아직 발급된 계정이 없어요</div>';
+}
+async function doCreateAccount() {
+  if (REMOTE_MODE || !auth.user || auth.user.role !== 'admin') return;
+  const name = $('newAcctName').value.trim();
+  const email = $('newAcctEmail').value.trim();
+  const pw = $('newAcctPw').value;
+  const role = getChipValue('acctRole') || 'staff';
+  try {
+    const acc = await createLocalAccount({ name, email, password: pw, role });
+    $('newAcctName').value = ''; $('newAcctEmail').value = ''; $('newAcctPw').value = '';
+    setChipValue('acctRole', 'staff');
+    renderAcctList();
+    toast(acc.name + ' 계정을 발급했어요 · 로그아웃 후 새 계정으로 로그인');
+  } catch (err) {
+    toast(err.message);
+  }
+}
+function openAcctSheet() {
+  if (REMOTE_MODE || !auth.user || auth.user.role !== 'admin') return;
+  renderAcctList();
+  $('acctSheet').hidden = false;
+}
 
 /* =====================================================================
    폼
@@ -3442,7 +3715,7 @@ function updateInternetUI() {
 
 function resetFormDefaults() {
   $('inpSaleDate').value = todayStr();
-  $('inpStaffName').value = localStorage.getItem(STAFF_KEY) || '';
+  $('inpStaffName').value = prefGet('last_staff') || (auth.user && auth.user.name) || '';
   $('inpCustomer').value = '';
   $('inpCtn').value = '';
   $('inpSubNo').value = '';
@@ -3467,7 +3740,8 @@ function resetFormDefaults() {
   $('extraBody').hidden = true;
   $('extraToggle').setAttribute('aria-expanded', 'false');
 
-  setSegValue('store', STORES.includes(localStorage.getItem(STORE_KEY)) ? localStorage.getItem(STORE_KEY) : null);
+  const lastStore = prefGet('last_store');
+  setSegValue('store', STORES.includes(lastStore) ? lastStore : null);
   setSegValue('subType', null);
   setSegValue('planChangeTerm', '3개월뒤');
   setSegValue('usim', null);
@@ -3607,13 +3881,13 @@ async function submitForm(e) {
   };
   rec.report_text = buildReportText(rec);
 
-  localStorage.setItem(STAFF_KEY, d.staff_name);
-  localStorage.setItem(STORE_KEY, d.store);
+  prefSet('last_staff', d.staff_name);
+  prefSet('last_store', d.store);
 
   if (REMOTE_MODE) {
-    if (!remote.session) { openLoginSheet(); return; }
+    if (!auth.user || !remote.session) { showLogin('다시 로그인해 주세요'); return; }
     try {
-      const row = Object.assign({}, rec, { salesperson_id: remote.session.user_id });
+      const row = Object.assign({}, rec, { salesperson_id: auth.user.id });
       delete row.id;
       delete row.plan_change_date;      // DB 트리거가 판매일 기준으로 자동 계산
       delete row.vas_cancel_date;       // DB 트리거가 +93일로 자동 계산
@@ -3623,7 +3897,7 @@ async function submitForm(e) {
       delete row.opp_done_at;
       const saved = await remote.insertReport(row);
       if (state.convertProspectId && saved && saved.id) {
-        linkProspectToReport(state.convertProspectId, saved.id, nowIso);
+        try { await remote.patchProspect(state.convertProspectId, { converted_report_id: saved.id, recall_done: true }); } catch (e) {}
         state.convertProspectId = null;
       }
       await loadRemote();
@@ -3745,13 +4019,42 @@ function markProspectErrors(errs) {
   const first = document.querySelector('#prospectForm .field.invalid');
   if (first) first.scrollIntoView({ 'behavior': 'smooth', block: 'center' });
 }
-function submitProspectForm(e) {
+async function submitProspectForm(e) {
   e.preventDefault();
   const d = collectProspectForm();
   const errs = validateProspect(d);
   if (errs.length) { markProspectErrors(errs); toast(errs[0][1]); return; }
   const nowIso = new Date().toISOString();
   const editId = state.editingProspectId;
+
+  // 원격(Supabase) 모드 — prospect_customers 를 본인 RLS 범위로 INSERT / PATCH
+  if (REMOTE_MODE) {
+    if (!auth.user || !remote.session) { showLogin('다시 로그인해 주세요'); return; }
+    try {
+      if (editId) {
+        await remote.patchProspect(editId, d);
+        state.editingProspectId = null;
+        await loadRemote();
+        toast('가망고객 정보를 수정했어요');
+      } else {
+        const ls = prefGet('last_store');
+        const row = Object.assign({}, d, {
+          owner_id: auth.user.id,
+          store_name: STORES.includes(ls) ? ls : null,
+          recall_done: false,
+          converted_report_id: null
+        });
+        await remote.insertProspect(row);
+        await loadRemote();
+        toast(d.recall_date ? '가망고객 저장 · 재콜 예정일이 홈에 노출돼요' : '가망고객을 저장했어요');
+      }
+      goTab(state.prevTab || 'home');
+    } catch (err) {
+      toast('DB 저장 실패 · ' + err.message);
+    }
+    return;
+  }
+
   if (editId) {
     const p = state.prospects.find(x => x.id === editId);
     if (p) {
@@ -3764,8 +4067,9 @@ function submitProspectForm(e) {
     renderAll();
     toast('가망고객 정보를 수정했어요');
   } else {
+    const ls = prefGet('last_store');
     const rec = Object.assign({
-      id: uid(), is_demo: false, store_name: localStorage.getItem(STORE_KEY) || null,
+      id: uid(), store_name: STORES.includes(ls) ? ls : null,
       recall_done: false, recall_done_at: null, converted_report_id: null,
       created_at: nowIso, updated_at: nowIso
     }, d);
@@ -4185,18 +4489,24 @@ function bindEvents() {
     openSmsSheet([{ report: r, item: null }], 0, 't1');
   });
 
-  // 로그인 시트
-  $('loginBtn').addEventListener('click', async () => {
-    try {
-      await remote.signIn($('loginEmail').value.trim(), $('loginPw').value);
-      closeLoginSheet();
-      await loadRemote();
-      toast('로그인 완료');
-    } catch (err) {
-      toast(err.message || '로그인에 실패했어요');
-    }
+  // v2.3 · 로그인 폼 · 로그아웃 · 관리자 첫 계정 · 계정 발급 시트
+  $('loginForm').addEventListener('submit', doLogin);
+  $('btnLogout').addEventListener('click', doLogout);
+  $('btnFirstSetup').addEventListener('click', openFirstSetup);
+  $('setupClose').addEventListener('click', () => { $('setupSheet').hidden = true; });
+  $('setupSheet').addEventListener('click', e => { if (e.target === $('setupSheet')) $('setupSheet').hidden = true; });
+  $('btnSetupCreate').addEventListener('click', doCreateFirstAccount);
+  $('btnAcctSheet').addEventListener('click', openAcctSheet);
+  $('acctClose').addEventListener('click', () => { $('acctSheet').hidden = true; });
+  $('acctSheet').addEventListener('click', e => { if (e.target === $('acctSheet')) $('acctSheet').hidden = true; });
+  $('btnAcctCreate').addEventListener('click', doCreateAccount);
+  $('acctSheet').addEventListener('click', e => {
+    const chip = e.target.closest('.chips .chip');
+    if (!chip) return;
+    const box = chip.closest('.chips');
+    box.querySelectorAll('.chip').forEach(b => b.classList.remove('on'));
+    chip.classList.add('on');
   });
-  $('loginClose').addEventListener('click', closeLoginSheet);
 
   // ESC로 시트 닫기 (데스크톱 검수 편의)
   document.addEventListener('keydown', e => {
@@ -4204,41 +4514,43 @@ function bindEvents() {
     if (!$('smsSheet').hidden) closeSmsSheet();
     if (!$('tplSheet').hidden) $('tplSheet').hidden = true;
     if (!$('regSheet').hidden) closeRegSheet();
+    if (!$('setupSheet').hidden) $('setupSheet').hidden = true;
+    if (!$('acctSheet').hidden) $('acctSheet').hidden = true;
   });
 }
 
 /* ---------- 시작 ---------- */
 async function init() {
+  clearLegacyStorageOnce();
   bindEvents();
+  // v2.3 Auth Gate — 접속하면 무조건 로그인 화면이 먼저 (비로그인 상태에서 홈·고객·등록을 먼저 보여 주지 않음)
+  showLogin();
+  const s = loadSession();
   if (REMOTE_MODE) {
-    if (remote.session) {
-      try { await loadRemote(); }
-      catch (e) { state.reports = []; toast('조회 실패 · ' + e.message); }
-    } else {
-      state.reports = [];
-      openLoginSheet();
+    if (s && s.mode === 'remote') {
+      try {
+        const u = await remote.ensureValid();
+        const prof = await remote.profile(u.id);
+        auth.user = {
+          id: u.id, email: u.email || s.email,
+          name: (prof && prof.name) || (u.user_metadata && u.user_metadata.name) || String(u.email || s.email || '').split('@')[0],
+          role: (prof && prof.role) || 'staff', mode: 'remote'
+        };
+        saveSession(remote.session);
+        await loadRemote();
+        renderAuthChrome();
+        resetFormDefaults(); resetProspectForm(); renderTemplates();
+        showView('home');
+      } catch (e) {
+        remote.session = null;
+        showLogin('세션이 만료됐어요 · 다시 로그인해 주세요');
+      }
     }
-  } else {
-    let rows = loadLocal();
-    // v1 데모(새 컬럼 없음)는 v2 데모 5건으로 교체, 사용자가 저장한 실제 기록은 그대로 승계
-    if (rows.some(r => r.is_demo && (!Array.isArray(r.sales_tags) || !Array.isArray(r.family_members)))) {
-      rows = rows.filter(r => !r.is_demo);
-    }
-    state.reports = rows.map(normalizeRecord);
-    if (!state.reports.length) state.reports = buildDemoReports();
-    refreshDemoReports();
-    saveLocal();
-
-    // v2.2 · 가망고객 (데모 3건 기본 포함 — 오늘 D-0 · D-2 임박 · 재콜 미정)
-    state.prospects = loadProspects().map(normalizeProspect);
-    if (!state.prospects.length) state.prospects = buildDemoProspects();
-    refreshDemoProspects();
-    saveProspects();
+  } else if (s && s.mode === 'local') {
+    const acc = loadAccounts().find(a => a.id === s.user_id);
+    if (acc) enterLocal(localUser(acc), null);
+    else saveSession(null);
   }
-  renderAll();
-  resetFormDefaults();
-  resetProspectForm();
-  renderTemplates();
 }
 init();
 </script>
